@@ -1,0 +1,3 @@
+[submodule "BitrixTest"]
+	path = BitrixTest
+	url = https://github.com/RequestDesign/BitrixTest
