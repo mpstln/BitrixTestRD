@@ -12,6 +12,7 @@
   <title>Elfen Lied - Product Page</title>
   <link rel="stylesheet" href="<?= SITE_TEMPLATE_PATH ?>/assets/css/main.css" />
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <meta name="robots" content="noindex, nofollow" />
 
   <?= $APPLICATION->ShowHead() ?>
 </head>
