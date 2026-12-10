@@ -63,3 +63,56 @@ $('.modal__submit--login').click(function(e) {
         }
     });
 });
+
+// Обратная связь
+$('#feedback-form').on('submit', function(e) {
+    e.preventDefault();
+
+    const form = $(this);
+    const submitBtn = form.find('.modal__submit');
+    form.find('.server-error-message').remove();
+    form.find('.input-error').removeClass('input-error');
+
+    submitBtn.prop('disabled', true).text('Отправка...');
+
+    $.ajax({
+        url: '/ajax/feedback_handler.php',
+        type: 'POST',
+        data: form.serialize(),
+        dataType: 'json',
+        success: function(response) {
+            if (response.success) {
+                form.html('<p style="font-size: 1.125rem; padding: 20px 0;">Спасибо! Ваше сообщение отправлено.</p>');
+            } else {
+                submitBtn.prop('disabled', false).text('Отправить');
+                if (response.errors) {
+                    for (let field in response.errors) {
+                        const input = form.find(`[name="${field}"]`);
+                        const errorMsg = $('<div class="error-message server-error-message"></div>').text(response.errors[field]);
+                        input.addClass('input-error').after(errorMsg);
+                    }
+                }
+            }
+        },
+        error: function(xhr) {
+            submitBtn.prop('disabled', false).text('Отправить');
+            alert('Ошибка отправки: ' + xhr.status);
+        }
+    });
+});
+
+// Копировать Email
+$(document).on('click', '.js-copy-email', function(e) {
+    e.preventDefault();
+    const $link = $(this);
+    const email = $link.data('email');
+
+    navigator.clipboard.writeText(email).then(function() {
+        $link.text('Скопировано!');
+        setTimeout(() => {
+            $link.text(email);
+        }, 1500);
+    }).catch(function(err) {
+        console.error('Ошибка копирования: ', err);
+    });
+});

@@ -18,7 +18,7 @@
     ['IBLOCK_ID' => 10, 'ACTIVE' => 'Y'],
     false,
     ['nTopCount' => 1],
-    ['ID', 'IBLOCK_ID', 'PROPERTY_CITY', 'PROPERTY_ADDRESS', 'PROPERTY_PHONE', 'PROPERTY_YEAR', 'PROPERTY_SOCIALS']
+    ['ID', 'IBLOCK_ID', 'PROPERTY_CITY', 'PROPERTY_ADDRESS', 'PROPERTY_PHONE', 'PROPERTY_EMAIL', 'PROPERTY_YEAR', 'PROPERTY_SOCIALS']
   );
 
   if ($obContact = $resContacts->GetNextElement()) {
@@ -26,6 +26,7 @@
     $arContacts['CITY'] = $props['CITY']['VALUE'] ?? '';
     $arContacts['ADDRESS'] = $props['ADDRESS']['VALUE'] ?? '';
     $arContacts['PHONE'] = $props['PHONE']['VALUE'] ?? '';
+    $arContacts['EMAIL'] = $props['EMAIL']['VALUE'] ?? '';
     $arContacts['YEAR'] = $props['YEAR']['VALUE'] ?: date('Y');
     $arContacts['SOCIALS'] = is_array($props['SOCIALS']['VALUE']) ? $props['SOCIALS']['VALUE'] : array_filter([$props['SOCIALS']['VALUE'] ?? '']);
   }
@@ -209,23 +210,31 @@
               <?php if (!empty($arContacts['CITY'])): ?>
                 <div class="contacts-modal__row">
                   <span class="contacts-modal__label">ГОРОД</span>
-                  <p class="contacts-modal__value"><?= htmlspecialcharsbx($arContacts['CITY']) ?></p>
+                  <p class="contacts-modal__value"><?= $arContacts['CITY'] ?></p>
                 </div>
               <?php endif; ?>
 
               <?php if (!empty($arContacts['ADDRESS'])): ?>
                 <div class="contacts-modal__row">
                   <span class="contacts-modal__label">АДРЕС</span>
-                  <p class="contacts-modal__value"><?= htmlspecialcharsbx($arContacts['ADDRESS']) ?></p>
+                  <p class="contacts-modal__value"><?= $arContacts['ADDRESS'] ?></p>
                 </div>
               <?php endif; ?>
 
               <?php if (!empty($arContacts['PHONE'])): ?>
                 <div class="contacts-modal__row">
                   <span class="contacts-modal__label">ТЕЛЕФОН</span>
-                  <a href="tel:<?= preg_replace('/[^+\d]/', '', $arContacts['PHONE']) ?>" class="contacts-modal__value contacts-modal__link"><?= htmlspecialcharsbx($arContacts['PHONE']) ?></a>
+                  <a href="tel:<?= preg_replace('/[^+\d]/', '', $arContacts['PHONE']) ?>" class="contacts-modal__value contacts-modal__link"> <?= $arContacts['PHONE'] ?> </a>
                 </div>
               <?php endif; ?>
+
+              <?php if (!empty($arContacts['EMAIL'])): ?>
+                <div class="contacts-modal__row">
+                  <span class="contacts-modal__label">EMAIL</span>
+                  <a href="#" class="contacts-modal__value contacts-modal__link js-copy-email" data-email="<?= trim($arContacts['EMAIL']) ?>"> <?= $arContacts['EMAIL'] ?> </a>
+                </div>
+              <?php endif; ?>
+
 
               <?php if (!empty($arContacts['SOCIALS'])): ?>
                 <div class="contacts-modal__row">
@@ -235,11 +244,33 @@
                       $url = strpos($social, 'http') === 0 ? $social : 'https://' . $social;
                       $label = preg_replace('#^https?://(www\.|web\.)?#', '', rtrim($social, '/'));
                       ?>
-                      <a href="<?= htmlspecialcharsbx($url) ?>" target="_blank" rel="noopener noreferrer" class="contacts-modal__social-item"><?= htmlspecialcharsbx($label) ?></a>
+                      <a href="<?= $url ?>" target="_blank" rel="noopener noreferrer" class="contacts-modal__social-item"><?= $label ?></a>
                     <?php endforeach; ?>
                   </div>
                 </div>
               <?php endif; ?>
+
+              <form id="feedback-form" class="modal__form contacts-modal__form" novalidate>
+                <h3 class="contacts-modal__form-title">Обратная связь</h3>
+                <div class="input-wrapper">
+                  <label class="modal__label" for="fb-name">ВАШЕ ИМЯ</label>
+                  <input class="modal__field" type="text" id="fb-name" name="name" placeholder=" " />
+                </div>
+                <div class="input-wrapper">
+                  <label class="modal__label" for="fb-phone">ТЕЛЕФОН</label>
+                  <input class="modal__field" type="tel" id="fb-phone" name="phone" placeholder=" " />
+                </div>
+                <div class="input-wrapper">
+                  <label class="modal__label" for="fb-email">E-MAIL</label>
+                  <input class="modal__field" type="email" id="fb-email" name="email" placeholder=" " />
+                </div>
+                <div class="input-wrapper last-input-wrapper">
+                  <label class="modal__label" for="fb-comment">СООБЩЕНИЕ</label>
+                  <input class="modal__field" type="text" id="fb-comment" name="comment" placeholder=" " />
+                </div>
+                <button type="submit" class="modal__submit modal__submit--feedback">Отправить</button>
+              </form>
+
             </div>
           </div>
       </div>

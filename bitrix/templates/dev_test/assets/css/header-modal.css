@@ -206,7 +206,8 @@
     height: 85px;
 }
 
-.modal__submit--registration {
+.modal__submit--registration,
+.modal__submit--feedback {
     margin-top: 44px;
     background-image: url("../images/ui/btn-register.svg");
     width: 189px;
@@ -501,4 +502,53 @@
         width: 100%;
         padding: 0 24px 32px 24px;
     }
+}
+
+/* Обратная связь (Контакты) */
+#modal-contacts .modal__content {
+    overflow-y: auto;
+}
+
+.contacts-modal__form {
+    padding: 24px 0 0 0;
+    margin-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.contacts-modal__form-title {
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+.contacts-modal__form .input-wrapper {
+    margin-bottom: 22px;
+}
+
+.contacts-modal__form .last-input-wrapper {
+    margin-bottom: 0;
+}
+
+.contacts-modal__form .modal__submit {
+    margin-top: 24px;
+}
+
+#modal-contacts .modal__overlay {
+    pointer-events: none;
+}
+
+#modal-contacts .contacts-modal__body,
+#modal-contacts .contacts-modal__form {
+    position: relative;
+    z-index: 2;
+}
+
+#modal-contacts .modal__submit {
+    transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+#modal-contacts .modal__submit:active {
+    transform: scale(0.94);
 }
