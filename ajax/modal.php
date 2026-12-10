@@ -22,15 +22,15 @@ if (!empty($productId) && CModule::IncludeModule('iblock')) {
 
     if ($ob = $res->GetNext()) {
         $priceData = CPrice::GetBasePrice($ob['ID']);
-        $arProduct = [
+                $arProduct = [
             "name"        => $ob['NAME'],
-            "article"     => $ob['PROPERTY_ART_VALUE'] ?? 'test',
+            "article"     => $ob['PROPERTY_ART_VALUE'] ?? '',
             "description" => $ob['PREVIEW_TEXT'] ?? '',
             "price"       => number_format($priceData['PRICE'] ?? 0, 0, '', ' '),
-            "color"       => $ob['PROPERTY_COLOR_VALUE'] ?? 'Лаванда',
-            "color_hex"   => $ob['PROPERTY_HEX_VALUE'] ?? '#AE97E8',
-            "height"      => $ob['PROPERTY_HEIGHT_VALUE'] ?? '60',
-            "image"       => $ob['PREVIEW_PICTURE'] ? CFile::GetPath($ob['PREVIEW_PICTURE']) : (SITE_TEMPLATE_PATH . "/assets/images/no-image.png")
+            "color"       => $ob['PROPERTY_COLOR_VALUE'] ?? '',
+            "color_hex"   => $ob['PROPERTY_HEX_VALUE'] ?? '#FFFFFF',
+            "height"      => $ob['PROPERTY_HEIGHT_VALUE'] ?? '',
+            "image"       => $ob['PREVIEW_PICTURE'] ? CFile::GetPath($ob['PREVIEW_PICTURE']) : "/bitrix/templates/dev_test/assets/images/no-image.png"
         ];
     }
 }

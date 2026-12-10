@@ -593,3 +593,18 @@
 		right: 28%;
 	}
 }
+
+.slider__button .ellipse {
+	transition:
+		transform 0.2s ease,
+		background-color 0.2s ease;
+}
+
+.slider__button:active .ellipse-1 {
+	background-color: var(--color-lime);
+	transform: translate(-50%, -50%) rotate(-13deg) scale(0.92);
+}
+
+.slider__button:active .ellipse-2 {
+	transform: translate(-50%, -50%) rotate(-2deg) scale(0.92);
+}

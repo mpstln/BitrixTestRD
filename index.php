@@ -68,7 +68,8 @@ foreach($arCategoryData as $catKey => $catInfo) {
         }
         $arCategoryData[$catKey]['colors'][$colorName]['count']++;
 
-        $arProductsData[$catKey][] = [
+        $productItem = [
+            "id"              => (int)$ob['ID'],
             "name"            => $ob['NAME'],
             "category"        => $arCategoryData[$catKey]['name'],
             "article"         => $ob['PROPERTY_ART_VALUE'] ?? '',
@@ -79,6 +80,10 @@ foreach($arCategoryData as $catKey => $catInfo) {
             "height"          => $ob['PROPERTY_HEIGHT_VALUE'] ?? '',
             "image"           => $ob['PREVIEW_PICTURE'] ? CFile::GetPath($ob['PREVIEW_PICTURE']) : (SITE_TEMPLATE_PATH . "/assets/images/no-image.png")
         ];
+
+        $arProductsData[$catKey][] = $productItem;
+        $arProductsById[(int)$ob['ID']] = $productItem;
+
     }
     $arCategoryData[$catKey]['colors'] = array_values($arCategoryData[$catKey]['colors']);
 }
@@ -102,133 +107,68 @@ foreach($arCategoryData as $catKey => $catInfo) {
   <main class="main-content">
     <!-- SLIDER -->
     <section class="slider section-container">
-      <!-- SLIDER ITEM 1 -->
-      <div class="slider__item slider__item--color-1 slider__item--expanded" data-slide="1">
-        <div class="slider__content">
-          <img class="slider__image slider__image--1" src="<?= SITE_TEMPLATE_PATH ?>/assets/images/lamp.png" />
-          <div class="slider__title--wrapper">
-            <div class="slider__badge">Товар дня</div>
-            <h2 class="slider__title">Benjamin Moore</h2>
-          </div>
-          <div class="slider__details">
-            <div class="slider__subtitle--wrapper">
-              <h3 class="slider__subtitle">Светильник</h3>
+      <!-- SLIDER ITEMS -->
+      <?
+      $bannerIBlockId = 8;
+      $Ar_banner = [];
+      $items = CIBlockElement::GetList(
+        array('NAME' => 'ASC'),
+        ['IBLOCK_ID' => $bannerIBlockId, 'ACTIVE' => 'Y'],
+        false, 
+        false,
+        array('PROPERTY_PRODUCT')
+      );
+      while($item = $items->GetNext()) {$Ar_banner[] = $item;}
+      $totalSlides = count($Ar_banner);
+
+      foreach ($Ar_banner as $index => $banner){
+        $product = $arProductsById[(int)$banner['PROPERTY_PRODUCT_VALUE']] ?? null;
+        if (!$product) continue;
+        $num = $index + 1;?>
+
+        <div class="slider__item slider__item--color-<?= $num ?><?= $num === 1 ? ' slider__item--expanded' : '' ?>" data-slide="<?= $num ?>">
+          <div class="slider__content">
+            <img class="slider__image slider__image--<?= $num ?>" src="<?= $product['image'] ?>" alt="<?= htmlspecialcharsbx($product['name']) ?>" />
+            <div class="slider__title--wrapper">
+              <div class="slider__badge">Товар дня</div>
+              <h2 class="slider__title"><?= htmlspecialcharsbx($product['name']) ?></h2>
             </div>
-            <div class="slider__description--wrapper">
-              <p class="slider__description">
-                Функциональная дизайнерская лампа для создания максимально
-                комфортного освещения
-              </p>
-              <p class="slider__description--secondary">
-                Функциональная дизайнерская лампа для создания максимально
-                комфортного освещения
-              </p>
+            <div class="slider__details">
+              <div class="slider__subtitle--wrapper">
+                <h3 class="slider__subtitle"><?= htmlspecialcharsbx($product['category']) ?></h3>
+              </div>
+              <div class="slider__description--wrapper">
+                <p class="slider__description">
+                  <?= $product['description'] ?>
+                </p>
+                <p class="slider__description--secondary">
+                  <?= $product['description'] ?>
+                </p>
+              </div>
+              <div class="slider__description--bottom-line"></div>
+              <div class="slider__price--wrapper">
+                <p class="price slider__price">
+                  <?= $product['price'] ?>
+                  <span class="currency slider__currency">₽</span>
+                </p>
+              </div>
             </div>
-            <div class="slider__description--bottom-line"></div>
-            <div class="slider__price--wrapper">
-              <p class="price slider__price">
-                150 000
-                <span class="currency slider__currency">₽</span>
-              </p>
+            <div class="slider__label">
+              <span><?= htmlspecialcharsbx($product['name']) ?></span>
+              <span class="number"><?= str_pad((string)$num, 2, '0', STR_PAD_LEFT) ?></span>
             </div>
+            <button class="slider__button" data-product-id="<?= $product['id'] ?>">
+              <div class="ellipse ellipse-1"></div>
+              <div class="ellipse ellipse-2"></div>
+              <div class="text">Купить</div>
+            </button>
           </div>
-          <div class="slider__label">
-            <span>Слайд</span>
-            <span class="number">01</span>
-          </div>
-          <button class="slider__button">
-            <div class="ellipse ellipse-1"></div>
-            <div class="ellipse ellipse-2"></div>
-            <div class="text">Купить</div>
-          </button>
         </div>
-      </div>
-      <!-- SLIDER ITEM 2 -->
-      <div class="slider__item slider__item--color-2" data-slide="2">
-        <div class="slider__content">
-          <img class="slider__image slider__image--2" src="<?= SITE_TEMPLATE_PATH ?>/assets/images/chair.png" />
-          <div class="slider__title--wrapper">
-            <div class="slider__badge">Товар дня</div>
-            <h2 class="slider__title">Paint Here Glory</h2>
-          </div>
-          <div class="slider__details">
-            <div class="slider__subtitle--wrapper">
-              <h3 class="slider__subtitle">Кресло</h3>
-            </div>
-            <div class="slider__description--wrapper">
-              <p class="slider__description">
-                Функциональная дизайнерская лампа для создания максимально
-                комфортного освещения
-              </p>
-              <p class="slider__description--secondary">
-                Функциональная дизайнерская лампа для создания максимально
-                комфортного освещения
-              </p>
-            </div>
-            <div class="slider__description--bottom-line"></div>
-            <div class="slider__price--wrapper">
-              <p class="price slider__price">
-                120 000
-                <span class="currency slider__currency">₽</span>
-                </span>
-            </div>
-          </div>
-          <div class="slider__label">
-            <span>Слайд</span>
-            <span class="number">02</span>
-          </div>
-          <button class="slider__button">
-            <div class="ellipse ellipse-1"></div>
-            <div class="ellipse ellipse-2"></div>
-            <div class="text">Купить</div>
-          </button>
-        </div>
-      </div>
-      <!-- SLIDER ITEM 3 -->
-      <div class="slider__item slider__item--color-3" data-slide="3">
-        <div class="slider__content">
-          <img class="slider__image slider__image--3" src="<?= SITE_TEMPLATE_PATH ?>/assets/images/table.png" />
-          <div class="slider__title--wrapper">
-            <div class="slider__badge">Товар дня</div>
-            <h2 class="slider__title">Benjamin Moore</h2>
-          </div>
-          <div class="slider__details">
-            <div class="slider__subtitle--wrapper">
-              <h3 class="slider__subtitle">Стол</h3>
-            </div>
-            <div class="slider__description--wrapper">
-              <p class="slider__description">
-                Функциональная дизайнерская лампа для создания максимально
-                комфортного освещения
-              </p>
-              <p class="slider__description--secondary">
-                Функциональная дизайнерская лампа для создания максимально
-                комфортного освещения
-              </p>
-            </div>
-            <div class="slider__description--bottom-line"></div>
-            <div class="slider__price--wrapper">
-              <p class="price slider__price">
-                235 000
-                <span class="currency slider__currency">₽</span>
-              </p>
-            </div>
-          </div>
-          <div class="slider__label">
-            <span>Слайд</span>
-            <span class="number">03</span>
-          </div>
-          <button class="slider__button">
-            <div class="ellipse ellipse-1"></div>
-            <div class="ellipse ellipse-2"></div>
-            <div class="text">Купить</div>
-          </button>
-        </div>
-      </div>
+      <?}?>
       <div class="slide-number-display">
         <span class="slide-number">01</span>
         <span class="separator"></span>
-        <span class="slide-number">03</span>
+        <span class="slide-number"><?= str_pad((string)$totalSlides, 2, '0', STR_PAD_LEFT) ?></span>
       </div>
     </section>
 

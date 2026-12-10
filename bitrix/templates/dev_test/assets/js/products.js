@@ -243,11 +243,14 @@ export function initializeProducts() {
 
     // Настраиваем стили для анимации перемещения изображения
     productImage.style.position = "fixed";
+    productImage.style.transform = "none";
+    productImage.style.margin = "0";
     productImage.style.left = `${productImageRect.left}px`;
     productImage.style.top = `${productImageRect.top}px`;
     productImage.style.width = `${productImageRect.width}px`;
     productImage.style.height = `${productImageRect.height}px`;
-    productImage.style.zIndex = "100";
+    productImage.style.zIndex = "10000";
+    productImage.style.pointerEvents = "none";
     productImage.style.transition = "all 1s ease";
     document.body.appendChild(productImage);
 
@@ -272,12 +275,10 @@ export function initializeProducts() {
     const productModal = document.querySelector(".product-modal");
     if (!productModal) return;
 
-    const modalImage = productModal.querySelector(".product-modal__image");
     const modalTitle = productModal.querySelector(".product-modal__title");
     const modalDescription = productModal.querySelector(".product-modal__description");
     const modalPriceAmount = productModal.querySelector(".product-modal__price");
-
-    if (modalImage) modalImage.src = product.image;
+    
     if (modalTitle) modalTitle.textContent = product.title;
     if (modalDescription) modalDescription.textContent = product.description;
 
@@ -389,10 +390,10 @@ export function initializeProducts() {
       const sliderItem = sliderImage.closest(".slider__item");
       const sliderTitle = sliderItem.querySelector(".slider__title");
       const titleColor = window.getComputedStyle(sliderTitle).color;
-      const dataSlide = sliderItem.getAttribute("data-slide");
+      const realId = sliderItem.querySelector(".slider__button")?.dataset.productId;
 
       const product = {
-        id: dataSlide,
+        id: realId,
         image: sliderImage.src,
         name: sliderItem.querySelector(".slider__title").textContent.trim(),
         title: sliderItem.querySelector(".slider__title").textContent,

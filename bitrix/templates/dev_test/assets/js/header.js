@@ -259,4 +259,16 @@ export function initializeHeader() {
       overlay.style.display = "none"; // Прячем элемент после завершения анимации
     }, 500);
   });
+
+  document.addEventListener("click", function (event) {
+    if (
+      !event.target.closest(".modal__content") &&
+      !event.target.closest(".header__link") &&
+      !event.target.closest(".buy-button") &&
+      !event.target.closest(".slider__button") &&
+      !event.target.closest(".product-modal__buy-button")
+    ) {
+      closeAllModals();
+    }
+  });
 }

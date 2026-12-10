@@ -408,3 +408,11 @@
         margin-top: 20px;
     }
 }
+
+.product-modal__buy-button {
+    transition: transform 0.2s ease;
+}
+
+.product-modal__buy-button:active {
+    transform: scale(0.94);
+}
