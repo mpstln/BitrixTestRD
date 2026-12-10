@@ -154,7 +154,7 @@ CREATE TABLE `b_agent` (
 LOCK TABLES `b_agent` WRITE;
 /*!40000 ALTER TABLE `b_agent` DISABLE KEYS */;
 INSERT INTO `b_agent` VALUES
-(1,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CCaptchaAgent\",\"DeleteOldCaptcha\"],\"arguments\":[3600]}','Y','2026-12-10 15:45:10','2026-12-10 16:45:10',NULL,3600,'N',NULL,'N',0),
+(1,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CCaptchaAgent\",\"DeleteOldCaptcha\"],\"arguments\":[3600]}','Y','2026-12-10 16:45:40','2026-12-10 17:45:40',NULL,3600,'N',NULL,'N',0),
 (2,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CSiteCheckerTest\",\"CommonTest\"],\"arguments\":[]}','Y','2026-12-10 09:36:45','2026-12-11 09:36:45',NULL,86400,'N',NULL,'N',0),
 (3,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CEvent\",\"CleanUpAgent\"],\"arguments\":[]}','Y','2026-12-10 09:36:45','2026-12-11 09:36:45',NULL,86400,'N',NULL,'N',0),
 (4,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CUser\",\"CleanUpHitAuthAgent\"],\"arguments\":[]}','Y','2026-12-10 09:36:45','2026-12-11 09:36:45',NULL,86400,'N',NULL,'N',0),
@@ -171,7 +171,7 @@ INSERT INTO `b_agent` VALUES
 (16,'forum',100,'CForumStat::CleanUp();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
 (17,'forum',100,'CForumFiles::CleanUp();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
 (18,'landing',100,'Bitrix\\Landing\\Agent::clearRecycle();','Y','2026-12-10 15:44:31','2026-12-10 17:44:31',NULL,7200,'N',NULL,'N',0),
-(19,'landing',100,'Bitrix\\Landing\\Agent::clearFiles(30);','Y','2026-12-10 15:45:10','2026-12-10 16:45:10',NULL,3600,'N',NULL,'N',0),
+(19,'landing',100,'Bitrix\\Landing\\Agent::clearFiles(30);','Y','2026-12-10 16:45:40','2026-12-10 17:45:40',NULL,3600,'N',NULL,'N',0),
 (20,'landing',100,'Bitrix\\Landing\\Agent::sendRestStatistic();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
 (21,'landing',100,'Bitrix\\Landing\\Agent::clearTempFiles();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
 (23,'location',100,'\\Bitrix\\Location\\Infrastructure\\Service\\RecentAddressesService::cleanUp();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
@@ -181,8 +181,8 @@ INSERT INTO `b_agent` VALUES
 (30,'rest',100,'\\Bitrix\\Rest\\EventOfflineTable::cleanProcessAgent();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
 (31,'rest',100,'\\Bitrix\\Rest\\LogTable::cleanUpAgent();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
 (32,'rest',100,'\\Bitrix\\Rest\\Configuration\\Helper::sendStatisticAgent();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
-(33,'rest',100,'\\Bitrix\\Rest\\UsageStatTable::sendAgent();','Y','2026-12-10 15:45:10','2026-12-10 16:45:10',NULL,3600,'N',NULL,'N',0),
-(34,'rest',100,'\\Bitrix\\Rest\\UsageStatTable::cleanUpAgent();','Y','2026-12-10 15:45:10','2026-12-10 16:45:10',NULL,3600,'N',NULL,'N',0),
+(33,'rest',100,'\\Bitrix\\Rest\\UsageStatTable::sendAgent();','Y','2026-12-10 16:45:40','2026-12-10 17:45:40',NULL,3600,'N',NULL,'N',0),
+(34,'rest',100,'\\Bitrix\\Rest\\UsageStatTable::cleanUpAgent();','Y','2026-12-10 16:45:40','2026-12-10 17:45:40',NULL,3600,'N',NULL,'N',0),
 (35,'rest',100,'\\Bitrix\\Rest\\Marketplace\\Notification::checkAgent();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
 (36,'rest',100,'\\Bitrix\\Rest\\Marketplace\\Immune::load();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
 (37,'rest',100,'\\Bitrix\\Rest\\Configuration\\Structure::clearContentAgent();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
@@ -195,19 +195,19 @@ INSERT INTO `b_agent` VALUES
 (46,'sale',100,'\\Bitrix\\Sale\\Internals\\Analytics\\Storage::cleanUpAgent();','Y','2026-12-10 09:36:46','2026-12-11 00:00:00',NULL,86400,'Y',NULL,'N',0),
 (48,'search',10,'CSearchSuggest::CleanUpAgent();','Y','2026-12-10 09:36:47','2026-12-11 09:36:47',NULL,86400,'N',NULL,'N',0),
 (49,'search',10,'CSearchStatistic::CleanUpAgent();','Y','2026-12-10 09:36:47','2026-12-11 09:36:47',NULL,86400,'N',NULL,'N',0),
-(51,'security',100,'CSecuritySession::CleanUpAgent();','Y','2026-12-10 16:16:07','2026-12-10 16:46:07',NULL,1800,'N',NULL,'N',0),
-(52,'security',100,'CSecurityIPRule::CleanUpAgent();','Y','2026-12-10 15:45:10','2026-12-10 16:45:10',NULL,3600,'N',NULL,'N',0),
-(57,'seo',100,'Bitrix\\Seo\\Engine\\YandexDirect::updateAgent();','Y','2026-12-10 15:45:10','2026-12-10 16:45:10',NULL,3600,'N',NULL,'N',0),
+(51,'security',100,'CSecuritySession::CleanUpAgent();','Y','2026-12-10 17:17:22','2026-12-10 17:47:22',NULL,1800,'N',NULL,'N',0),
+(52,'security',100,'CSecurityIPRule::CleanUpAgent();','Y','2026-12-10 16:45:40','2026-12-10 17:45:40',NULL,3600,'N',NULL,'N',0),
+(57,'seo',100,'Bitrix\\Seo\\Engine\\YandexDirect::updateAgent();','Y','2026-12-10 16:45:40','2026-12-10 17:45:40',NULL,3600,'N',NULL,'N',0),
 (58,'seo',100,'Bitrix\\Seo\\Adv\\LogTable::clean();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
-(59,'seo',100,'Bitrix\\Seo\\Adv\\Auto::checkQuantityAgent();','Y','2026-12-10 15:45:10','2026-12-10 16:45:10',NULL,3600,'N',NULL,'N',0),
+(59,'seo',100,'Bitrix\\Seo\\Adv\\Auto::checkQuantityAgent();','Y','2026-12-10 16:45:40','2026-12-10 17:45:40',NULL,3600,'N',NULL,'N',0),
 (62,'storeassist',100,'CStoreAssist::AgentCountDayOrders();','Y','2026-12-10 09:36:47','2026-12-11 09:36:47',NULL,86400,'N',NULL,'N',0),
 (64,'subscribe',100,'CSubscription::CleanUp();','Y','2026-12-10 09:36:47','2026-12-11 03:00:00',NULL,86400,'Y',NULL,'N',0),
-(68,'ui',100,'\\Bitrix\\UI\\FileUploader\\TempFileAgent::clearOldRecords();','Y','2026-12-10 16:16:07','2026-12-10 16:46:07',NULL,1800,'N',NULL,'N',0),
+(68,'ui',100,'\\Bitrix\\UI\\FileUploader\\TempFileAgent::clearOldRecords();','Y','2026-12-10 17:17:22','2026-12-10 17:47:22',NULL,1800,'N',NULL,'N',0),
 (70,'clouds',100,'CCloudStorage::ResizeImageCleanAgent();','Y','2026-12-10 09:36:47','2026-12-11 09:36:47',NULL,86400,'N',NULL,'N',0),
 (73,'rest',100,'\\Bitrix\\Rest\\Infrastructure\\Agent\\DeferredBatch\\Cleanup::execute();','Y','2026-12-10 09:36:47','2026-12-11 09:36:47',NULL,86400,'N',NULL,'N',0),
-(80,'pull',100,'CPullChannel::CheckOnlineChannel();','Y','2026-12-10 16:31:46','2026-12-10 16:35:46',NULL,240,'N',NULL,'N',0),
+(80,'pull',100,'CPullChannel::CheckOnlineChannel();','Y','2026-12-10 17:37:09','2026-12-10 17:41:09',NULL,240,'N',NULL,'N',0),
 (81,'pull',100,'CPullChannel::CheckExpireAgent();','Y','2026-12-10 09:36:47','2026-12-10 21:36:47',NULL,43200,'N',NULL,'N',0),
-(82,'pull',100,'CPullWatch::CheckExpireAgent();','Y','2026-12-10 16:16:07','2026-12-10 16:36:07',NULL,600,'N',NULL,'N',0),
+(82,'pull',100,'CPullWatch::CheckExpireAgent();','Y','2026-12-10 17:18:45','2026-12-10 17:38:45',NULL,600,'N',NULL,'N',0),
 (177,'sale',100,'\\Bitrix\\Sale\\Internals\\Analytics\\Agent::send();','Y',NULL,'2026-12-11 07:36:47',NULL,86400,'Y',NULL,'N',0);
 /*!40000 ALTER TABLE `b_agent` ENABLE KEYS */;
 UNLOCK TABLES;
@@ -887,7 +887,7 @@ CREATE TABLE `b_cache_clean_path` (
   `CLUSTER_GROUP` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`ID`),
   KEY `IX_CLEAN` (`CLUSTER_GROUP`,`CLEAN_FROM`)
-) ENGINE=InnoDB AUTO_INCREMENT=164 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=167 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -897,7 +897,10 @@ CREATE TABLE `b_cache_clean_path` (
 LOCK TABLES `b_cache_clean_path` WRITE;
 /*!40000 ALTER TABLE `b_cache_clean_path` DISABLE KEYS */;
 INSERT INTO `b_cache_clean_path` VALUES
-(163,'/bitrix/cache/s1/bitrix/news.detail/060.~705042','2026-12-10 16:26:11',0);
+(163,'/bitrix/cache/s1/bitrix/news.detail/060.~705042','2026-12-10 16:26:11',0),
+(164,'/bitrix/managed_cache/MYSQL/b_iblock_type.~976199','2026-12-10 16:59:25',0),
+(165,'/bitrix/managed_cache/MYSQL/orm_b_iblock.~954324','2026-12-10 17:02:22',0),
+(166,'/bitrix/managed_cache/MYSQL/orm_b_iblock_property.~529350','2026-12-10 17:02:22',0);
 /*!40000 ALTER TABLE `b_cache_clean_path` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -6257,7 +6260,7 @@ CREATE TABLE `b_iblock` (
   UNIQUE KEY `ix_iblock_api_code` (`API_CODE`),
   KEY `ix_iblock` (`IBLOCK_TYPE_ID`,`LID`,`ACTIVE`),
   KEY `ix_iblock_code` (`CODE`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -6269,7 +6272,8 @@ LOCK TABLES `b_iblock` WRITE;
 INSERT INTO `b_iblock` VALUES
 (7,'2026-11-03 10:23:55','Katalog','s1','Tovary',NULL,'N','Товары','Y',500,'','','','',NULL,'','text',24,'Y','N',NULL,NULL,'N','catalog_goods','b90d78d3b139ae08ebd3b63333bae4e2','Y','N','N','N','L','','S','N','N',1,0,NULL,'','','Разделы','Раздел','Элементы','Элемент','N'),
 (8,'2026-12-10 10:44:01','Katalog','s1','banner_main',NULL,'N','Банер на главной','Y',500,'#SITE_DIR#/Katalog/index.php?ID=#IBLOCK_ID#','#SITE_DIR#/Katalog/detail.php?ID=#ELEMENT_ID#','#SITE_DIR#/Katalog/list.php?SECTION_ID=#SECTION_ID#','',NULL,'','text',24,'Y','N',NULL,NULL,'N',NULL,NULL,'Y','Y','N','N','L','','S','N','N',1,0,NULL,'','','Разделы','Раздел','Элементы','Элемент','N'),
-(9,'2026-12-10 12:16:18','Napolnenie','s1','Blog',NULL,'N','Блог','Y',500,'#SITE_DIR#/Napolnenie/index.php?ID=#IBLOCK_ID#','#SITE_DIR#/Napolnenie/detail.php?ID=#ELEMENT_ID#','#SITE_DIR#/Napolnenie/list.php?SECTION_ID=#SECTION_ID#','',NULL,'','text',24,'Y','N',NULL,NULL,'N',NULL,NULL,'Y','Y','N','N','L','','S','N','N',1,0,NULL,'','','Разделы','Раздел','Элементы','Элемент','N');
+(9,'2026-12-10 12:16:18','Napolnenie','s1','Blog',NULL,'N','Блог','Y',500,'#SITE_DIR#/Napolnenie/index.php?ID=#IBLOCK_ID#','#SITE_DIR#/Napolnenie/detail.php?ID=#ELEMENT_ID#','#SITE_DIR#/Napolnenie/list.php?SECTION_ID=#SECTION_ID#','',NULL,'','text',24,'Y','N',NULL,NULL,'N',NULL,NULL,'Y','Y','N','N','L','','S','N','N',1,0,NULL,'','','Разделы','Раздел','Элементы','Элемент','N'),
+(10,'2026-12-10 15:02:22','Statica','s1','Kontakty',NULL,'N','Контакты','Y',500,'#SITE_DIR#/Statica/index.php?ID=#IBLOCK_ID#','#SITE_DIR#/Statica/detail.php?ID=#ELEMENT_ID#','#SITE_DIR#/Statica/list.php?SECTION_ID=#SECTION_ID#','',NULL,'','text',24,'Y','N',NULL,NULL,'N',NULL,NULL,'Y','Y','N','N','L','','S','N','N',1,0,NULL,'','','Разделы','Раздел','Элементы','Элемент','N');
 /*!40000 ALTER TABLE `b_iblock` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -6344,7 +6348,7 @@ CREATE TABLE `b_iblock_element` (
   KEY `ix_iblock_element_3` (`WF_PARENT_ELEMENT_ID`),
   KEY `ix_iblock_element_code` (`IBLOCK_ID`,`CODE`),
   KEY `ix_iblock_element_name` (`IBLOCK_ID`,`NAME`)
-) ENGINE=InnoDB AUTO_INCREMENT=54 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=55 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -6371,8 +6375,9 @@ INSERT INTO `b_iblock_element` VALUES
 (49,'2026-12-10 14:18:13',1,'2026-12-10 14:18:13',1,9,NULL,'Y',NULL,NULL,500,'TEST 1',29,'','text',NULL,'','text','TEST 1\r\n\r\n',1,NULL,NULL,NULL,NULL,NULL,'N','49','test-1','','0',NULL,NULL,NULL),
 (50,'2026-12-10 14:18:57',1,'2026-12-10 14:18:57',1,9,NULL,'Y',NULL,NULL,500,'TEST 2',30,'','text',NULL,'','text','TEST 2\r\n\r\n',1,NULL,NULL,NULL,NULL,NULL,'N','50','test-2','','0',NULL,NULL,NULL),
 (51,'2026-12-10 14:19:44',1,'2026-12-10 14:19:44',1,9,NULL,'Y',NULL,NULL,500,'TEST 3',31,'','text',NULL,'','text','TEST 3\r\n\r\n',1,NULL,NULL,NULL,NULL,NULL,'N','51','test-3','','0',NULL,NULL,NULL),
-(52,'2026-12-10 14:20:37',1,'2026-12-10 14:20:37',1,9,NULL,'Y',NULL,NULL,500,'TEST 4',32,'','text',NULL,'','text','TEST 4\r\n\r\n',1,NULL,NULL,NULL,NULL,NULL,'N','52','test-4','','0',NULL,1,'2026-12-10 16:28:31'),
-(53,'2026-12-10 16:26:11',1,'2026-12-10 14:21:06',1,9,NULL,'Y',NULL,NULL,500,'TEST 5',33,'ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ','text',NULL,'','text','TEST 5\r\nТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ\r\n',1,NULL,NULL,NULL,NULL,NULL,'N','53','test-5','','0',NULL,2,'2026-12-10 15:44:19');
+(52,'2026-12-10 14:20:37',1,'2026-12-10 14:20:37',1,9,NULL,'Y',NULL,NULL,500,'TEST 4',32,'','text',NULL,'','text','TEST 4\r\n\r\n',1,NULL,NULL,NULL,NULL,NULL,'N','52','test-4','','0',NULL,2,'2026-12-10 16:28:31'),
+(53,'2026-12-10 16:26:11',1,'2026-12-10 14:21:06',1,9,NULL,'Y',NULL,NULL,500,'TEST 5',33,'ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ','text',NULL,'','text','TEST 5\r\nТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ\r\n',1,NULL,NULL,NULL,NULL,NULL,'N','53','test-5','','0',NULL,3,'2026-12-10 15:44:19'),
+(54,'2026-12-10 17:04:21',1,'2026-12-10 17:04:07',1,10,NULL,'Y',NULL,NULL,500,'Контакты 1',NULL,'','text',NULL,'','text','КОНТАКТЫ 1\r\n\r\n',1,NULL,NULL,NULL,NULL,NULL,'N','54','kontakty-1','','0',NULL,NULL,NULL);
 /*!40000 ALTER TABLE `b_iblock_element` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -6450,7 +6455,7 @@ CREATE TABLE `b_iblock_element_property` (
   KEY `ix_iblock_element_prop_enum` (`VALUE_ENUM`,`IBLOCK_PROPERTY_ID`),
   KEY `ix_iblock_element_prop_num` (`VALUE_NUM`,`IBLOCK_PROPERTY_ID`),
   KEY `ix_iblock_element_prop_val` (`VALUE`(50),`IBLOCK_PROPERTY_ID`,`IBLOCK_ELEMENT_ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=151 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=157 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -6512,7 +6517,13 @@ INSERT INTO `b_iblock_element_property` VALUES
 (147,34,52,'TEST A4','text',NULL,0.0000,''),
 (148,35,52,'8','text',NULL,8.0000,''),
 (149,34,53,'TEST A5','text',NULL,0.0000,''),
-(150,35,53,'58','text',NULL,58.0000,'');
+(150,35,53,'58','text',NULL,58.0000,''),
+(151,36,54,'Москва','text',NULL,0.0000,''),
+(152,37,54,'Россия','text',NULL,0.0000,''),
+(153,39,54,'2026','text',NULL,2026.0000,''),
+(154,40,54,'https://vk.ru','text',NULL,0.0000,''),
+(155,40,54,'https://web.telegram.org','text',NULL,0.0000,''),
+(156,38,54,'112','text',NULL,112.0000,'');
 /*!40000 ALTER TABLE `b_iblock_element_property` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -6662,7 +6673,39 @@ INSERT INTO `b_iblock_fields` VALUES
 (9,'SORT','N','500'),
 (9,'TAGS','N',''),
 (9,'XML_ID','Y',''),
-(9,'XML_IMPORT_START_TIME','N',NULL);
+(9,'XML_IMPORT_START_TIME','N',NULL),
+(10,'ACTIVE','Y','Y'),
+(10,'ACTIVE_FROM','N',''),
+(10,'ACTIVE_TO','N',''),
+(10,'CODE','N','a:8:{s:6:\"UNIQUE\";s:1:\"Y\";s:15:\"TRANSLITERATION\";s:1:\"Y\";s:9:\"TRANS_LEN\";i:100;s:10:\"TRANS_CASE\";s:1:\"L\";s:11:\"TRANS_SPACE\";s:1:\"-\";s:11:\"TRANS_OTHER\";s:1:\"-\";s:9:\"TRANS_EAT\";s:1:\"Y\";s:10:\"USE_GOOGLE\";s:1:\"N\";}'),
+(10,'DETAIL_PICTURE','N','a:17:{s:5:\"SCALE\";s:1:\"N\";s:5:\"WIDTH\";s:0:\"\";s:6:\"HEIGHT\";s:0:\"\";s:13:\"IGNORE_ERRORS\";s:1:\"N\";s:6:\"METHOD\";s:8:\"resample\";s:11:\"COMPRESSION\";i:95;s:18:\"USE_WATERMARK_TEXT\";s:1:\"N\";s:14:\"WATERMARK_TEXT\";s:0:\"\";s:19:\"WATERMARK_TEXT_FONT\";s:0:\"\";s:20:\"WATERMARK_TEXT_COLOR\";s:0:\"\";s:19:\"WATERMARK_TEXT_SIZE\";s:0:\"\";s:23:\"WATERMARK_TEXT_POSITION\";s:2:\"tl\";s:18:\"USE_WATERMARK_FILE\";s:1:\"N\";s:14:\"WATERMARK_FILE\";s:0:\"\";s:20:\"WATERMARK_FILE_ALPHA\";s:0:\"\";s:23:\"WATERMARK_FILE_POSITION\";s:2:\"tl\";s:20:\"WATERMARK_FILE_ORDER\";s:0:\"\";}'),
+(10,'DETAIL_TEXT','N',''),
+(10,'DETAIL_TEXT_TYPE','Y','text'),
+(10,'DETAIL_TEXT_TYPE_ALLOW_CHANGE','N','Y'),
+(10,'IBLOCK_SECTION','N','a:1:{s:22:\"KEEP_IBLOCK_SECTION_ID\";s:1:\"N\";}'),
+(10,'LOG_ELEMENT_ADD','N',NULL),
+(10,'LOG_ELEMENT_DELETE','N',NULL),
+(10,'LOG_ELEMENT_EDIT','N',NULL),
+(10,'LOG_SECTION_ADD','N',NULL),
+(10,'LOG_SECTION_DELETE','N',NULL),
+(10,'LOG_SECTION_EDIT','N',NULL),
+(10,'NAME','Y',''),
+(10,'PREVIEW_PICTURE','N','a:20:{s:5:\"SCALE\";s:1:\"N\";s:5:\"WIDTH\";s:0:\"\";s:6:\"HEIGHT\";s:0:\"\";s:13:\"IGNORE_ERRORS\";s:1:\"N\";s:6:\"METHOD\";s:8:\"resample\";s:11:\"COMPRESSION\";i:95;s:18:\"USE_WATERMARK_TEXT\";s:1:\"N\";s:14:\"WATERMARK_TEXT\";s:0:\"\";s:19:\"WATERMARK_TEXT_FONT\";s:0:\"\";s:20:\"WATERMARK_TEXT_COLOR\";s:0:\"\";s:19:\"WATERMARK_TEXT_SIZE\";s:0:\"\";s:23:\"WATERMARK_TEXT_POSITION\";s:2:\"tl\";s:18:\"USE_WATERMARK_FILE\";s:1:\"N\";s:14:\"WATERMARK_FILE\";s:0:\"\";s:20:\"WATERMARK_FILE_ALPHA\";s:0:\"\";s:23:\"WATERMARK_FILE_POSITION\";s:2:\"tl\";s:20:\"WATERMARK_FILE_ORDER\";s:0:\"\";s:11:\"FROM_DETAIL\";s:1:\"N\";s:18:\"DELETE_WITH_DETAIL\";s:1:\"N\";s:18:\"UPDATE_WITH_DETAIL\";s:1:\"N\";}'),
+(10,'PREVIEW_TEXT','N',''),
+(10,'PREVIEW_TEXT_TYPE','Y','text'),
+(10,'PREVIEW_TEXT_TYPE_ALLOW_CHANGE','N','Y'),
+(10,'SECTION_CODE','N','a:8:{s:6:\"UNIQUE\";s:1:\"N\";s:15:\"TRANSLITERATION\";s:1:\"N\";s:9:\"TRANS_LEN\";i:100;s:10:\"TRANS_CASE\";s:1:\"L\";s:11:\"TRANS_SPACE\";s:1:\"-\";s:11:\"TRANS_OTHER\";s:1:\"-\";s:9:\"TRANS_EAT\";s:1:\"Y\";s:10:\"USE_GOOGLE\";s:1:\"N\";}'),
+(10,'SECTION_DESCRIPTION','N',''),
+(10,'SECTION_DESCRIPTION_TYPE','Y','text'),
+(10,'SECTION_DESCRIPTION_TYPE_ALLOW_CHANGE','N','Y'),
+(10,'SECTION_DETAIL_PICTURE','N','a:17:{s:5:\"SCALE\";s:1:\"N\";s:5:\"WIDTH\";s:0:\"\";s:6:\"HEIGHT\";s:0:\"\";s:13:\"IGNORE_ERRORS\";s:1:\"N\";s:6:\"METHOD\";s:8:\"resample\";s:11:\"COMPRESSION\";i:95;s:18:\"USE_WATERMARK_TEXT\";s:1:\"N\";s:14:\"WATERMARK_TEXT\";s:0:\"\";s:19:\"WATERMARK_TEXT_FONT\";s:0:\"\";s:20:\"WATERMARK_TEXT_COLOR\";s:0:\"\";s:19:\"WATERMARK_TEXT_SIZE\";s:0:\"\";s:23:\"WATERMARK_TEXT_POSITION\";s:2:\"tl\";s:18:\"USE_WATERMARK_FILE\";s:1:\"N\";s:14:\"WATERMARK_FILE\";s:0:\"\";s:20:\"WATERMARK_FILE_ALPHA\";s:0:\"\";s:23:\"WATERMARK_FILE_POSITION\";s:2:\"tl\";s:20:\"WATERMARK_FILE_ORDER\";s:0:\"\";}'),
+(10,'SECTION_NAME','Y',''),
+(10,'SECTION_PICTURE','N','a:20:{s:5:\"SCALE\";s:1:\"N\";s:5:\"WIDTH\";s:0:\"\";s:6:\"HEIGHT\";s:0:\"\";s:13:\"IGNORE_ERRORS\";s:1:\"N\";s:6:\"METHOD\";s:8:\"resample\";s:11:\"COMPRESSION\";i:95;s:18:\"USE_WATERMARK_TEXT\";s:1:\"N\";s:14:\"WATERMARK_TEXT\";s:0:\"\";s:19:\"WATERMARK_TEXT_FONT\";s:0:\"\";s:20:\"WATERMARK_TEXT_COLOR\";s:0:\"\";s:19:\"WATERMARK_TEXT_SIZE\";s:0:\"\";s:23:\"WATERMARK_TEXT_POSITION\";s:2:\"tl\";s:18:\"USE_WATERMARK_FILE\";s:1:\"N\";s:14:\"WATERMARK_FILE\";s:0:\"\";s:20:\"WATERMARK_FILE_ALPHA\";s:0:\"\";s:23:\"WATERMARK_FILE_POSITION\";s:2:\"tl\";s:20:\"WATERMARK_FILE_ORDER\";s:0:\"\";s:11:\"FROM_DETAIL\";s:1:\"N\";s:18:\"DELETE_WITH_DETAIL\";s:1:\"N\";s:18:\"UPDATE_WITH_DETAIL\";s:1:\"N\";}'),
+(10,'SECTION_XML_ID','N',''),
+(10,'SORT','N','500'),
+(10,'TAGS','N',''),
+(10,'XML_ID','Y',''),
+(10,'XML_IMPORT_START_TIME','N',NULL);
 /*!40000 ALTER TABLE `b_iblock_fields` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -6693,7 +6736,9 @@ INSERT INTO `b_iblock_group` VALUES
 (8,1,'X'),
 (8,2,'R'),
 (9,1,'X'),
-(9,2,'R');
+(9,2,'R'),
+(10,1,'X'),
+(10,2,'R');
 /*!40000 ALTER TABLE `b_iblock_group` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -6801,7 +6846,17 @@ INSERT INTO `b_iblock_messages` VALUES
 (9,'SECTION_DELETE','Удалить раздел'),
 (9,'SECTION_EDIT','Изменить раздел'),
 (9,'SECTION_NAME','Раздел'),
-(9,'SECTIONS_NAME','Разделы');
+(9,'SECTIONS_NAME','Разделы'),
+(10,'ELEMENT_ADD','Добавить элемент'),
+(10,'ELEMENT_DELETE','Удалить элемент'),
+(10,'ELEMENT_EDIT','Изменить элемент'),
+(10,'ELEMENT_NAME','Элемент'),
+(10,'ELEMENTS_NAME','Элементы'),
+(10,'SECTION_ADD','Добавить раздел'),
+(10,'SECTION_DELETE','Удалить раздел'),
+(10,'SECTION_EDIT','Изменить раздел'),
+(10,'SECTION_NAME','Раздел'),
+(10,'SECTIONS_NAME','Разделы');
 /*!40000 ALTER TABLE `b_iblock_messages` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -6868,7 +6923,7 @@ CREATE TABLE `b_iblock_property` (
   KEY `ix_iblock_property_1` (`IBLOCK_ID`),
   KEY `ix_iblock_property_3` (`LINK_IBLOCK_ID`),
   KEY `ix_iblock_property_2` (`CODE`)
-) ENGINE=InnoDB AUTO_INCREMENT=36 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=41 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -6884,7 +6939,12 @@ INSERT INTO `b_iblock_property` VALUES
 (32,'2026-11-03 12:23:55',7,'Цвет (HEX)','Y',500,'HEX','','S',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,'a:0:{}',''),
 (33,'2026-12-10 12:44:01',8,'Привязка к товару','Y',500,'product','','E',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,NULL,''),
 (34,'2026-12-10 14:16:18',9,'Автор','Y',500,'AUTHOR','','S',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,NULL,''),
-(35,'2026-12-10 14:16:18',9,'Время чтения в минутах','Y',500,'TIME','','S',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,NULL,'');
+(35,'2026-12-10 14:16:18',9,'Время чтения в минутах','Y',500,'TIME','','S',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,NULL,''),
+(36,'2026-12-10 17:02:22',10,'Город','Y',500,'CITY','','S',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,NULL,''),
+(37,'2026-12-10 17:02:22',10,'Адрес','Y',500,'ADDRESS','','S',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,NULL,''),
+(38,'2026-12-10 17:02:22',10,'Телефон','Y',500,'PHONE','','S',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,NULL,''),
+(39,'2026-12-10 17:02:22',10,'Год','Y',500,'YEAR','','S',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,NULL,''),
+(40,'2026-12-10 17:02:22',10,'Соцсеть','Y',500,'SOCIALS','','S',1,30,'L','Y',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,NULL,'');
 /*!40000 ALTER TABLE `b_iblock_property` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -7229,7 +7289,8 @@ LOCK TABLES `b_iblock_site` WRITE;
 INSERT INTO `b_iblock_site` VALUES
 (7,'s1'),
 (8,'s1'),
-(9,'s1');
+(9,'s1'),
+(10,'s1');
 /*!40000 ALTER TABLE `b_iblock_site` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -7259,7 +7320,8 @@ LOCK TABLES `b_iblock_type` WRITE;
 /*!40000 ALTER TABLE `b_iblock_type` DISABLE KEYS */;
 INSERT INTO `b_iblock_type` VALUES
 ('Katalog','Y','','','N',500),
-('Napolnenie','Y','','','N',500);
+('Napolnenie','Y','','','N',500),
+('Statica','Y','','','N',500);
 /*!40000 ALTER TABLE `b_iblock_type` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -7289,7 +7351,9 @@ INSERT INTO `b_iblock_type_lang` VALUES
 ('Katalog','ru','Каталог','',''),
 ('Katalog','en','Katalog','',''),
 ('Napolnenie','ru','Наполнение','',''),
-('Napolnenie','en','Napolnenie','','');
+('Napolnenie','en','Napolnenie','',''),
+('Statica','ru','Статика','',''),
+('Statica','en','Statica','','');
 /*!40000 ALTER TABLE `b_iblock_type_lang` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -16592,7 +16656,7 @@ CREATE TABLE `b_sale_fuser` (
 LOCK TABLES `b_sale_fuser` WRITE;
 /*!40000 ALTER TABLE `b_sale_fuser` DISABLE KEYS */;
 INSERT INTO `b_sale_fuser` VALUES
-(1,'2026-10-29 12:01:06','2026-12-10 12:11:19',1,'d152113112f8ef75ec7a4bdf55e2fb6c'),
+(1,'2026-10-29 12:01:06','2026-12-10 15:12:35',1,'d152113112f8ef75ec7a4bdf55e2fb6c'),
 (2,'2026-11-16 10:08:54','2026-11-16 10:45:40',3,'bbea0e7dd3e37dcf228524f583f7830d');
 /*!40000 ALTER TABLE `b_sale_fuser` ENABLE KEYS */;
 UNLOCK TABLES;
@@ -19383,7 +19447,7 @@ CREATE TABLE `b_search_content` (
   UNIQUE KEY `UX_B_SEARCH_CONTENT` (`MODULE_ID`,`ITEM_ID`),
   KEY `IX_B_SEARCH_CONTENT_1` (`MODULE_ID`,`PARAM1`(50),`PARAM2`(50)),
   KEY `IX_B_SEARCH_CONTENT_2` (`ENTITY_ID`(50),`ENTITY_TYPE_ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=62 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=63 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -19411,7 +19475,8 @@ INSERT INTO `b_search_content` VALUES
 (58,'2026-12-10 14:18:57','iblock','50',0,NULL,NULL,NULL,'=ID=50&EXTERNAL_ID=50&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Napolnenie&IBLOCK_ID=9&IBLOCK_CODE=Blog&IBLOCK_EXTERNAL_ID=&CODE=test-2','TEST 2','','','Napolnenie','9',NULL,NULL,NULL),
 (59,'2026-12-10 14:19:44','iblock','51',0,NULL,NULL,NULL,'=ID=51&EXTERNAL_ID=51&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Napolnenie&IBLOCK_ID=9&IBLOCK_CODE=Blog&IBLOCK_EXTERNAL_ID=&CODE=test-3','TEST 3','','','Napolnenie','9',NULL,NULL,NULL),
 (60,'2026-12-10 14:20:37','iblock','52',0,NULL,NULL,NULL,'=ID=52&EXTERNAL_ID=52&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Napolnenie&IBLOCK_ID=9&IBLOCK_CODE=Blog&IBLOCK_EXTERNAL_ID=&CODE=test-4','TEST 4','','','Napolnenie','9',NULL,NULL,NULL),
-(61,'2026-12-10 16:26:11','iblock','53',0,NULL,NULL,NULL,'=ID=53&EXTERNAL_ID=53&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Napolnenie&IBLOCK_ID=9&IBLOCK_CODE=Blog&IBLOCK_EXTERNAL_ID=&CODE=test-5','TEST 5','ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ','','Napolnenie','9',NULL,NULL,NULL);
+(61,'2026-12-10 16:26:11','iblock','53',0,NULL,NULL,NULL,'=ID=53&EXTERNAL_ID=53&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Napolnenie&IBLOCK_ID=9&IBLOCK_CODE=Blog&IBLOCK_EXTERNAL_ID=&CODE=test-5','TEST 5','ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ','','Napolnenie','9',NULL,NULL,NULL),
+(62,'2026-12-10 17:04:21','iblock','54',0,NULL,NULL,NULL,'=ID=54&EXTERNAL_ID=54&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Statica&IBLOCK_ID=10&IBLOCK_CODE=Kontakty&IBLOCK_EXTERNAL_ID=&CODE=kontakty-1','Контакты 1','','','Statica','10',NULL,NULL,NULL);
 /*!40000 ALTER TABLE `b_search_content` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -19524,7 +19589,9 @@ INSERT INTO `b_search_content_right` VALUES
 (60,'G1'),
 (60,'G2'),
 (61,'G1'),
-(61,'G2');
+(61,'G2'),
+(62,'G1'),
+(62,'G2');
 /*!40000 ALTER TABLE `b_search_content_right` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -19590,7 +19657,8 @@ INSERT INTO `b_search_content_site` VALUES
 (58,'s1',''),
 (59,'s1',''),
 (60,'s1',''),
-(61,'s1','');
+(61,'s1',''),
+(62,'s1','');
 /*!40000 ALTER TABLE `b_search_content_site` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -19639,7 +19707,8 @@ INSERT INTO `b_search_content_stem` VALUES
 (47,'ru',153,0.2314,9),
 (61,'ru',154,0.1253,1),
 (61,'ru',155,0.8754,128),
-(61,'ru',156,0.8754,129);
+(61,'ru',156,0.8754,129),
+(62,'ru',157,0.2314,1);
 /*!40000 ALTER TABLE `b_search_content_stem` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -19683,7 +19752,8 @@ INSERT INTO `b_search_content_text` VALUES
 (58,'68b329da9893e34099c7d8ad5cb9c940','\n'),
 (59,'68b329da9893e34099c7d8ad5cb9c940','\n'),
 (60,'68b329da9893e34099c7d8ad5cb9c940','\n'),
-(61,'911adf33c52050c1b4bcca02b9b31943','TEST 5\nТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ\n');
+(61,'911adf33c52050c1b4bcca02b9b31943','TEST 5\nТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ\n'),
+(62,'2da1b54da1513c8d1676daf5b24640da','КОНТАКТЫ 1\n\n');
 /*!40000 ALTER TABLE `b_search_content_text` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -19713,6 +19783,7 @@ LOCK TABLES `b_search_content_title` WRITE;
 INSERT INTO `b_search_content_title` VALUES
 (54,'s1',0,'1'),
 (57,'s1',5,'1'),
+(62,'s1',9,'1'),
 (55,'s1',0,'2'),
 (58,'s1',5,'2'),
 (56,'s1',0,'3'),
@@ -19735,7 +19806,8 @@ INSERT INTO `b_search_content_title` VALUES
 (61,'s1',0,'TEST'),
 (53,'s1',0,'TEST-TOV'),
 (48,'s1',6,'TRINITA'),
-(50,'s1',0,'WENDY');
+(50,'s1',0,'WENDY'),
+(62,'s1',0,'КОНТАКТЫ');
 /*!40000 ALTER TABLE `b_search_content_title` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -19818,7 +19890,7 @@ CREATE TABLE `b_search_stem` (
   `STEM` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
   PRIMARY KEY (`ID`),
   UNIQUE KEY `UX_B_SEARCH_STEM` (`STEM`)
-) ENGINE=InnoDB AUTO_INCREMENT=157 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=158 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -19900,6 +19972,7 @@ INSERT INTO `b_search_stem` VALUES
 (152,'КОМФОРТН'),
 (123,'КОНСОЛ'),
 (118,'КОНСОЛЬН'),
+(157,'КОНТАКТ'),
 (64,'КОРПУС'),
 (69,'КРЕСЛ'),
 (126,'КРУГ'),
@@ -24325,7 +24398,7 @@ CREATE TABLE `b_user` (
 LOCK TABLES `b_user` WRITE;
 /*!40000 ALTER TABLE `b_user` DISABLE KEYS */;
 INSERT INTO `b_user` VALUES
-(1,NULL,'RD_DEV_TEST','$6$woXzC5415pRRNRkx$DBisIzc50rn7qVoUa4Au.LWM777djQALujv6Yq1YgaNpg1haF8VXojs1EviVpzzE1uNAo0K7FXDaAHHpuiYur/','$6$FgBurmV8Too2K90t$TnUAx1UYPrS/6/zg5h.1fqCEaNQv2Y8GK/58J4wDHWbZXJXMeVgla.TvUxVUzglX/C1fmopVBbCjLWonH1kAo/','Y','Иван','Скоробогатов','vans281122@gmail.com','2026-12-10 14:11:19','2026-10-29 14:01:06',NULL,NULL,NULL,NULL,'',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2026-10-29 14:01:06',NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,NULL,'ru','N','N'),
+(1,NULL,'RD_DEV_TEST','$6$woXzC5415pRRNRkx$DBisIzc50rn7qVoUa4Au.LWM777djQALujv6Yq1YgaNpg1haF8VXojs1EviVpzzE1uNAo0K7FXDaAHHpuiYur/','$6$FgBurmV8Too2K90t$TnUAx1UYPrS/6/zg5h.1fqCEaNQv2Y8GK/58J4wDHWbZXJXMeVgla.TvUxVUzglX/C1fmopVBbCjLWonH1kAo/','Y','Иван','Скоробогатов','vans281122@gmail.com','2026-12-10 17:12:35','2026-10-29 14:01:06',NULL,NULL,NULL,NULL,'',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2026-10-29 14:01:06',NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,NULL,'ru','N','N'),
 (3,NULL,'vans1414@mail.ru','$6$AS2eHyoqYYNsKDRy$oYhiVDu9Whx0uQTv9X4MeBrjKgwT6mz7KIchUIjoUdGpCIlL9JttVMBth2GbdO7B3ss0mTgr.qpLVIfS8bKwu.','$6$O2xlNU3B69R1P4PX$es0PbJU6DtqFTIy8xY.tOk8ykUxxFHtHdE71e5jY7P8CSgTaLw7neCJKDPWzC34rZpHPuzEmCT3ntFU0q0chx.','Y',NULL,NULL,'vans1414@mail.ru','2026-11-16 12:45:40','2026-11-15 14:29:51','s1',NULL,NULL,NULL,'',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2026-11-15 14:29:51',NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,NULL,'ru','N','N'),
 (4,NULL,'vans14@list.ru','$6$KR90Ei5NmfAth5f0$S1Ue9SM8eQe73f3ek94IuDzt4iJl.zqv8JW5HL8brV81RrTaHGPWCQgg7/Z4JUlWoQdTuEyDXLUqsK4sIXRSx1','$6$MNWuUgxT5hmJR1Xi$qWumdAINJBttvpur1BOq41Jd4BrUToYMJvUzYUUqAeHM7kz2uZlwinW4qtObNMWsXbdeQvqMj0QiyoL8QVJ/v1','Y',NULL,NULL,'vans14@list.ru','2026-11-15 14:34:23','2026-11-15 14:32:32','s1',NULL,NULL,NULL,'',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2026-11-15 14:32:32',NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,NULL,'ru','N','N');
 /*!40000 ALTER TABLE `b_user` ENABLE KEYS */;
@@ -24868,7 +24941,7 @@ CREATE TABLE `b_user_option` (
   PRIMARY KEY (`ID`),
   UNIQUE KEY `ux_user_category_name` (`USER_ID`,`CATEGORY`,`NAME`),
   KEY `ix_b_user_option_category_name` (`CATEGORY`,`NAME`)
-) ENGINE=InnoDB AUTO_INCREMENT=576 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=595 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -24881,7 +24954,7 @@ INSERT INTO `b_user_option` VALUES
 (1,0,'intranet','~gadgets_admin_index','a:1:{i:0;a:1:{s:7:\"GADGETS\";a:12:{s:28:\"ADMIN_ORDERS_GRAPH@111111111\";a:3:{s:6:\"COLUMN\";i:0;s:3:\"ROW\";i:0;s:4:\"HIDE\";s:1:\"N\";}s:22:\"ADMIN_ORDERS@111111111\";a:3:{s:6:\"COLUMN\";i:0;s:3:\"ROW\";i:1;s:4:\"HIDE\";s:1:\"N\";}s:19:\"HTML_AREA@444444444\";a:5:{s:6:\"COLUMN\";i:1;s:3:\"ROW\";i:0;s:4:\"HIDE\";s:1:\"N\";s:8:\"USERDATA\";a:1:{s:7:\"content\";s:805:\"<table class=\"bx-gadgets-info-site-table\" cellspacing=\"0\"><tr>	<td class=\"bx-gadget-gray\">Создатель сайта:</td>	<td>Группа компаний &laquo;1С-Битрикс&raquo;.</td>	<td class=\"bx-gadgets-info-site-logo\" rowspan=\"5\"><img src=\"/bitrix/components/bitrix/desktop/templates/admin/images/site_logo.png\" alt=\"\"></td></tr><tr>	<td class=\"bx-gadget-gray\">Адрес сайта:</td>	<td><a href=\"https://www.1c-bitrix.ru\">www.1c-bitrix.ru</a></td></tr><tr>	<td class=\"bx-gadget-gray\">Сайт сдан:</td>	<td>12 декабря 2010 г.</td></tr><tr>	<td class=\"bx-gadget-gray\">Ответственное лицо:</td>	<td>Иван Иванов</td></tr><tr>	<td class=\"bx-gadget-gray\">E-mail:</td>	<td><a href=\"mailto:info@1c-bitrix.ru\">info@1c-bitrix.ru</a></td></tr></table>\";}s:8:\"SETTINGS\";a:1:{s:9:\"TITLE_STD\";s:34:\"Информация о сайте\";}}s:24:\"ADMIN_SECURITY@555555555\";a:3:{s:6:\"COLUMN\";i:1;s:3:\"ROW\";i:1;s:4:\"HIDE\";s:1:\"N\";}s:25:\"ADMIN_SITESPEED@666666777\";a:3:{s:6:\"COLUMN\";i:1;s:3:\"ROW\";i:2;s:4:\"HIDE\";s:1:\"N\";}s:23:\"ADMIN_PERFMON@666666666\";a:3:{s:6:\"COLUMN\";i:1;s:3:\"ROW\";i:3;s:4:\"HIDE\";s:1:\"N\";}s:24:\"ADMIN_PRODUCTS@111111111\";a:3:{s:6:\"COLUMN\";i:1;s:3:\"ROW\";i:6;s:4:\"HIDE\";s:1:\"N\";}s:20:\"ADMIN_INFO@333333333\";a:3:{s:6:\"COLUMN\";i:1;s:3:\"ROW\";i:7;s:4:\"HIDE\";s:1:\"N\";}s:25:\"ADMIN_CHECKLIST@777888999\";a:3:{s:6:\"COLUMN\";i:1;s:3:\"ROW\";i:8;s:4:\"HIDE\";s:1:\"N\";}s:19:\"RSSREADER@777777777\";a:4:{s:6:\"COLUMN\";i:1;s:3:\"ROW\";i:9;s:4:\"HIDE\";s:1:\"N\";s:8:\"SETTINGS\";a:3:{s:9:\"TITLE_STD\";s:33:\"Новости 1С-Битрикс\";s:3:\"CNT\";i:10;s:7:\"RSS_URL\";s:45:\"https://www.1c-bitrix.ru/about/life/news/rss/\";}}s:23:\"ADMIN_MARKETPALCE@22549\";a:3:{s:6:\"COLUMN\";i:1;s:3:\"ROW\";i:4;s:4:\"HIDE\";s:1:\"N\";}s:22:\"ADMIN_MOBILESHOP@13391\";a:3:{s:6:\"COLUMN\";i:1;s:3:\"ROW\";i:5;s:4:\"HIDE\";s:1:\"N\";}}}}','Y'),
 (2,1,'favorite','favorite_menu','a:1:{s:5:\"stick\";s:1:\"N\";}','N'),
 (3,1,'admin_panel','settings','a:2:{s:4:\"edit\";s:3:\"off\";s:9:\"collapsed\";s:2:\"on\";}','N'),
-(6,1,'admin_menu','pos','a:1:{s:8:\"sections\";s:250:\"menu_fileman,menu_iblock_/catalog,menu_system,menu_site,menu_iblock_/Katalog,menu_iblock,iblock_import,menu_iblock_/Katalog/6,menu_sale_settings,menu_catalog_prices,iblock_admin,menu_iblock_%2FKatalog%2F7,menu_users,menu_iblock_/Napolnenie,urlrewrite\";}','N'),
+(6,1,'admin_menu','pos','a:1:{s:8:\"sections\";s:308:\"menu_fileman,menu_iblock_/catalog,menu_system,menu_site,menu_iblock_/Katalog,menu_iblock,iblock_import,menu_iblock_/Katalog/6,menu_sale_settings,menu_catalog_prices,iblock_admin,menu_iblock_%2FKatalog%2F7,menu_users,menu_iblock_/Napolnenie,urlrewrite,menu_seo,menu_iblock_/Statica,menu_iblock_%2FStatica%2F10\";}','N'),
 (12,1,'main.ui.filter','tbl_iblock_admin_46f22f2a56ddd091f4b2b2c35c5ca989','a:6:{s:14:\"use_pin_preset\";b:1;s:15:\"deleted_presets\";a:0:{}s:15:\"default_presets\";a:0:{}s:7:\"default\";s:14:\"default_filter\";s:6:\"filter\";s:14:\"default_filter\";s:7:\"filters\";a:0:{}}','N'),
 (13,1,'main.interface.grid','tbl_iblock_admin_46f22f2a56ddd091f4b2b2c35c5ca989','a:3:{s:5:\"views\";a:1:{s:7:\"default\";a:3:{s:7:\"columns\";s:0:\"\";s:13:\"columns_sizes\";a:3:{s:6:\"expand\";i:1;s:7:\"columns\";a:0:{}s:7:\"resized\";a:0:{}}s:15:\"sticked_columns\";a:0:{}}}s:7:\"filters\";a:0:{}s:12:\"current_view\";s:7:\"default\";}','N'),
 (14,1,'main.ui.filter','tbl_iblock_property_admin_1','a:6:{s:14:\"use_pin_preset\";b:1;s:15:\"deleted_presets\";a:0:{}s:15:\"default_presets\";a:0:{}s:7:\"default\";s:14:\"default_filter\";s:6:\"filter\";s:14:\"default_filter\";s:7:\"filters\";a:0:{}}','N'),
@@ -24936,7 +25009,13 @@ INSERT INTO `b_user_option` VALUES
 (543,1,'main.interface.grid','tbl_iblock_element_cbf297cb2f3a4288696dd386470bfe3d','a:3:{s:5:\"views\";a:1:{s:7:\"default\";a:3:{s:7:\"columns\";s:0:\"\";s:13:\"columns_sizes\";a:3:{s:6:\"expand\";i:1;s:7:\"columns\";a:0:{}s:7:\"resized\";a:0:{}}s:15:\"sticked_columns\";a:0:{}}}s:7:\"filters\";a:0:{}s:12:\"current_view\";s:7:\"default\";}','N'),
 (544,1,'main.ui.filter','tbl_iblock_ee782393a23e7b1d810fb68eec94b065','a:6:{s:14:\"use_pin_preset\";b:1;s:15:\"deleted_presets\";a:0:{}s:15:\"default_presets\";a:0:{}s:7:\"default\";s:14:\"default_filter\";s:6:\"filter\";s:14:\"default_filter\";s:7:\"filters\";a:0:{}}','N'),
 (545,1,'main.interface.grid','tbl_iblock_ee782393a23e7b1d810fb68eec94b065','a:3:{s:5:\"views\";a:1:{s:7:\"default\";a:3:{s:7:\"columns\";s:0:\"\";s:13:\"columns_sizes\";a:3:{s:6:\"expand\";i:1;s:7:\"columns\";a:0:{}s:7:\"resized\";a:0:{}}s:15:\"sticked_columns\";a:0:{}}}s:7:\"filters\";a:0:{}s:12:\"current_view\";s:7:\"default\";}','N'),
-(558,1,'html_editor','user_settings_','a:3:{s:14:\"split_vertical\";i:0;s:4:\"view\";s:5:\"split\";s:13:\"taskbar_shown\";i:1;}','N');
+(558,1,'html_editor','user_settings_','a:3:{s:14:\"split_vertical\";i:0;s:4:\"view\";s:5:\"split\";s:13:\"taskbar_shown\";i:1;}','N'),
+(583,1,'main.ui.filter','tbl_iblock_admin_874370688f9377528ded0be06971c6db','a:6:{s:14:\"use_pin_preset\";b:1;s:15:\"deleted_presets\";a:0:{}s:15:\"default_presets\";a:0:{}s:7:\"default\";s:14:\"default_filter\";s:6:\"filter\";s:14:\"default_filter\";s:7:\"filters\";a:0:{}}','N'),
+(584,1,'main.interface.grid','tbl_iblock_admin_874370688f9377528ded0be06971c6db','a:3:{s:5:\"views\";a:1:{s:7:\"default\";a:3:{s:7:\"columns\";s:0:\"\";s:13:\"columns_sizes\";a:3:{s:6:\"expand\";i:1;s:7:\"columns\";a:0:{}s:7:\"resized\";a:0:{}}s:15:\"sticked_columns\";a:0:{}}}s:7:\"filters\";a:0:{}s:12:\"current_view\";s:7:\"default\";}','N'),
+(590,1,'main.ui.filter','tbl_iblock_element_c51a522ce3374f7190d200e56de5a51f','a:6:{s:14:\"use_pin_preset\";b:1;s:15:\"deleted_presets\";a:0:{}s:15:\"default_presets\";a:0:{}s:7:\"default\";s:14:\"default_filter\";s:6:\"filter\";s:14:\"default_filter\";s:7:\"filters\";a:1:{s:14:\"default_filter\";a:0:{}}}','N'),
+(592,1,'main.interface.grid','tbl_iblock_element_c51a522ce3374f7190d200e56de5a51f','a:3:{s:5:\"views\";a:1:{s:7:\"default\";a:3:{s:7:\"columns\";s:0:\"\";s:13:\"columns_sizes\";a:3:{s:6:\"expand\";i:1;s:7:\"columns\";a:0:{}s:7:\"resized\";a:0:{}}s:15:\"sticked_columns\";a:0:{}}}s:7:\"filters\";a:0:{}s:12:\"current_view\";s:7:\"default\";}','N'),
+(593,1,'main.ui.filter','tbl_iblock_874370688f9377528ded0be06971c6db','a:6:{s:14:\"use_pin_preset\";b:1;s:15:\"deleted_presets\";a:0:{}s:15:\"default_presets\";a:0:{}s:7:\"default\";s:14:\"default_filter\";s:6:\"filter\";s:14:\"default_filter\";s:7:\"filters\";a:0:{}}','N'),
+(594,1,'main.interface.grid','tbl_iblock_874370688f9377528ded0be06971c6db','a:3:{s:5:\"views\";a:1:{s:7:\"default\";a:3:{s:7:\"columns\";s:0:\"\";s:13:\"columns_sizes\";a:3:{s:6:\"expand\";i:1;s:7:\"columns\";a:0:{}s:7:\"resized\";a:0:{}}s:15:\"sticked_columns\";a:0:{}}}s:7:\"filters\";a:0:{}s:12:\"current_view\";s:7:\"default\";}','N');
 /*!40000 ALTER TABLE `b_user_option` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -25142,7 +25221,7 @@ INSERT INTO `b_user_stored_auth` VALUES
 (39,1,'2026-11-16 10:42:33','2026-11-16 10:42:33','mhlrocQYkYT8E7WNVz7tp5XBw6gwYQ7G','N',0),
 (40,1,'2026-11-16 10:45:28','2026-11-16 10:45:28','Ex0qdzPlRx5tmifCGpxnc0V3aNvQI6R5','N',0),
 (41,3,'2026-11-16 10:45:40','2026-11-16 10:45:40','4fBsURfc6G2aqzgacN7rl0kw18EJvTHb','N',0),
-(42,1,'2026-12-06 13:34:02','2026-12-10 11:15:23','ndaqFFwkbnxRM7gLL7SiaO7Od0uP2pAa','N',0),
+(42,1,'2026-12-06 13:34:02','2026-12-10 15:12:35','ndaqFFwkbnxRM7gLL7SiaO7Od0uP2pAa','N',0),
 (43,1,'2026-12-10 12:11:19','2026-12-10 12:11:19','PnSXNw78WQxUKm00seaPGS2UAQqSER2h','N',0);
 /*!40000 ALTER TABLE `b_user_stored_auth` ENABLE KEYS */;
 UNLOCK TABLES;
@@ -25753,4 +25832,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-10 16:32:58
+-- Dump completed on 2026-12-10 17:37:50

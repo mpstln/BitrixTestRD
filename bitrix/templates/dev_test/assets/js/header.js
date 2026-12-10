@@ -7,13 +7,14 @@ export function initializeHeader() {
   const favoritesModal = document.getElementById("modal-favorites");
   const loginModal = document.getElementById("modal-login");
   const registrationModal = document.getElementById("modal-registration");
+  const contactsModal = document.getElementById("modal-contacts");
   const closeButtons = document.querySelectorAll(".modal__close");
 
   let scrollPosition = 0;
 
   // Функция закрытия всех модальных окон
   function closeAllModals() {
-    const allModals = [cartModal, favoritesModal, loginModal, registrationModal];
+    const allModals = [cartModal, favoritesModal, loginModal, registrationModal, contactsModal];
     allModals.forEach((modal) => {
       if (modal.classList.contains("modal--show")) {
         closeModal(modal);
@@ -85,6 +86,13 @@ export function initializeHeader() {
   const registrationButton = document.querySelector('.header__link img[alt="Регистрация"]');
   if (registrationButton)
     registrationButton.addEventListener("click", () => openModal(registrationModal));
+
+  document.querySelectorAll(".js-open-contacts").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      openModal(contactsModal);
+    });
+  });
 
   // Добавляем события для закрытия модальных окон при клике на кнопки закрытия
   closeButtons.forEach((button) => {
@@ -264,6 +272,7 @@ export function initializeHeader() {
     if (
       !event.target.closest(".modal__content") &&
       !event.target.closest(".header__link") &&
+      !event.target.closest(".js-open-contacts") &&
       !event.target.closest(".buy-button") &&
       !event.target.closest(".slider__button") &&
       !event.target.closest(".product-modal__buy-button")

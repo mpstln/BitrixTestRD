@@ -1,3 +1,7 @@
+  <?php global $arContacts; ?>
+  <footer class="footer section-container">
+    <p class="footer__text">© <?= htmlspecialcharsbx($arContacts['YEAR'] ?? date('Y')) ?> Elfen Lied</p>
+  </footer>
 
   <div class="loader-wrapper">
     <span class="loader"></span>

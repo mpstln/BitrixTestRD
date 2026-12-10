@@ -1,6 +1,34 @@
 <?
   require_once($_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php');
+
   global $USER; 
+  CModule::IncludeModule('iblock'); 
+  CModule::includeModule('catalog');
+
+  $arContacts = [
+    'CITY' => '',
+    'ADDRESS' => '',
+    'PHONE' => '',
+    'YEAR' => date('Y'),
+    'SOCIALS' => []
+  ];
+
+  $resContacts = CIBlockElement::GetList(
+    ['SORT' => 'ASC'],
+    ['IBLOCK_ID' => 10, 'ACTIVE' => 'Y'],
+    false,
+    ['nTopCount' => 1],
+    ['ID', 'IBLOCK_ID', 'PROPERTY_CITY', 'PROPERTY_ADDRESS', 'PROPERTY_PHONE', 'PROPERTY_YEAR', 'PROPERTY_SOCIALS']
+  );
+
+  if ($obContact = $resContacts->GetNextElement()) {
+    $props = $obContact->GetProperties();
+    $arContacts['CITY'] = $props['CITY']['VALUE'] ?? '';
+    $arContacts['ADDRESS'] = $props['ADDRESS']['VALUE'] ?? '';
+    $arContacts['PHONE'] = $props['PHONE']['VALUE'] ?? '';
+    $arContacts['YEAR'] = $props['YEAR']['VALUE'] ?: date('Y');
+    $arContacts['SOCIALS'] = is_array($props['SOCIALS']['VALUE']) ? $props['SOCIALS']['VALUE'] : array_filter([$props['SOCIALS']['VALUE'] ?? '']);
+  }
 ?>
 
 <!DOCTYPE html>
@@ -17,10 +45,6 @@
   <?= $APPLICATION->ShowHead() ?>
 </head>
 <?= $APPLICATION->ShowPanel() ?>
-<? 
-CModule::IncludeModule('iblock'); 
-CModule::includeModule('catalog');
-?>
 <body class="page">
   <!-- HEADER -->
   <header class="header">
@@ -39,7 +63,7 @@ CModule::includeModule('catalog');
           </div>
           <div class="header__section">
             <a href="/#blog" class="header__link">Блог</a>
-            <a href="#" class="header__link">Контакты</a>
+            <a href="#" class="header__link js-open-contacts">Контакты</a>
           </div>
         </nav>
       </div>
@@ -72,7 +96,7 @@ CModule::includeModule('catalog');
               <img src="<?= SITE_TEMPLATE_PATH ?>/assets/icons/basket.svg" alt="Корзина" class="header__icon" />
             </a>
             <a href="#" class="header__link">
-              <img src="<?= SITE_TEMPLATE_PATH ?>/assets/icons/phone.svg" alt="Телефон" class="header__icon">
+              <img src="<?= SITE_TEMPLATE_PATH ?>/assets/icons/phone.svg" alt="Телефон" class="header__icon js-open-contacts">
             </a>
           </div>
         </div>
@@ -173,6 +197,51 @@ CModule::includeModule('catalog');
             </div>
           </form>
         </div>
+      </div>
+
+      <!-- Contacts modal -->
+      <div id="modal-contacts" class="modal modal--hidden">
+        <div class="modal__overlay"></div>
+          <div class="modal__content">
+            <button class="modal__close"></button>
+            <h2 class="modal__title">Контакты</h2>
+            <div class="contacts-modal__body">
+              <?php if (!empty($arContacts['CITY'])): ?>
+                <div class="contacts-modal__row">
+                  <span class="contacts-modal__label">ГОРОД</span>
+                  <p class="contacts-modal__value"><?= htmlspecialcharsbx($arContacts['CITY']) ?></p>
+                </div>
+              <?php endif; ?>
+
+              <?php if (!empty($arContacts['ADDRESS'])): ?>
+                <div class="contacts-modal__row">
+                  <span class="contacts-modal__label">АДРЕС</span>
+                  <p class="contacts-modal__value"><?= htmlspecialcharsbx($arContacts['ADDRESS']) ?></p>
+                </div>
+              <?php endif; ?>
+
+              <?php if (!empty($arContacts['PHONE'])): ?>
+                <div class="contacts-modal__row">
+                  <span class="contacts-modal__label">ТЕЛЕФОН</span>
+                  <a href="tel:<?= preg_replace('/[^+\d]/', '', $arContacts['PHONE']) ?>" class="contacts-modal__value contacts-modal__link"><?= htmlspecialcharsbx($arContacts['PHONE']) ?></a>
+                </div>
+              <?php endif; ?>
+
+              <?php if (!empty($arContacts['SOCIALS'])): ?>
+                <div class="contacts-modal__row">
+                  <span class="contacts-modal__label">СОЦСЕТИ</span>
+                  <div class="contacts-modal__socials">
+                    <?php foreach ($arContacts['SOCIALS'] as $social):
+                      $url = strpos($social, 'http') === 0 ? $social : 'https://' . $social;
+                      $label = preg_replace('#^https?://(www\.|web\.)?#', '', rtrim($social, '/'));
+                      ?>
+                      <a href="<?= htmlspecialcharsbx($url) ?>" target="_blank" rel="noopener noreferrer" class="contacts-modal__social-item"><?= htmlspecialcharsbx($label) ?></a>
+                    <?php endforeach; ?>
+                  </div>
+                </div>
+              <?php endif; ?>
+            </div>
+          </div>
       </div>
     </div>
   </header>
