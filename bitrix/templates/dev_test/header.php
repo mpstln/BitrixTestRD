@@ -28,16 +28,16 @@ CModule::includeModule('catalog');
       <!--  контейнер для логотипа и 2 секций  -->
       <div class="header__main">
         <div class="header__logo">
-          <a href="">Elfen lied</a>
+          <a href="/">Elfen lied</a>
         </div>
         <nav class="header__nav">
           <div class="header__section">
-            <a href="#" class="header__link">
+            <a href="/#catalog" class="header__link">
               <img src="<?= SITE_TEMPLATE_PATH ?>/assets/icons/menu.svg" alt="Каталог" class="header__icon" />Каталог
             </a>
           </div>
           <div class="header__section">
-            <a href="#" class="header__link">Блог</a>
+            <a href="/#blog" class="header__link">Блог</a>
             <a href="#" class="header__link">Контакты</a>
           </div>
         </nav>

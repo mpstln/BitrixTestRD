@@ -103,22 +103,22 @@ header('X-Has-More: ' . ($page < $totalPages ? 'true' : 'false'));
 foreach ($products as $product) {
     ?>
     <div class="product-card" style="cursor: pointer;"
-         data-product-id="<?=htmlspecialcharsbx($product['id'])?>"
-         data-name="<?=htmlspecialcharsbx($product['name'])?>"
-         data-description="<?=htmlspecialcharsbx($product['description'])?>"
-         data-price="<?=htmlspecialcharsbx($product['price'])?>"
-         data-image="<?=htmlspecialcharsbx($product['image'])?>"
-         data-color="<?=htmlspecialcharsbx($product['color_indicator'])?>">
+         data-product-id="<?=$product['id']?>"
+         data-name="<?=$product['name']?>"
+         data-description="<?=$product['description']?>"
+         data-price="<?=$product['price']?>"
+         data-image="<?=$product['image']?>"
+         data-color="<?=$product['color_indicator']?>">
         <div class="product-card__image">
-            <div class="product-color-indicator" style="background-color: <?=htmlspecialcharsbx($product['color_indicator'])?>;"></div>
-            <img src="<?=htmlspecialcharsbx($product['image'])?>" alt="<?=htmlspecialcharsbx($product['name'])?>">
+            <div class="product-color-indicator" style="background-color: <?=$product['color_indicator']?>;"></div>
+            <img src="<?=$product['image']?>" alt="<?=$product['name']?>">
         </div>
-        <h3 class="product-card__name"><?=htmlspecialcharsbx($product['name'])?></h3>
-        <p class="product-card__description"><?=htmlspecialcharsbx($product['category'])?></p>
+        <h3 class="product-card__name"><?=$product['name']?></h3>
+        <p class="product-card__description"><?=$product['category']?></p>
         <div class="product-card__footer">
             <div class="product-card__price--wrapper">
                 <span class="price product-card__price">
-                    <?=htmlspecialcharsbx($product['price'])?>
+                    <?=$product['price']?>
                     <span class="currency product-card__currency">₽</span>
                 </span>
             </div>

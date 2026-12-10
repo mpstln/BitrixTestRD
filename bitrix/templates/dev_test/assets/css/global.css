@@ -29,6 +29,7 @@ html {
 	background-color: var(--color-lavender);
 	color: var(--color-white);
 	overflow-x: hidden;
+	scroll-behavior: smooth;
 }
 
 article,

@@ -75,8 +75,8 @@
 
 .blog-slider__item {
   position: relative;
-  flex: 0 0 33.333%;
-  width: 100%;
+  flex: 0 0 580px;
+  width: 580px;
   max-width: 580px;
   height: 376px;
   display: flex;

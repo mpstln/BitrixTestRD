@@ -33,14 +33,9 @@ export function initializeBlog() {
 
   // Функция для определения количества отображаемых слайдов
   function getSlidesToShow() {
-    const width = window.innerWidth;
-    if (width <= 420) {
-      return 1;
-    } else if (width <= 880) {
-      return 2;
-    } else {
-      return 3;
-    }
+    const containerWidth = blogSliderWrapper.parentElement.clientWidth;
+    const itemWidth = slides[0]?.offsetWidth || 580;
+    return Math.max(1, Math.floor(containerWidth / itemWidth));
   }
 
   // Функция для создания и обновления точек пагинации
@@ -70,13 +65,16 @@ export function initializeBlog() {
 
   // Функция для перехода к определенному слайду
   function goToSlide(index) {
-    // Ограничение индекса в допустимых пределах
-    currentIndex = Math.max(0, Math.min(index, totalSlides - slidesToShow));
+    const maxIndex = (Math.ceil(totalSlides / slidesToShow) - 1) * slidesToShow;
+    currentIndex = Math.max(0, Math.min(index, maxIndex));
 
-    // Перемещаем слайдер с помощью transform
-    blogSliderWrapper.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+    const parentStyle = getComputedStyle(blogSliderWrapper.parentElement);
+    const parentInnerWidth =blogSliderWrapper.parentElement.clientWidth-parseFloat(parentStyle.paddingLeft)-parseFloat(parentStyle.paddingRight);
+    const maxTranslate = Math.max(0, blogSliderWrapper.scrollWidth - parentInnerWidth);
 
-    // Обновляем пагинацию
+    const offset = Math.min(currentIndex * slideWidth, maxTranslate);
+
+    blogSliderWrapper.style.transform = `translateX(-${offset}px)`;
     updatePagination();
   }
 
@@ -98,7 +96,7 @@ export function initializeBlog() {
 
     if (Math.abs(deltaX) > SWIPE_THRESHOLD) {
       isDragging = false; // Остановка дальнейшего перемещения
-      if (deltaX > 0 && currentIndex < totalSlides - slidesToShow) {
+      if (deltaX > 0 && currentIndex < (Math.ceil(totalSlides / slidesToShow) - 1) * slidesToShow) {
         goToSlide(currentIndex + slidesToShow); // Свайп влево
       } else if (deltaX < 0 && currentIndex > 0) {
         goToSlide(currentIndex - slidesToShow); // Свайп вправо
@@ -144,7 +142,7 @@ export function initializeBlog() {
     slideWidth = slides[0].offsetWidth + gap;
 
     // Пересчитываем текущий индекс, чтобы не выходить за пределы
-    currentIndex = Math.max(0, Math.min(currentIndex, totalSlides - slidesToShow));
+    currentIndex = Math.max(0, Math.min(currentIndex, (Math.ceil(totalSlides / slidesToShow) - 1) * slidesToShow));
 
     // Обновляем слайдер
     goToSlide(currentIndex);
