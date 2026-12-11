@@ -120,6 +120,26 @@ if ($obContact = $resContacts->GetNextElement()) {
           <div class="cart__list">
           </div>
           <!-- end cart list -->
+          <!-- buy -->
+          <form id="checkout-form" class="cart-checkout-form" style="display: none;" novalidate>
+            <div class="input-wrapper">
+              <label class="modal__label" for="order-name">ИМЯ *</label>
+              <input class="modal__field" type="text" id="order-name" name="name" value="<?= htmlspecialcharsbx($USER->GetFirstName()) ?>" placeholder=" " />
+            </div>
+            <div class="input-wrapper">
+              <label class="modal__label" for="order-address">АДРЕС *</label>
+              <input class="modal__field" type="text" id="order-address" name="address" placeholder=" " />
+            </div>
+            <div class="input-wrapper">
+              <label class="modal__label" for="order-phone">ТЕЛЕФОН *</label>
+              <input class="modal__field" type="tel" id="order-phone" name="phone" placeholder=" " />
+            </div>
+            <div class="input-wrapper last-input-wrapper">
+              <label class="modal__label" for="order-email">E-MAIL *</label>
+              <input class="modal__field" type="email" id="order-email" name="email" value="<?= htmlspecialcharsbx($USER->GetEmail()) ?>" placeholder=" " />
+            </div>
+          </form>
+          <!-- end buy -->
           <!-- cart footer -->
           <div class="cart__footer">
             <div class="cart__total-wrapper">

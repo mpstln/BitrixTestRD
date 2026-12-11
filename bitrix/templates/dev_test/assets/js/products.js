@@ -228,7 +228,8 @@ export function initializeProducts() {
           price: card.querySelector(".product-card__price").textContent.trim(),
           color_indicator: card.querySelector(".product-color-indicator")?.style.backgroundColor || card.dataset.color || "",
           image: card.querySelector("img").src,
-          quantity: 1
+          quantity: 1,
+          id: card.dataset.productId,
         };
 
         addToCartWithAnimation(product, card);
@@ -311,6 +312,7 @@ export function initializeProducts() {
           color_indicator: "", // Цвет, если применимо
           image: imageElement.src,
           quantity: 1,
+          id: product.id,
         };
 
         addToCartWithAnimation(cartProduct, imageElement);
@@ -387,6 +389,7 @@ export function initializeProducts() {
       color_indicator: "",
       image: imageElement ? imageElement.src : "",
       quantity: 1,
+      id: buyButton.dataset.productId,
     };
 
     addToCartWithAnimation(product, imageElement);

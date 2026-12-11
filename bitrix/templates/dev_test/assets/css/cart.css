@@ -260,3 +260,22 @@
         font-size: 1.875rem;
     }
 }
+
+.cart-checkout-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    max-width: 522px;
+    margin: 16px auto 24px auto;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.cart-checkout-form .input-wrapper {
+    margin-bottom: 0;
+}
+
+.cart__checkout-button {
+    cursor: pointer;
+}

@@ -1,8 +1,51 @@
 // Инициализируем массив товаров в корзине
 export let cartItems = [];
 
+function syncCart(data) {
+  $.post("/ajax/cart.php", data, (res) => {
+    if (!res) return;
+    cartItems = [];
+    const list = document.querySelector(".cart__list");
+    if (list) list.innerHTML = "";
+    res.items.forEach((item) => renderCartItem(item));
+    const totalEl = document.querySelector(".cart__total-amount");
+    if (totalEl) totalEl.innerHTML = `${res.total} <span class="currency cart__total-currency">₽</span>`;
+    checkCartEmptyState();
+  }, "json");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  syncCart({ action: "list" });
+
+  document.querySelector(".cart__checkout-button")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    const form = document.getElementById("checkout-form");
+    if (!form) return;
+    form.querySelectorAll(".error-message").forEach((el) => el.remove());
+    form.querySelectorAll(".input-error").forEach((el) => el.classList.remove("input-error"));
+
+    $.post("/ajax/cart.php", $(form).serialize() + "&action=checkout", (res) => {
+      if (res && res.success) {
+        window.location.href = res.redirect;
+      } else if (res && res.errors) {
+        for (const field in res.errors) {
+          const input = form.querySelector(`[name="${field}"]`);
+          if (input) {
+            input.classList.add("input-error");
+            input.insertAdjacentHTML("afterend", `<div class="error-message">${res.errors[field]}</div>`);
+          }
+        }
+      }
+    }, "json");
+  });
+});
+
 // Функция добавления товара в корзину
 export function addToCart(product) {
+  syncCart({ action: "add", id: product.id || 0, name: product.name });
+}
+
+function renderCartItem(product) {
   // Проверяем, существует ли товар уже в корзине
   const existingProduct = cartItems.find((item) => item.name === product.name);
 
@@ -18,7 +61,7 @@ export function addToCart(product) {
     // Если товар отсутствует в корзине, добавляем его как новый
     const priceWithoutCurrency = product.price.replace("₽", "").trim(); // Убираем валютный знак из цены
     const cartItemHTML = `
-      <div class="cart-item" data-name="${product.name}">
+      <div class="cart-item" data-name="${product.name}" data-id="${product.id || ''}">
         <div class="cart-item__image-wrapper">
           <img src="${product.image}" alt="${product.name}" class="cart-item__image" />
         </div>
@@ -87,15 +130,18 @@ export function checkCartEmptyState() {
   const cartList = cartModal.querySelector(".cart__list");
   const cartFooter = cartModal.querySelector(".cart__footer");
   const emptyMessage = cartModal.querySelector(".title-empty-message");
+  const checkoutForm = document.getElementById("checkout-form");
 
   // Если корзина пустая, скрываем заголовок, список и подвал, показываем сообщение
   if (cartItems.length === 0) {
+    if (checkoutForm) checkoutForm.style.display = "none";
     modalTitle.style.visibility = "hidden";
     cartList.style.display = "none";
     cartFooter.style.display = "none";
     emptyMessage.style.display = "block";
   } else {
     // Если в корзине есть товары, отображаем заголовок, список и подвал, скрываем сообщение
+    if (checkoutForm) checkoutForm.style.display = "flex";
     modalTitle.style.visibility = "visible";
     cartList.style.display = "block";
     cartFooter.style.display = "flex";
@@ -133,6 +179,7 @@ export function addQuantityListeners() {
       if (product.quantity > 1) {
         product.quantity--; // Уменьшаем количество товара
         quantityValueElement.textContent = product.quantity; // Обновляем количество в интерфейсе
+        syncCart({ action: "update", id: cartItemElement.dataset.id, quantity: product.quantity });
         updateTotalAmount(); // Обновляем общую сумму
       }
     });
@@ -141,6 +188,7 @@ export function addQuantityListeners() {
     updatedPlusButton.addEventListener("click", () => {
       product.quantity++; // Увеличиваем количество товара
       quantityValueElement.textContent = product.quantity; // Обновляем количество в интерфейсе
+      syncCart({ action: "update", id: cartItemElement.dataset.id, quantity: product.quantity });
       updateTotalAmount(); // Обновляем общую сумму
     });
 
@@ -152,7 +200,7 @@ export function addQuantityListeners() {
       setTimeout(() => {
         cartItems = cartItems.filter((item) => item.name !== itemName); // Удаляем товар из массива
         cartItemElement.remove(); // Удаляем элемент из DOM
-
+        syncCart({ action: "remove", id: cartItemElement.dataset.id });
         updateTotalAmount(); // Обновляем общую сумму
         checkCartEmptyState(); // Проверяем, пустая ли корзина
       }, 500);
