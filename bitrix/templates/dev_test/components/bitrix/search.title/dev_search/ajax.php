@@ -15,9 +15,10 @@ if (!empty($arResult["CATEGORIES"]) && $arResult["CATEGORIES_ITEMS_EXISTS"]): ?>
         <?php if (isset($arItem["ITEM_ID"])): ?>
           <?php
           $el = CIBlockElement::GetList([], ['IBLOCK_ID' => 7, 'ID' => $arItem["ITEM_ID"]], false, false, ['ID', 'NAME', 'PREVIEW_TEXT', 'PREVIEW_PICTURE', 'PROPERTY_ART', 'PROPERTY_HEX'])->GetNext();
-          $price = CPrice::GetBasePrice($arItem["ITEM_ID"]);
+          global $USER;
+          $arPrice = CCatalogProduct::GetOptimalPrice($el['ID'], 1, $USER->GetUserGroupArray());
+          $priceStr = number_format($arPrice['RESULT_PRICE']['DISCOUNT_PRICE'] ?? 0, 0, '', ' ');
           $img = $el['PREVIEW_PICTURE'] ? CFile::GetPath($el['PREVIEW_PICTURE']) : '/bitrix/templates/dev_test/assets/images/no-image.png';
-          $priceStr = number_format($price['PRICE'] ?? 0, 0, '', ' ');
           ?>
           <div class="search-result-item js-search-modal-item"
                data-id="<?= $el['ID'] ?>"

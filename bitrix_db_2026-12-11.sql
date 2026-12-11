@@ -144,7 +144,7 @@ CREATE TABLE `b_agent` (
   KEY `ix_agent_act_period_next_exec` (`ACTIVE`,`IS_PERIOD`,`NEXT_EXEC`),
   KEY `ix_agent_next_exec` (`NEXT_EXEC`),
   KEY `ix_agent_module_act` (`MODULE_ID`,`ACTIVE`)
-) ENGINE=InnoDB AUTO_INCREMENT=178 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=181 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -154,61 +154,61 @@ CREATE TABLE `b_agent` (
 LOCK TABLES `b_agent` WRITE;
 /*!40000 ALTER TABLE `b_agent` DISABLE KEYS */;
 INSERT INTO `b_agent` VALUES
-(1,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CCaptchaAgent\",\"DeleteOldCaptcha\"],\"arguments\":[3600]}','Y','2026-12-10 16:45:40','2026-12-10 17:45:40',NULL,3600,'N',NULL,'N',0),
-(2,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CSiteCheckerTest\",\"CommonTest\"],\"arguments\":[]}','Y','2026-12-10 09:36:45','2026-12-11 09:36:45',NULL,86400,'N',NULL,'N',0),
-(3,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CEvent\",\"CleanUpAgent\"],\"arguments\":[]}','Y','2026-12-10 09:36:45','2026-12-11 09:36:45',NULL,86400,'N',NULL,'N',0),
-(4,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CUser\",\"CleanUpHitAuthAgent\"],\"arguments\":[]}','Y','2026-12-10 09:36:45','2026-12-11 09:36:45',NULL,86400,'N',NULL,'N',0),
-(5,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CUndo\",\"CleanUpOld\"],\"arguments\":[]}','Y','2026-12-10 09:36:45','2026-12-11 09:36:45',NULL,86400,'N',NULL,'N',0),
-(6,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CUserCounter\",\"DeleteOld\"],\"arguments\":[]}','Y','2026-12-10 09:36:45','2026-12-11 09:36:45',NULL,86400,'N',NULL,'N',0),
-(7,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"Bitrix\\\\Main\\\\UI\\\\Viewer\\\\FilePreviewTable\",\"deleteOldAgent\"],\"arguments\":[22,20]}','Y','2026-12-10 09:36:45','2026-12-11 09:36:45',NULL,86400,'N',NULL,'N',0),
-(8,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CUser\",\"AuthActionsCleanUpAgent\"],\"arguments\":[]}','Y','2026-12-10 09:36:45','2026-12-11 09:36:45',NULL,86400,'N',NULL,'N',0),
-(9,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CUser\",\"CleanUpAgent\"],\"arguments\":[]}','Y','2026-12-10 09:36:45','2026-12-11 09:36:45',NULL,86400,'N',NULL,'N',0),
-(10,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CUser\",\"DeactivateAgent\"],\"arguments\":[]}','Y','2026-12-10 09:36:45','2026-12-11 09:36:45',NULL,86400,'N',NULL,'N',0),
-(11,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CEventLog\",\"CleanUpAgent\"],\"arguments\":[]}','Y','2026-12-10 09:36:45','2026-12-11 09:36:45',NULL,86400,'N',NULL,'N',0),
-(12,'catalog',100,'\\Bitrix\\Catalog\\CatalogViewedProductTable::clearAgent();','Y','2026-12-06 15:33:36','2026-12-11 15:33:36',NULL,432000,'N',NULL,'N',0),
-(14,'clouds',100,'CCloudStorage::CleanUp();','Y','2026-12-10 09:36:45','2026-12-11 09:36:45',NULL,86400,'N',NULL,'N',0),
-(15,'currency',100,'\\Bitrix\\Currency\\CurrencyManager::currencyBaseRateAgent();','Y','2026-12-10 09:36:46','2026-12-11 00:01:00',NULL,86400,'Y',NULL,'N',0),
-(16,'forum',100,'CForumStat::CleanUp();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
-(17,'forum',100,'CForumFiles::CleanUp();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
-(18,'landing',100,'Bitrix\\Landing\\Agent::clearRecycle();','Y','2026-12-10 15:44:31','2026-12-10 17:44:31',NULL,7200,'N',NULL,'N',0),
-(19,'landing',100,'Bitrix\\Landing\\Agent::clearFiles(30);','Y','2026-12-10 16:45:40','2026-12-10 17:45:40',NULL,3600,'N',NULL,'N',0),
-(20,'landing',100,'Bitrix\\Landing\\Agent::sendRestStatistic();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
-(21,'landing',100,'Bitrix\\Landing\\Agent::clearTempFiles();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
-(23,'location',100,'\\Bitrix\\Location\\Infrastructure\\Service\\RecentAddressesService::cleanUp();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
-(24,'messageservice',100,'Bitrix\\MessageService\\Queue::cleanUpAgent();','Y','2026-12-10 09:36:46','2026-12-11 00:00:00',NULL,86400,'Y',NULL,'N',0),
-(25,'messageservice',100,'Bitrix\\MessageService\\IncomingMessage::cleanUpAgent();','Y','2026-12-10 09:36:46','2026-12-11 00:00:00',NULL,86400,'Y',NULL,'N',0),
-(29,'rest',100,'Bitrix\\Rest\\Marketplace\\Client::getNumUpdates();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
-(30,'rest',100,'\\Bitrix\\Rest\\EventOfflineTable::cleanProcessAgent();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
-(31,'rest',100,'\\Bitrix\\Rest\\LogTable::cleanUpAgent();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
-(32,'rest',100,'\\Bitrix\\Rest\\Configuration\\Helper::sendStatisticAgent();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
-(33,'rest',100,'\\Bitrix\\Rest\\UsageStatTable::sendAgent();','Y','2026-12-10 16:45:40','2026-12-10 17:45:40',NULL,3600,'N',NULL,'N',0),
-(34,'rest',100,'\\Bitrix\\Rest\\UsageStatTable::cleanUpAgent();','Y','2026-12-10 16:45:40','2026-12-10 17:45:40',NULL,3600,'N',NULL,'N',0),
-(35,'rest',100,'\\Bitrix\\Rest\\Marketplace\\Notification::checkAgent();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
-(36,'rest',100,'\\Bitrix\\Rest\\Marketplace\\Immune::load();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
-(37,'rest',100,'\\Bitrix\\Rest\\Configuration\\Structure::clearContentAgent();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
+(1,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CCaptchaAgent\",\"DeleteOldCaptcha\"],\"arguments\":[3600]}','Y','2026-12-11 16:01:25','2026-12-11 17:01:25',NULL,3600,'N',NULL,'N',0),
+(2,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CSiteCheckerTest\",\"CommonTest\"],\"arguments\":[]}','Y','2026-12-11 10:06:46','2026-12-12 10:06:46',NULL,86400,'N',NULL,'N',0),
+(3,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CEvent\",\"CleanUpAgent\"],\"arguments\":[]}','Y','2026-12-11 10:06:46','2026-12-12 10:06:46',NULL,86400,'N',NULL,'N',0),
+(4,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CUser\",\"CleanUpHitAuthAgent\"],\"arguments\":[]}','Y','2026-12-11 10:06:46','2026-12-12 10:06:46',NULL,86400,'N',NULL,'N',0),
+(5,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CUndo\",\"CleanUpOld\"],\"arguments\":[]}','Y','2026-12-11 10:06:46','2026-12-12 10:06:46',NULL,86400,'N',NULL,'N',0),
+(6,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CUserCounter\",\"DeleteOld\"],\"arguments\":[]}','Y','2026-12-11 10:06:46','2026-12-12 10:06:46',NULL,86400,'N',NULL,'N',0),
+(7,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"Bitrix\\\\Main\\\\UI\\\\Viewer\\\\FilePreviewTable\",\"deleteOldAgent\"],\"arguments\":[22,20]}','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(8,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CUser\",\"AuthActionsCleanUpAgent\"],\"arguments\":[]}','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(9,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CUser\",\"CleanUpAgent\"],\"arguments\":[]}','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(10,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CUser\",\"DeactivateAgent\"],\"arguments\":[]}','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(11,'main',100,'{\"type\":\"agent.callback.v1\",\"callback\":[\"CEventLog\",\"CleanUpAgent\"],\"arguments\":[]}','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(12,'catalog',100,'\\Bitrix\\Catalog\\CatalogViewedProductTable::clearAgent();','Y','2026-12-11 15:34:09','2026-12-16 15:34:09',NULL,432000,'N',NULL,'N',0),
+(14,'clouds',100,'CCloudStorage::CleanUp();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(15,'currency',100,'\\Bitrix\\Currency\\CurrencyManager::currencyBaseRateAgent();','Y','2026-12-11 09:15:00','2026-12-12 00:01:00',NULL,86400,'Y',NULL,'N',0),
+(16,'forum',100,'CForumStat::CleanUp();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(17,'forum',100,'CForumFiles::CleanUp();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(18,'landing',100,'Bitrix\\Landing\\Agent::clearRecycle();','Y','2026-12-11 15:00:55','2026-12-11 17:00:55',NULL,7200,'N',NULL,'N',0),
+(19,'landing',100,'Bitrix\\Landing\\Agent::clearFiles(30);','Y','2026-12-11 16:01:25','2026-12-11 17:01:25',NULL,3600,'N',NULL,'N',0),
+(20,'landing',100,'Bitrix\\Landing\\Agent::sendRestStatistic();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(21,'landing',100,'Bitrix\\Landing\\Agent::clearTempFiles();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(23,'location',100,'\\Bitrix\\Location\\Infrastructure\\Service\\RecentAddressesService::cleanUp();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(24,'messageservice',100,'Bitrix\\MessageService\\Queue::cleanUpAgent();','Y','2026-12-11 09:15:00','2026-12-12 00:00:00',NULL,86400,'Y',NULL,'N',0),
+(25,'messageservice',100,'Bitrix\\MessageService\\IncomingMessage::cleanUpAgent();','Y','2026-12-11 09:15:00','2026-12-12 00:00:00',NULL,86400,'Y',NULL,'N',0),
+(29,'rest',100,'Bitrix\\Rest\\Marketplace\\Client::getNumUpdates();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(30,'rest',100,'\\Bitrix\\Rest\\EventOfflineTable::cleanProcessAgent();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(31,'rest',100,'\\Bitrix\\Rest\\LogTable::cleanUpAgent();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(32,'rest',100,'\\Bitrix\\Rest\\Configuration\\Helper::sendStatisticAgent();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(33,'rest',100,'\\Bitrix\\Rest\\UsageStatTable::sendAgent();','Y','2026-12-11 16:01:25','2026-12-11 17:01:25',NULL,3600,'N',NULL,'N',0),
+(34,'rest',100,'\\Bitrix\\Rest\\UsageStatTable::cleanUpAgent();','Y','2026-12-11 16:01:25','2026-12-11 17:01:25',NULL,3600,'N',NULL,'N',0),
+(35,'rest',100,'\\Bitrix\\Rest\\Marketplace\\Notification::checkAgent();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(36,'rest',100,'\\Bitrix\\Rest\\Marketplace\\Immune::load();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(37,'rest',100,'\\Bitrix\\Rest\\Configuration\\Structure::clearContentAgent();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
 (38,'rest',100,'\\Bitrix\\Rest\\Helper::recoveryAgents();','Y','2026-12-07 15:57:03','2026-12-14 15:57:03',NULL,604800,'N',NULL,'N',0),
 (40,'sale',100,'\\Bitrix\\Sale\\Product2ProductTable::deleteOldProducts(10);','Y','2026-12-09 10:49:06','2026-12-19 10:49:06',NULL,864000,'N',NULL,'N',0),
-(41,'sale',100,'CSaleRecurring::AgentCheckRecurring();','Y','2026-12-10 15:44:31','2026-12-10 17:44:31',NULL,7200,'N',NULL,'N',0),
-(42,'sale',100,'CSaleOrder::RemindPayment();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
-(43,'sale',100,'CSaleViewedProduct::ClearViewed();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
-(44,'sale',100,'CSaleOrder::ClearProductReservedQuantity();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
-(46,'sale',100,'\\Bitrix\\Sale\\Internals\\Analytics\\Storage::cleanUpAgent();','Y','2026-12-10 09:36:46','2026-12-11 00:00:00',NULL,86400,'Y',NULL,'N',0),
-(48,'search',10,'CSearchSuggest::CleanUpAgent();','Y','2026-12-10 09:36:47','2026-12-11 09:36:47',NULL,86400,'N',NULL,'N',0),
-(49,'search',10,'CSearchStatistic::CleanUpAgent();','Y','2026-12-10 09:36:47','2026-12-11 09:36:47',NULL,86400,'N',NULL,'N',0),
-(51,'security',100,'CSecuritySession::CleanUpAgent();','Y','2026-12-10 17:17:22','2026-12-10 17:47:22',NULL,1800,'N',NULL,'N',0),
-(52,'security',100,'CSecurityIPRule::CleanUpAgent();','Y','2026-12-10 16:45:40','2026-12-10 17:45:40',NULL,3600,'N',NULL,'N',0),
-(57,'seo',100,'Bitrix\\Seo\\Engine\\YandexDirect::updateAgent();','Y','2026-12-10 16:45:40','2026-12-10 17:45:40',NULL,3600,'N',NULL,'N',0),
-(58,'seo',100,'Bitrix\\Seo\\Adv\\LogTable::clean();','Y','2026-12-10 09:36:46','2026-12-11 09:36:46',NULL,86400,'N',NULL,'N',0),
-(59,'seo',100,'Bitrix\\Seo\\Adv\\Auto::checkQuantityAgent();','Y','2026-12-10 16:45:40','2026-12-10 17:45:40',NULL,3600,'N',NULL,'N',0),
-(62,'storeassist',100,'CStoreAssist::AgentCountDayOrders();','Y','2026-12-10 09:36:47','2026-12-11 09:36:47',NULL,86400,'N',NULL,'N',0),
-(64,'subscribe',100,'CSubscription::CleanUp();','Y','2026-12-10 09:36:47','2026-12-11 03:00:00',NULL,86400,'Y',NULL,'N',0),
-(68,'ui',100,'\\Bitrix\\UI\\FileUploader\\TempFileAgent::clearOldRecords();','Y','2026-12-10 17:17:22','2026-12-10 17:47:22',NULL,1800,'N',NULL,'N',0),
-(70,'clouds',100,'CCloudStorage::ResizeImageCleanAgent();','Y','2026-12-10 09:36:47','2026-12-11 09:36:47',NULL,86400,'N',NULL,'N',0),
-(73,'rest',100,'\\Bitrix\\Rest\\Infrastructure\\Agent\\DeferredBatch\\Cleanup::execute();','Y','2026-12-10 09:36:47','2026-12-11 09:36:47',NULL,86400,'N',NULL,'N',0),
-(80,'pull',100,'CPullChannel::CheckOnlineChannel();','Y','2026-12-10 17:37:09','2026-12-10 17:41:09',NULL,240,'N',NULL,'N',0),
-(81,'pull',100,'CPullChannel::CheckExpireAgent();','Y','2026-12-10 09:36:47','2026-12-10 21:36:47',NULL,43200,'N',NULL,'N',0),
-(82,'pull',100,'CPullWatch::CheckExpireAgent();','Y','2026-12-10 17:18:45','2026-12-10 17:38:45',NULL,600,'N',NULL,'N',0),
-(177,'sale',100,'\\Bitrix\\Sale\\Internals\\Analytics\\Agent::send();','Y',NULL,'2026-12-11 07:36:47',NULL,86400,'Y',NULL,'N',0);
+(41,'sale',100,'CSaleRecurring::AgentCheckRecurring();','Y','2026-12-11 15:00:55','2026-12-11 17:00:55',NULL,7200,'N',NULL,'N',0),
+(42,'sale',100,'CSaleOrder::RemindPayment();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(43,'sale',100,'CSaleViewedProduct::ClearViewed();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(44,'sale',100,'CSaleOrder::ClearProductReservedQuantity();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(46,'sale',100,'\\Bitrix\\Sale\\Internals\\Analytics\\Storage::cleanUpAgent();','Y','2026-12-11 09:15:00','2026-12-12 00:00:00',NULL,86400,'Y',NULL,'N',0),
+(48,'search',10,'CSearchSuggest::CleanUpAgent();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(49,'search',10,'CSearchStatistic::CleanUpAgent();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(51,'security',100,'CSecuritySession::CleanUpAgent();','Y','2026-12-11 16:02:04','2026-12-11 16:32:04',NULL,1800,'N',NULL,'N',0),
+(52,'security',100,'CSecurityIPRule::CleanUpAgent();','Y','2026-12-11 16:01:25','2026-12-11 17:01:25',NULL,3600,'N',NULL,'N',0),
+(57,'seo',100,'Bitrix\\Seo\\Engine\\YandexDirect::updateAgent();','Y','2026-12-11 16:01:25','2026-12-11 17:01:25',NULL,3600,'N',NULL,'N',0),
+(58,'seo',100,'Bitrix\\Seo\\Adv\\LogTable::clean();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(59,'seo',100,'Bitrix\\Seo\\Adv\\Auto::checkQuantityAgent();','Y','2026-12-11 16:01:25','2026-12-11 17:01:25',NULL,3600,'N',NULL,'N',0),
+(62,'storeassist',100,'CStoreAssist::AgentCountDayOrders();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(64,'subscribe',100,'CSubscription::CleanUp();','Y','2026-12-11 09:15:00','2026-12-12 03:00:00',NULL,86400,'Y',NULL,'N',0),
+(68,'ui',100,'\\Bitrix\\UI\\FileUploader\\TempFileAgent::clearOldRecords();','Y','2026-12-11 16:02:04','2026-12-11 16:32:04',NULL,1800,'N',NULL,'N',0),
+(70,'clouds',100,'CCloudStorage::ResizeImageCleanAgent();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(73,'rest',100,'\\Bitrix\\Rest\\Infrastructure\\Agent\\DeferredBatch\\Cleanup::execute();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
+(80,'pull',100,'CPullChannel::CheckOnlineChannel();','Y','2026-12-11 16:01:25','2026-12-11 16:05:25',NULL,240,'N',NULL,'N',0),
+(81,'pull',100,'CPullChannel::CheckExpireAgent();','Y','2026-12-11 13:00:37','2026-12-12 01:00:37',NULL,43200,'N',NULL,'N',0),
+(82,'pull',100,'CPullWatch::CheckExpireAgent();','Y','2026-12-11 15:46:43','2026-12-11 16:06:43',NULL,600,'N',NULL,'N',0),
+(178,'sale',100,'\\Bitrix\\Sale\\Internals\\Analytics\\Agent::send();','Y',NULL,'2026-12-12 07:15:00',NULL,86400,'Y',NULL,'N',0);
 /*!40000 ALTER TABLE `b_agent` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -887,7 +887,7 @@ CREATE TABLE `b_cache_clean_path` (
   `CLUSTER_GROUP` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`ID`),
   KEY `IX_CLEAN` (`CLUSTER_GROUP`,`CLEAN_FROM`)
-) ENGINE=InnoDB AUTO_INCREMENT=167 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=182 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -897,10 +897,14 @@ CREATE TABLE `b_cache_clean_path` (
 LOCK TABLES `b_cache_clean_path` WRITE;
 /*!40000 ALTER TABLE `b_cache_clean_path` DISABLE KEYS */;
 INSERT INTO `b_cache_clean_path` VALUES
-(163,'/bitrix/cache/s1/bitrix/news.detail/060.~705042','2026-12-10 16:26:11',0),
-(164,'/bitrix/managed_cache/MYSQL/b_iblock_type.~976199','2026-12-10 16:59:25',0),
-(165,'/bitrix/managed_cache/MYSQL/orm_b_iblock.~954324','2026-12-10 17:02:22',0),
-(166,'/bitrix/managed_cache/MYSQL/orm_b_iblock_property.~529350','2026-12-10 17:02:22',0);
+(174,'/bitrix/managed_cache/MYSQL/b_user_field_user.~507886','2026-12-11 15:10:31',0),
+(175,'/bitrix/managed_cache/MYSQL/b_user_field.~898951','2026-12-11 15:10:31',0),
+(176,'/bitrix/managed_cache/MYSQL/orm_b_user_field.~362702','2026-12-11 15:10:31',0),
+(177,'/bitrix/managed_cache/MYSQL/orm_b_group.~248489','2026-12-11 15:46:29',0),
+(178,'/bitrix/managed_cache/MYSQL/orm_b_module_group.~650328','2026-12-11 15:46:29',0),
+(179,'/bitrix/managed_cache/MYSQL/orm_b_user_group.~820250','2026-12-11 15:46:50',0),
+(180,'/bitrix/managed_cache/MYSQL/user_option.~879673','2026-12-11 15:46:50',0),
+(181,'/bitrix/managed_cache/MYSQL/orm_b_user_auth_action.~782602','2026-12-11 15:46:50',0);
 /*!40000 ALTER TABLE `b_cache_clean_path` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -2889,7 +2893,7 @@ CREATE TABLE `b_component_params` (
   KEY `ix_comp_params_name` (`COMPONENT_NAME`),
   KEY `ix_comp_params_path` (`SITE_ID`,`REAL_PATH`),
   KEY `ix_comp_params_sname` (`SITE_ID`,`COMPONENT_NAME`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2899,7 +2903,10 @@ CREATE TABLE `b_component_params` (
 LOCK TABLES `b_component_params` WRITE;
 /*!40000 ALTER TABLE `b_component_params` DISABLE KEYS */;
 INSERT INTO `b_component_params` VALUES
-(1,'s1','bitrix:news.detail','news-detail','/blog/detail.php','N',NULL,66,2190,'a:47:{s:18:\"ACTIVE_DATE_FORMAT\";s:5:\"d.m.Y\";s:17:\"ADD_ELEMENT_CHAIN\";s:1:\"N\";s:18:\"ADD_SECTIONS_CHAIN\";s:1:\"Y\";s:9:\"AJAX_MODE\";s:1:\"N\";s:22:\"AJAX_OPTION_ADDITIONAL\";s:0:\"\";s:19:\"AJAX_OPTION_HISTORY\";s:1:\"N\";s:16:\"AJAX_OPTION_JUMP\";s:1:\"N\";s:17:\"AJAX_OPTION_STYLE\";s:1:\"Y\";s:13:\"BROWSER_TITLE\";s:1:\"-\";s:12:\"CACHE_GROUPS\";s:1:\"Y\";s:10:\"CACHE_TIME\";s:8:\"36000000\";s:10:\"CACHE_TYPE\";s:1:\"N\";s:11:\"CHECK_DATES\";s:1:\"Y\";s:10:\"DETAIL_URL\";s:0:\"\";s:20:\"DISPLAY_BOTTOM_PAGER\";s:1:\"Y\";s:12:\"DISPLAY_DATE\";s:1:\"Y\";s:12:\"DISPLAY_NAME\";s:1:\"Y\";s:15:\"DISPLAY_PICTURE\";s:1:\"Y\";s:20:\"DISPLAY_PREVIEW_TEXT\";s:1:\"Y\";s:17:\"DISPLAY_TOP_PAGER\";s:1:\"N\";s:12:\"ELEMENT_CODE\";s:20:\"={$_REQUEST[\"CODE\"]}\";s:10:\"ELEMENT_ID\";s:0:\"\";s:10:\"FIELD_CODE\";a:28:{i:0;s:2:\"ID\";i:1;s:4:\"CODE\";i:2;s:6:\"XML_ID\";i:3;s:4:\"NAME\";i:4;s:4:\"TAGS\";i:5;s:4:\"SORT\";i:6;s:12:\"PREVIEW_TEXT\";i:7;s:15:\"PREVIEW_PICTURE\";i:8;s:11:\"DETAIL_TEXT\";i:9;s:14:\"DETAIL_PICTURE\";i:10;s:16:\"DATE_ACTIVE_FROM\";i:11;s:11:\"ACTIVE_FROM\";i:12;s:14:\"DATE_ACTIVE_TO\";i:13;s:9:\"ACTIVE_TO\";i:14;s:12:\"SHOW_COUNTER\";i:15;s:18:\"SHOW_COUNTER_START\";i:16;s:14:\"IBLOCK_TYPE_ID\";i:17;s:9:\"IBLOCK_ID\";i:18;s:11:\"IBLOCK_CODE\";i:19;s:11:\"IBLOCK_NAME\";i:20;s:18:\"IBLOCK_EXTERNAL_ID\";i:21;s:11:\"DATE_CREATE\";i:22;s:10:\"CREATED_BY\";i:23;s:17:\"CREATED_USER_NAME\";i:24;s:11:\"TIMESTAMP_X\";i:25;s:11:\"MODIFIED_BY\";i:26;s:9:\"USER_NAME\";i:27;s:0:\"\";}s:9:\"IBLOCK_ID\";s:1:\"9\";s:11:\"IBLOCK_TYPE\";s:10:\"Napolnenie\";s:10:\"IBLOCK_URL\";s:0:\"\";s:25:\"INCLUDE_IBLOCK_INTO_CHAIN\";s:1:\"Y\";s:11:\"MESSAGE_404\";s:0:\"\";s:16:\"META_DESCRIPTION\";s:1:\"-\";s:13:\"META_KEYWORDS\";s:1:\"-\";s:22:\"PAGER_BASE_LINK_ENABLE\";s:1:\"N\";s:14:\"PAGER_SHOW_ALL\";s:1:\"N\";s:14:\"PAGER_TEMPLATE\";s:8:\".default\";s:11:\"PAGER_TITLE\";s:16:\"Страница\";s:13:\"PROPERTY_CODE\";a:3:{i:0;s:6:\"AUTHOR\";i:1;s:4:\"TIME\";i:2;s:0:\"\";}s:17:\"SET_BROWSER_TITLE\";s:1:\"Y\";s:17:\"SET_CANONICAL_URL\";s:1:\"N\";s:17:\"SET_LAST_MODIFIED\";s:1:\"N\";s:20:\"SET_META_DESCRIPTION\";s:1:\"Y\";s:17:\"SET_META_KEYWORDS\";s:1:\"Y\";s:14:\"SET_STATUS_404\";s:1:\"Y\";s:9:\"SET_TITLE\";s:1:\"Y\";s:8:\"SHOW_404\";s:1:\"N\";s:20:\"STRICT_SECTION_CHECK\";s:1:\"N\";s:15:\"USE_PERMISSIONS\";s:1:\"N\";s:9:\"USE_SHARE\";s:1:\"N\";s:18:\"COMPONENT_TEMPLATE\";s:11:\"news-detail\";}');
+(1,'s1','bitrix:news.detail','news-detail','/blog/detail.php','N',NULL,66,2190,'a:47:{s:18:\"ACTIVE_DATE_FORMAT\";s:5:\"d.m.Y\";s:17:\"ADD_ELEMENT_CHAIN\";s:1:\"N\";s:18:\"ADD_SECTIONS_CHAIN\";s:1:\"Y\";s:9:\"AJAX_MODE\";s:1:\"N\";s:22:\"AJAX_OPTION_ADDITIONAL\";s:0:\"\";s:19:\"AJAX_OPTION_HISTORY\";s:1:\"N\";s:16:\"AJAX_OPTION_JUMP\";s:1:\"N\";s:17:\"AJAX_OPTION_STYLE\";s:1:\"Y\";s:13:\"BROWSER_TITLE\";s:1:\"-\";s:12:\"CACHE_GROUPS\";s:1:\"Y\";s:10:\"CACHE_TIME\";s:8:\"36000000\";s:10:\"CACHE_TYPE\";s:1:\"N\";s:11:\"CHECK_DATES\";s:1:\"Y\";s:10:\"DETAIL_URL\";s:0:\"\";s:20:\"DISPLAY_BOTTOM_PAGER\";s:1:\"Y\";s:12:\"DISPLAY_DATE\";s:1:\"Y\";s:12:\"DISPLAY_NAME\";s:1:\"Y\";s:15:\"DISPLAY_PICTURE\";s:1:\"Y\";s:20:\"DISPLAY_PREVIEW_TEXT\";s:1:\"Y\";s:17:\"DISPLAY_TOP_PAGER\";s:1:\"N\";s:12:\"ELEMENT_CODE\";s:20:\"={$_REQUEST[\"CODE\"]}\";s:10:\"ELEMENT_ID\";s:0:\"\";s:10:\"FIELD_CODE\";a:28:{i:0;s:2:\"ID\";i:1;s:4:\"CODE\";i:2;s:6:\"XML_ID\";i:3;s:4:\"NAME\";i:4;s:4:\"TAGS\";i:5;s:4:\"SORT\";i:6;s:12:\"PREVIEW_TEXT\";i:7;s:15:\"PREVIEW_PICTURE\";i:8;s:11:\"DETAIL_TEXT\";i:9;s:14:\"DETAIL_PICTURE\";i:10;s:16:\"DATE_ACTIVE_FROM\";i:11;s:11:\"ACTIVE_FROM\";i:12;s:14:\"DATE_ACTIVE_TO\";i:13;s:9:\"ACTIVE_TO\";i:14;s:12:\"SHOW_COUNTER\";i:15;s:18:\"SHOW_COUNTER_START\";i:16;s:14:\"IBLOCK_TYPE_ID\";i:17;s:9:\"IBLOCK_ID\";i:18;s:11:\"IBLOCK_CODE\";i:19;s:11:\"IBLOCK_NAME\";i:20;s:18:\"IBLOCK_EXTERNAL_ID\";i:21;s:11:\"DATE_CREATE\";i:22;s:10:\"CREATED_BY\";i:23;s:17:\"CREATED_USER_NAME\";i:24;s:11:\"TIMESTAMP_X\";i:25;s:11:\"MODIFIED_BY\";i:26;s:9:\"USER_NAME\";i:27;s:0:\"\";}s:9:\"IBLOCK_ID\";s:1:\"9\";s:11:\"IBLOCK_TYPE\";s:10:\"Napolnenie\";s:10:\"IBLOCK_URL\";s:0:\"\";s:25:\"INCLUDE_IBLOCK_INTO_CHAIN\";s:1:\"Y\";s:11:\"MESSAGE_404\";s:0:\"\";s:16:\"META_DESCRIPTION\";s:1:\"-\";s:13:\"META_KEYWORDS\";s:1:\"-\";s:22:\"PAGER_BASE_LINK_ENABLE\";s:1:\"N\";s:14:\"PAGER_SHOW_ALL\";s:1:\"N\";s:14:\"PAGER_TEMPLATE\";s:8:\".default\";s:11:\"PAGER_TITLE\";s:16:\"Страница\";s:13:\"PROPERTY_CODE\";a:3:{i:0;s:6:\"AUTHOR\";i:1;s:4:\"TIME\";i:2;s:0:\"\";}s:17:\"SET_BROWSER_TITLE\";s:1:\"Y\";s:17:\"SET_CANONICAL_URL\";s:1:\"N\";s:17:\"SET_LAST_MODIFIED\";s:1:\"N\";s:20:\"SET_META_DESCRIPTION\";s:1:\"Y\";s:17:\"SET_META_KEYWORDS\";s:1:\"Y\";s:14:\"SET_STATUS_404\";s:1:\"Y\";s:9:\"SET_TITLE\";s:1:\"Y\";s:8:\"SHOW_404\";s:1:\"N\";s:20:\"STRICT_SECTION_CHECK\";s:1:\"N\";s:15:\"USE_PERMISSIONS\";s:1:\"N\";s:9:\"USE_SHARE\";s:1:\"N\";s:18:\"COMPONENT_TEMPLATE\";s:11:\"news-detail\";}'),
+(3,'s1','bitrix:main.include','dev_search','/bitrix/templates/dev_test/header.php','N',NULL,12088,12260,'a:2:{s:14:\"AREA_FILE_SHOW\";s:4:\"file\";s:4:\"PATH\";s:43:\"={SITE_TEMPLATE_PATH.\"/include/search.php\"}\";}'),
+(6,'s1','bitrix:search.title','dev_search','/bitrix/templates/dev_test/include/search.php','N',NULL,2,510,'a:13:{s:10:\"CATEGORY_0\";a:1:{i:0;s:14:\"iblock_Katalog\";}s:16:\"CATEGORY_0_TITLE\";s:0:\"\";s:25:\"CATEGORY_0_iblock_Katalog\";a:1:{i:0;s:1:\"7\";}s:11:\"CHECK_DATES\";s:1:\"N\";s:12:\"CONTAINER_ID\";s:12:\"title-search\";s:8:\"INPUT_ID\";s:18:\"title-search-input\";s:14:\"NUM_CATEGORIES\";s:1:\"1\";s:5:\"ORDER\";s:4:\"date\";s:4:\"PAGE\";s:26:\"#SITE_DIR#search/index.php\";s:10:\"SHOW_INPUT\";s:1:\"Y\";s:11:\"SHOW_OTHERS\";s:1:\"N\";s:9:\"TOP_COUNT\";s:1:\"5\";s:18:\"USE_LANGUAGE_GUESS\";s:1:\"Y\";}'),
+(8,'s1','bitrix:search.page','dev_search_page','/search/index.php','N',NULL,153,1049,'a:27:{s:9:\"AJAX_MODE\";s:1:\"N\";s:22:\"AJAX_OPTION_ADDITIONAL\";s:0:\"\";s:19:\"AJAX_OPTION_HISTORY\";s:1:\"N\";s:16:\"AJAX_OPTION_JUMP\";s:1:\"N\";s:17:\"AJAX_OPTION_STYLE\";s:1:\"Y\";s:10:\"CACHE_TIME\";s:4:\"3600\";s:10:\"CACHE_TYPE\";s:1:\"A\";s:11:\"CHECK_DATES\";s:1:\"N\";s:12:\"DEFAULT_SORT\";s:4:\"rank\";s:20:\"DISPLAY_BOTTOM_PAGER\";s:1:\"Y\";s:17:\"DISPLAY_TOP_PAGER\";s:1:\"Y\";s:11:\"FILTER_NAME\";s:0:\"\";s:13:\"NO_WORD_LOGIC\";s:1:\"N\";s:17:\"PAGER_SHOW_ALWAYS\";s:1:\"Y\";s:14:\"PAGER_TEMPLATE\";s:0:\"\";s:11:\"PAGER_TITLE\";s:33:\"Результаты поиска\";s:17:\"PAGE_RESULT_COUNT\";s:2:\"50\";s:7:\"RESTART\";s:1:\"Y\";s:9:\"SHOW_WHEN\";s:1:\"N\";s:10:\"SHOW_WHERE\";s:1:\"Y\";s:18:\"USE_LANGUAGE_GUESS\";s:1:\"Y\";s:11:\"USE_SUGGEST\";s:1:\"N\";s:14:\"USE_TITLE_RANK\";s:1:\"N\";s:9:\"arrFILTER\";a:1:{i:0;s:14:\"iblock_Katalog\";}s:8:\"arrWHERE\";N;s:18:\"COMPONENT_TEMPLATE\";s:15:\"dev_search_page\";s:24:\"arrFILTER_iblock_Katalog\";a:1:{i:0;s:1:\"7\";}}');
 /*!40000 ALTER TABLE `b_component_params` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -3203,7 +3210,8 @@ INSERT INTO `b_conv_context_counter_day` VALUES
 ('2026-12-08',1,'conversion_visit_day',2),
 ('2026-12-09',1,'conversion_visit_day',1),
 ('2026-12-10',1,'conversion_visit_day',3),
-('2026-12-10',2,'conversion_visit_day',1);
+('2026-12-10',2,'conversion_visit_day',1),
+('2026-12-11',1,'conversion_visit_day',2);
 /*!40000 ALTER TABLE `b_conv_context_counter_day` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -3355,7 +3363,7 @@ CREATE TABLE `b_event` (
   PRIMARY KEY (`ID`),
   KEY `ix_success` (`SUCCESS_EXEC`),
   KEY `ix_b_event_date_exec` (`DATE_EXEC`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3364,6 +3372,10 @@ CREATE TABLE `b_event` (
 
 LOCK TABLES `b_event` WRITE;
 /*!40000 ALTER TABLE `b_event` DISABLE KEYS */;
+INSERT INTO `b_event` VALUES
+(1,'FEEDBACK_FORM',NULL,'s1','a:3:{s:6:\"AUTHOR\";s:8:\"Иван\";s:12:\"AUTHOR_EMAIL\";s:20:\"vans281122@gmail.com\";s:4:\"TEXT\";s:85:\"Телефон: +375297562579\nСообщение: Тестовое сообщение\";}','2026-12-10 20:46:19','2026-12-10 20:46:37','F','Y','ru'),
+(2,'FEEDBACK_FORM',NULL,'s1','a:4:{s:6:\"AUTHOR\";s:8:\"Иван\";s:12:\"AUTHOR_EMAIL\";s:20:\"vans281122@gmail.com\";s:4:\"TEXT\";s:116:\"Телефон: +375297562579\nEmail: vans281122@gmail.com\nСообщение: кувувкаукпукпукпукп\";s:8:\"EMAIL_TO\";s:20:\"vans281122@gmail.com\";}','2026-12-10 21:06:58','2026-12-10 21:07:04','F','Y','ru'),
+(3,'FEEDBACK_FORM',NULL,'s1','a:4:{s:6:\"AUTHOR\";s:8:\"Иван\";s:12:\"AUTHOR_EMAIL\";s:20:\"vans281122@gmail.com\";s:4:\"TEXT\";s:113:\"Телефон: +375297562579\nEmail: vans281122@gmail.com\nСообщение: Тестовое сообщение\";s:8:\"EMAIL_TO\";s:20:\"vans281122@gmail.com\";}','2026-12-10 21:30:09','2026-12-10 21:30:32','Y','Y','ru');
 /*!40000 ALTER TABLE `b_event` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -3415,7 +3427,7 @@ CREATE TABLE `b_event_log` (
   PRIMARY KEY (`ID`),
   KEY `ix_b_event_log_time` (`TIMESTAMP_X`),
   KEY `ix_b_event_log_audit_type_time` (`AUDIT_TYPE_ID`,`TIMESTAMP_X`)
-) ENGINE=InnoDB AUTO_INCREMENT=48 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=54 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3425,11 +3437,16 @@ CREATE TABLE `b_event_log` (
 LOCK TABLES `b_event_log` WRITE;
 /*!40000 ALTER TABLE `b_event_log` DISABLE KEYS */;
 INSERT INTO `b_event_log` VALUES
-(43,'2026-12-03 14:08:27','WARNING','SITE_CHECKER_SUCCESS','main','CSiteCheckerTest::CommonTest();','-','-','/bitrix/admin/?lang=ru&back_url_pub=%2F',NULL,NULL,NULL,''),
 (44,'2026-12-06 15:33:36','WARNING','SITE_CHECKER_SUCCESS','main','CSiteCheckerTest::CommonTest();','-','-','/bitrix/admin/?lang=ru&back_url_pub=%2F',NULL,NULL,NULL,''),
 (45,'2026-12-07 15:57:02','WARNING','SITE_CHECKER_SUCCESS','main','CSiteCheckerTest::CommonTest();','-','-','/bitrix/admin/?lang=ru&back_url_pub=%2F',NULL,NULL,NULL,''),
 (46,'2026-12-08 22:04:24','WARNING','SITE_CHECKER_SUCCESS','main','CSiteCheckerTest::CommonTest();','-','-','/bitrix/tools/public_session.php?k=7f49ec7966fc953a66ed561e9a067766.3d09dd2eae7837795a303e4b88b47cbdf5fa7d963ac977f7d4876e56d35ee499','s1',NULL,NULL,''),
-(47,'2026-12-10 09:36:45','WARNING','SITE_CHECKER_SUCCESS','main','CSiteCheckerTest::CommonTest();','-','-','/bitrix/admin/iblock_admin.php?type=Katalog&lang=ru&admin=N',NULL,NULL,NULL,'');
+(47,'2026-12-10 09:36:45','WARNING','SITE_CHECKER_SUCCESS','main','CSiteCheckerTest::CommonTest();','-','-','/bitrix/admin/iblock_admin.php?type=Katalog&lang=ru&admin=N',NULL,NULL,NULL,''),
+(48,'2026-12-11 10:06:46','WARNING','SITE_CHECKER_SUCCESS','main','CSiteCheckerTest::CommonTest();','-','-','/bitrix/tools/public_session.php?k=d021fcbe66f6de94970ab31719fa08fc.2322d6f5156092331cd3a2c2f7121a9f2add48e50623e2c5ec182c57ccafeed6','s1',NULL,NULL,''),
+(49,'2026-12-11 13:29:48','UNKNOWN','PAGE_EDIT','fileman','/bitrix/templates/dev_test/include','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.149.1 Chrome/150.0.7871.250 Electron/43.8.13 Safari/537.36','/bitrix/admin/public_file_edit.php','s1',1,NULL,NULL),
+(50,'2026-12-11 13:34:32','UNKNOWN','PAGE_ADD','fileman','search/index.php','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.149.1 Chrome/150.0.7871.250 Electron/43.8.13 Safari/537.36','/bitrix/admin/public_file_new.php?bxsender=core_window_cdialog&lang=ru&site=s1&templateID=dev_test&newFolder=Y&path=%2F&back_url=%2F%3Fclear_cache%3DY&siteTemplateId=dev_test',NULL,1,NULL,NULL),
+(51,'2026-12-11 13:34:32','UNKNOWN','SECTION_ADD','fileman','/search','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.149.1 Chrome/150.0.7871.250 Electron/43.8.13 Safari/537.36','/bitrix/admin/public_file_new.php?bxsender=core_window_cdialog&lang=ru&site=s1&templateID=dev_test&newFolder=Y&path=%2F&back_url=%2F%3Fclear_cache%3DY&siteTemplateId=dev_test',NULL,1,NULL,NULL),
+(52,'2026-12-11 13:34:32','UNKNOWN','MENU_EDIT','fileman','/.left.menu.php','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.149.1 Chrome/150.0.7871.250 Electron/43.8.13 Safari/537.36','/bitrix/admin/public_file_new.php?bxsender=core_window_cdialog&lang=ru&site=s1&templateID=dev_test&newFolder=Y&path=%2F&back_url=%2F%3Fclear_cache%3DY&siteTemplateId=dev_test',NULL,1,NULL,NULL),
+(53,'2026-12-11 13:36:09','UNKNOWN','PAGE_EDIT','fileman','/search/index.php','::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.149.1 Chrome/150.0.7871.250 Electron/43.8.13 Safari/537.36','/bitrix/admin/public_file_edit.php','s1',1,NULL,NULL);
 /*!40000 ALTER TABLE `b_event_log` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -3493,7 +3510,7 @@ INSERT INTO `b_event_message` VALUES
 (15,'2026-10-29 08:50:46','USER_PASS_CHANGED','s1','Y','#DEFAULT_EMAIL_FROM#','#EMAIL#','#SITE_NAME#: Password Change Confirmation','Informational message from #SITE_NAME#\n---------------------------------------\n\n#NAME# #LAST_NAME#,\n\n#MESSAGE#\n\nYour registration info:\n\nUser ID: #USER_ID#\nAccount status: #STATUS#\nLogin: #LOGIN#\n\nAutomatically generated message.','Informational message from <?=$arParams[\"SITE_NAME\"];?>\n\n---------------------------------------\n\n<?=$arParams[\"NAME\"];?> <?=$arParams[\"LAST_NAME\"];?>,\n\n<?=$arParams[\"MESSAGE\"];?>\n\n\nYour registration info:\n\nUser ID: <?=$arParams[\"USER_ID\"];?>\n\nAccount status: <?=$arParams[\"STATUS\"];?>\n\nLogin: <?=$arParams[\"LOGIN\"];?>\n\n\nAutomatically generated message.','text',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'en'),
 (16,'2026-10-29 08:50:46','NEW_USER_CONFIRM','s1','Y','#DEFAULT_EMAIL_FROM#','#EMAIL#','#SITE_NAME#: New user registration confirmation','Greetings from #SITE_NAME#!\n------------------------------------------\n\nHello,\n\nyou have received this message because you (or someone else) used your e-mail to register at #SERVER_NAME#.\n\nYour registration confirmation code: #CONFIRM_CODE#\n\nPlease use the link below to verify and activate your registration:\nhttp://#SERVER_NAME#/auth/index.php?confirm_registration=yes&confirm_user_id=#USER_ID#&confirm_code=#CONFIRM_CODE#\n\nAlternatively, open this link in your browser and enter the code manually:\nhttp://#SERVER_NAME#/auth/index.php?confirm_registration=yes&confirm_user_id=#USER_ID#\n\nAttention! Your account will not be activated until you confirm registration.\n\n---------------------------------------------------------------------\n\nAutomatically generated message.','Greetings from <?=$arParams[\"SITE_NAME\"];?>!\n------------------------------------------\n\nHello,\n\nyou have received this message because you (or someone else) used your e-mail to register at <?=$arParams[\"SERVER_NAME\"];?>.\n\nYour registration confirmation code: <?=$arParams[\"CONFIRM_CODE\"];?>\n\n\nPlease use the link below to verify and activate your registration:\nhttp://<?=$arParams[\"SERVER_NAME\"];?>/auth/index.php?confirm_registration=yes&confirm_user_id=<?=$arParams[\"USER_ID\"];?>&confirm_code=<?=$arParams[\"CONFIRM_CODE\"];?>\n\n\nAlternatively, open this link in your browser and enter the code manually:\nhttp://<?=$arParams[\"SERVER_NAME\"];?>/auth/index.php?confirm_registration=yes&confirm_user_id=<?=$arParams[\"USER_ID\"];?>\n\n\nAttention! Your account will not be activated until you confirm registration.\n\n---------------------------------------------------------------------\n\nAutomatically generated message.','text',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'en'),
 (17,'2026-10-29 08:50:46','USER_INVITE','s1','Y','#DEFAULT_EMAIL_FROM#','#EMAIL#','#SITE_NAME#: Invitation to site','Informational message from site #SITE_NAME#\n------------------------------------------\nHello #NAME# #LAST_NAME#!\n\nAdministrator has added you to registered site users.\n\nWe invite you to visit our site.\n\nYour registration info:\n\nUser ID: #ID#\nLogin: #LOGIN#\n\nWe recommend you to change automatically generated password.\n\nTo change password please follow the link:\nhttp://#SERVER_NAME#/auth.php?change_password=yes&USER_LOGIN=#URL_LOGIN#&USER_CHECKWORD=#CHECKWORD#','Informational message from site <?=$arParams[\"SITE_NAME\"];?>\n\n------------------------------------------\nHello <?=$arParams[\"NAME\"];?> <?=$arParams[\"LAST_NAME\"];?>!\n\nAdministrator has added you to registered site users.\n\nWe invite you to visit our site.\n\nYour registration info:\n\nUser ID: <?=$arParams[\"ID\"];?>\n\nLogin: <?=$arParams[\"LOGIN\"];?>\n\n\nWe recommend you to change automatically generated password.\n\nTo change password please follow the link:\nhttp://<?=$arParams[\"SERVER_NAME\"];?>/auth.php?change_password=yes&USER_LOGIN=<?=$arParams[\"URL_LOGIN\"];?>&USER_CHECKWORD=<?=$arParams[\"CHECKWORD\"];?>','text',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'en'),
-(18,'2026-10-29 08:50:46','FEEDBACK_FORM','s1','Y','#DEFAULT_EMAIL_FROM#','#EMAIL_TO#','#SITE_NAME#: A feedback form message','Notification from #SITE_NAME#\n------------------------------------------\n\nA message has been sent to you from the feedback form.\n\nSent by: #AUTHOR#\nSender\'s e-mail: #AUTHOR_EMAIL#\n\nMessage text:\n#TEXT#\n\nThis notification has been generated automatically.','Notification from <?=$arParams[\"SITE_NAME\"];?>\n\n------------------------------------------\n\nA message has been sent to you from the feedback form.\n\nSent by: <?=$arParams[\"AUTHOR\"];?>\n\nSender\'s e-mail: <?=$arParams[\"AUTHOR_EMAIL\"];?>\n\n\nMessage text:\n<?=$arParams[\"TEXT\"];?>\n\n\nThis notification has been generated automatically.','text',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'en'),
+(18,'2026-12-10 18:10:29','FEEDBACK_FORM','s1','Y','#DEFAULT_EMAIL_FROM#','#EMAIL_TO#','#SITE_NAME#: A feedback form message','Notification from #SITE_NAME#\r\n------------------------------------------\r\n\r\nA message has been sent to you from the feedback form.\r\n\r\nSent by: #AUTHOR#\r\nSender\'s e-mail: #AUTHOR_EMAIL#\r\n\r\nMessage text:\r\n#TEXT#\r\n\r\nThis notification has been generated automatically.','Notification from <?=$arParams[\"SITE_NAME\"];?>\r\n\r\n------------------------------------------\r\n\r\nA message has been sent to you from the feedback form.\r\n\r\nSent by: <?=$arParams[\"AUTHOR\"];?>\r\n\r\nSender\'s e-mail: <?=$arParams[\"AUTHOR_EMAIL\"];?>\r\n\r\n\r\nMessage text:\r\n<?=$arParams[\"TEXT\"];?>\r\n\r\n\r\nThis notification has been generated automatically.','text','','','','','','','','','','','a:0:{}','en'),
 (19,'2026-10-29 08:50:46','MAIN_MAIL_CONFIRM_CODE','s1','Y','#DEFAULT_EMAIL_FROM#','#EMAIL_TO#','#MESSAGE_SUBJECT#','<? EventMessageThemeCompiler::includeComponent(\'bitrix:main.mail.confirm\', \'\', $arParams); ?>','<? EventMessageThemeCompiler::includeComponent(\'bitrix:main.mail.confirm\', \'\', $arParams); ?>','html',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'mail_join',NULL,NULL),
 (20,'2026-10-29 08:50:46','EVENT_LOG_NOTIFICATION','s1','Y','#DEFAULT_EMAIL_FROM#','#EMAIL#','Event log notification: #NAME#','Log events matching the notification parameters are found:\n\nEvent type: #AUDIT_TYPE_ID#\nObject: #ITEM_ID#\nUser: #USER_ID# \nIP address: #REMOTE_ADDR#\nBrowser: #USER_AGENT#\nPage URL: #REQUEST_URI# \n\nNumber of events: #EVENT_COUNT# \n\n#ADDITIONAL_TEXT#\n\nGo to event log:\nhttp://#SERVER_NAME#/bitrix/admin/event_log.php?set_filter=Y&find_audit_type_id=#AUDIT_TYPE_ID#','Log events matching the notification parameters are found:\n\nEvent type: <?=$arParams[\"AUDIT_TYPE_ID\"];?>\n\nObject: <?=$arParams[\"ITEM_ID\"];?>\n\nUser: <?=$arParams[\"USER_ID\"];?> \nIP address: <?=$arParams[\"REMOTE_ADDR\"];?>\n\nBrowser: <?=$arParams[\"USER_AGENT\"];?>\n\nPage URL: <?=$arParams[\"REQUEST_URI\"];?> \n\nNumber of events: <?=$arParams[\"EVENT_COUNT\"];?> \n\n<?=$arParams[\"ADDITIONAL_TEXT\"];?>\n\n\nGo to event log:\nhttp://<?=$arParams[\"SERVER_NAME\"];?>/bitrix/admin/event_log.php?set_filter=Y&find_audit_type_id=<?=$arParams[\"AUDIT_TYPE_ID\"];?>','text',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'en'),
 (21,'2026-10-29 08:50:46','USER_CODE_REQUEST','s1','Y','#DEFAULT_EMAIL_FROM#','#EMAIL#','#SITE_NAME#: Request for verification code','Use the following code to log in:\n\n#CHECKWORD#\n\nOnce logged in, you can change your password in your user profile.\n\nYour registration information:\n\nUser ID: #USER_ID#\nAccount status: #STATUS#\nLogin: #LOGIN#\n\nThis message was created automatically.','Use the following code to log in:\n\n<?=$arParams[\"CHECKWORD\"];?>\n\n\nOnce logged in, you can change your password in your user profile.\n\nYour registration information:\n\nUser ID: <?=$arParams[\"USER_ID\"];?>\n\nAccount status: <?=$arParams[\"STATUS\"];?>\n\nLogin: <?=$arParams[\"LOGIN\"];?>\n\n\nThis message was created automatically.','text',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'en'),
@@ -3910,7 +3927,7 @@ CREATE TABLE `b_file` (
   `EXTERNAL_ID` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`ID`),
   KEY `IX_B_FILE_EXTERNAL_ID` (`EXTERNAL_ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=34 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=35 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3948,7 +3965,8 @@ INSERT INTO `b_file` VALUES
 (30,'2026-12-10 11:18:57','iblock',318,257,70429,'image/jpeg','iblock/334','ctb3pma50tcf42dsrjz0gwcydxaemjiv.jpg','photo-blog-2.jpg','',NULL,'ezjbksibth565bsi6jvhs0hltsxx8jn8'),
 (31,'2026-12-10 11:19:44','iblock',318,255,90381,'image/jpeg','iblock/c4a','4i5mesmqy8ciat2elx9r9mrqhevwsrd2.jpg','photo-blog-3.jpg','',NULL,'r0dok8tno9afevl5ecfxd8rbz65qq1of'),
 (32,'2026-12-10 11:20:37','iblock',317,257,87015,'image/jpeg','iblock/6de','gpn2408xiejbdlqqskkslz8y0yq7u462.jpg','photo-blog-1.jpg','',NULL,'zo1kj2ng2jpla5xwwsalpaiav3397eeb'),
-(33,'2026-12-10 13:26:11','iblock',318,255,90381,'image/jpeg','iblock/c4a','4i5mesmqy8ciat2elx9r9mrqhevwsrd2.jpg','photo-blog-3.jpg','',NULL,'ikyjaxpqp3wtcnwpopwwqlvined601qt');
+(33,'2026-12-10 13:26:11','iblock',318,255,90381,'image/jpeg','iblock/c4a','4i5mesmqy8ciat2elx9r9mrqhevwsrd2.jpg','photo-blog-3.jpg','',NULL,'ikyjaxpqp3wtcnwpopwwqlvined601qt'),
+(34,'2026-12-11 12:40:17','sale',269,400,2319,'image/png','sale/paysystem/logotip/5f3','mbkb1gtw8glhq0c74wehpcbmxridkhlq.png','inner.png','',NULL,'geaxfgsj08pfkm0zurbk8e4fvi3j2zhf');
 /*!40000 ALTER TABLE `b_file` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -4015,6 +4033,7 @@ CREATE TABLE `b_file_hash` (
 LOCK TABLES `b_file_hash` WRITE;
 /*!40000 ALTER TABLE `b_file_hash` DISABLE KEYS */;
 INSERT INTO `b_file_hash` VALUES
+(34,2319,'348ca711f837c272c45bab3247d98f09'),
 (25,48487,'dc18ffc7106f2ffb4b7225cd2ba8ac0d'),
 (19,53828,'224483ab32697fa2ab4d25e8c8c50cf3'),
 (27,54507,'ec56ca467091e34e47e3f39ff381c98f'),
@@ -5848,7 +5867,7 @@ CREATE TABLE `b_group` (
   `SECURITY_POLICY` text DEFAULT NULL,
   `STRING_ID` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -5861,7 +5880,8 @@ INSERT INTO `b_group` VALUES
 (1,'2026-10-30 09:28:47','Y',1,'N','Y','Администраторы','Полный доступ к управлению сайтом.','a:2:{s:15:\"SESSION_TIMEOUT\";s:4:\"1440\";s:13:\"STORE_TIMEOUT\";s:5:\"43200\";}',''),
 (2,'2026-10-29 08:50:45','Y',2,'Y','Y','Все пользователи (в том числе неавторизованные)','Все пользователи, включая неавторизованных.',NULL,NULL),
 (3,'2026-10-29 08:50:45','Y',3,'N','Y','Пользователи, имеющие право голосовать за рейтинг','В эту группу пользователи добавляются автоматически.',NULL,'RATING_VOTE'),
-(4,'2026-10-29 08:50:45','Y',4,'N','Y','Пользователи имеющие право голосовать за авторитет','В эту группу пользователи добавляются автоматически.',NULL,'RATING_VOTE_AUTHORITY');
+(4,'2026-10-29 08:50:45','Y',4,'N','Y','Пользователи имеющие право голосовать за авторитет','В эту группу пользователи добавляются автоматически.',NULL,'RATING_VOTE_AUTHORITY'),
+(5,'2026-12-11 10:46:29','Y',100,'N','Y','Авторизованные пользователи','','a:0:{}','REGISTERED_USERS');
 /*!40000 ALTER TABLE `b_group` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -6260,7 +6280,7 @@ CREATE TABLE `b_iblock` (
   UNIQUE KEY `ix_iblock_api_code` (`API_CODE`),
   KEY `ix_iblock` (`IBLOCK_TYPE_ID`,`LID`,`ACTIVE`),
   KEY `ix_iblock_code` (`CODE`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -6273,7 +6293,8 @@ INSERT INTO `b_iblock` VALUES
 (7,'2026-11-03 10:23:55','Katalog','s1','Tovary',NULL,'N','Товары','Y',500,'','','','',NULL,'','text',24,'Y','N',NULL,NULL,'N','catalog_goods','b90d78d3b139ae08ebd3b63333bae4e2','Y','N','N','N','L','','S','N','N',1,0,NULL,'','','Разделы','Раздел','Элементы','Элемент','N'),
 (8,'2026-12-10 10:44:01','Katalog','s1','banner_main',NULL,'N','Банер на главной','Y',500,'#SITE_DIR#/Katalog/index.php?ID=#IBLOCK_ID#','#SITE_DIR#/Katalog/detail.php?ID=#ELEMENT_ID#','#SITE_DIR#/Katalog/list.php?SECTION_ID=#SECTION_ID#','',NULL,'','text',24,'Y','N',NULL,NULL,'N',NULL,NULL,'Y','Y','N','N','L','','S','N','N',1,0,NULL,'','','Разделы','Раздел','Элементы','Элемент','N'),
 (9,'2026-12-10 12:16:18','Napolnenie','s1','Blog',NULL,'N','Блог','Y',500,'#SITE_DIR#/Napolnenie/index.php?ID=#IBLOCK_ID#','#SITE_DIR#/Napolnenie/detail.php?ID=#ELEMENT_ID#','#SITE_DIR#/Napolnenie/list.php?SECTION_ID=#SECTION_ID#','',NULL,'','text',24,'Y','N',NULL,NULL,'N',NULL,NULL,'Y','Y','N','N','L','','S','N','N',1,0,NULL,'','','Разделы','Раздел','Элементы','Элемент','N'),
-(10,'2026-12-10 15:02:22','Statica','s1','Kontakty',NULL,'N','Контакты','Y',500,'#SITE_DIR#/Statica/index.php?ID=#IBLOCK_ID#','#SITE_DIR#/Statica/detail.php?ID=#ELEMENT_ID#','#SITE_DIR#/Statica/list.php?SECTION_ID=#SECTION_ID#','',NULL,'','text',24,'Y','N',NULL,NULL,'N',NULL,NULL,'Y','Y','N','N','L','','S','N','N',1,0,NULL,'','','Разделы','Раздел','Элементы','Элемент','N');
+(10,'2026-12-10 20:50:07','Statica','s1','Kontakty',NULL,'N','Контакты','Y',500,'#SITE_DIR#/Statica/index.php?ID=#IBLOCK_ID#','#SITE_DIR#/Statica/detail.php?ID=#ELEMENT_ID#','#SITE_DIR#/Statica/list.php?SECTION_ID=#SECTION_ID#','',NULL,'','text',24,'Y','N',NULL,NULL,'N',NULL,NULL,'Y','Y','N','N','L','','S','N','N',1,0,NULL,'','','Разделы','Раздел','Элементы','Элемент','N'),
+(11,'2026-12-10 20:31:39','Statica','s1','feedback',NULL,'N','Обратная связь','Y',500,'#SITE_DIR#/Statica/index.php?ID=#IBLOCK_ID#','#SITE_DIR#/Statica/detail.php?ID=#ELEMENT_ID#','#SITE_DIR#/Statica/list.php?SECTION_ID=#SECTION_ID#','',NULL,'','text',24,'Y','N',NULL,NULL,'N',NULL,NULL,'Y','Y','N','N','L','','S','N','N',1,0,NULL,'','','Разделы','Раздел','Элементы','Элемент','N');
 /*!40000 ALTER TABLE `b_iblock` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -6348,7 +6369,7 @@ CREATE TABLE `b_iblock_element` (
   KEY `ix_iblock_element_3` (`WF_PARENT_ELEMENT_ID`),
   KEY `ix_iblock_element_code` (`IBLOCK_ID`,`CODE`),
   KEY `ix_iblock_element_name` (`IBLOCK_ID`,`NAME`)
-) ENGINE=InnoDB AUTO_INCREMENT=55 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=58 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -6376,8 +6397,10 @@ INSERT INTO `b_iblock_element` VALUES
 (50,'2026-12-10 14:18:57',1,'2026-12-10 14:18:57',1,9,NULL,'Y',NULL,NULL,500,'TEST 2',30,'','text',NULL,'','text','TEST 2\r\n\r\n',1,NULL,NULL,NULL,NULL,NULL,'N','50','test-2','','0',NULL,NULL,NULL),
 (51,'2026-12-10 14:19:44',1,'2026-12-10 14:19:44',1,9,NULL,'Y',NULL,NULL,500,'TEST 3',31,'','text',NULL,'','text','TEST 3\r\n\r\n',1,NULL,NULL,NULL,NULL,NULL,'N','51','test-3','','0',NULL,NULL,NULL),
 (52,'2026-12-10 14:20:37',1,'2026-12-10 14:20:37',1,9,NULL,'Y',NULL,NULL,500,'TEST 4',32,'','text',NULL,'','text','TEST 4\r\n\r\n',1,NULL,NULL,NULL,NULL,NULL,'N','52','test-4','','0',NULL,2,'2026-12-10 16:28:31'),
-(53,'2026-12-10 16:26:11',1,'2026-12-10 14:21:06',1,9,NULL,'Y',NULL,NULL,500,'TEST 5',33,'ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ','text',NULL,'','text','TEST 5\r\nТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ\r\n',1,NULL,NULL,NULL,NULL,NULL,'N','53','test-5','','0',NULL,3,'2026-12-10 15:44:19'),
-(54,'2026-12-10 17:04:21',1,'2026-12-10 17:04:07',1,10,NULL,'Y',NULL,NULL,500,'Контакты 1',NULL,'','text',NULL,'','text','КОНТАКТЫ 1\r\n\r\n',1,NULL,NULL,NULL,NULL,NULL,'N','54','kontakty-1','','0',NULL,NULL,NULL);
+(53,'2026-12-10 16:26:11',1,'2026-12-10 14:21:06',1,9,NULL,'Y',NULL,NULL,500,'TEST 5',33,'ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ','text',NULL,'','text','TEST 5\r\nТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ\r\n',1,NULL,NULL,NULL,NULL,NULL,'N','53','test-5','','0',NULL,4,'2026-12-10 15:44:19'),
+(54,'2026-12-10 22:50:41',1,'2026-12-10 17:04:07',1,10,NULL,'Y',NULL,NULL,500,'Контакты 1',NULL,'','text',NULL,'','text','КОНТАКТЫ 1\r\n\r\n',1,NULL,NULL,NULL,NULL,NULL,'N','54','kontakty-1','','0',NULL,NULL,NULL),
+(56,'2026-12-10 23:06:58',1,'2026-12-10 23:06:58',1,11,NULL,'Y',NULL,NULL,500,'Иван (+375297562579)',NULL,'кувувкаукпукпукпукп','text',NULL,NULL,'text','ИВАН (+375297562579)\r\nКУВУВКАУКПУКПУКПУКП',1,NULL,NULL,NULL,NULL,NULL,'N','56',NULL,NULL,NULL,NULL,NULL,NULL),
+(57,'2026-12-10 23:30:09',1,'2026-12-10 23:30:09',1,11,NULL,'Y',NULL,NULL,500,'Иван (+375297562579)',NULL,'Тестовое сообщение','text',NULL,NULL,'text','ИВАН (+375297562579)\r\nТЕСТОВОЕ СООБЩЕНИЕ',1,NULL,NULL,NULL,NULL,NULL,'N','57',NULL,NULL,NULL,NULL,NULL,NULL);
 /*!40000 ALTER TABLE `b_iblock_element` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -6455,7 +6478,7 @@ CREATE TABLE `b_iblock_element_property` (
   KEY `ix_iblock_element_prop_enum` (`VALUE_ENUM`,`IBLOCK_PROPERTY_ID`),
   KEY `ix_iblock_element_prop_num` (`VALUE_NUM`,`IBLOCK_PROPERTY_ID`),
   KEY `ix_iblock_element_prop_val` (`VALUE`(50),`IBLOCK_PROPERTY_ID`,`IBLOCK_ELEMENT_ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=157 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=164 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -6523,7 +6546,12 @@ INSERT INTO `b_iblock_element_property` VALUES
 (153,39,54,'2026','text',NULL,2026.0000,''),
 (154,40,54,'https://vk.ru','text',NULL,0.0000,''),
 (155,40,54,'https://web.telegram.org','text',NULL,0.0000,''),
-(156,38,54,'112','text',NULL,112.0000,'');
+(156,38,54,'112','text',NULL,112.0000,''),
+(159,43,54,'vans281122@gmail.com','text',NULL,0.0000,''),
+(160,41,56,'+375297562579','text',NULL,375297562579.0000,NULL),
+(161,42,56,'vans281122@gmail.com','text',NULL,0.0000,NULL),
+(162,41,57,'+375297562579','text',NULL,375297562579.0000,NULL),
+(163,42,57,'vans281122@gmail.com','text',NULL,0.0000,NULL);
 /*!40000 ALTER TABLE `b_iblock_element_property` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -6705,7 +6733,39 @@ INSERT INTO `b_iblock_fields` VALUES
 (10,'SORT','N','500'),
 (10,'TAGS','N',''),
 (10,'XML_ID','Y',''),
-(10,'XML_IMPORT_START_TIME','N',NULL);
+(10,'XML_IMPORT_START_TIME','N',NULL),
+(11,'ACTIVE','Y','Y'),
+(11,'ACTIVE_FROM','N',''),
+(11,'ACTIVE_TO','N',''),
+(11,'CODE','N','a:8:{s:6:\"UNIQUE\";s:1:\"Y\";s:15:\"TRANSLITERATION\";s:1:\"Y\";s:9:\"TRANS_LEN\";i:100;s:10:\"TRANS_CASE\";s:1:\"L\";s:11:\"TRANS_SPACE\";s:1:\"-\";s:11:\"TRANS_OTHER\";s:1:\"-\";s:9:\"TRANS_EAT\";s:1:\"Y\";s:10:\"USE_GOOGLE\";s:1:\"N\";}'),
+(11,'DETAIL_PICTURE','N','a:17:{s:5:\"SCALE\";s:1:\"N\";s:5:\"WIDTH\";s:0:\"\";s:6:\"HEIGHT\";s:0:\"\";s:13:\"IGNORE_ERRORS\";s:1:\"N\";s:6:\"METHOD\";s:8:\"resample\";s:11:\"COMPRESSION\";i:95;s:18:\"USE_WATERMARK_TEXT\";s:1:\"N\";s:14:\"WATERMARK_TEXT\";s:0:\"\";s:19:\"WATERMARK_TEXT_FONT\";s:0:\"\";s:20:\"WATERMARK_TEXT_COLOR\";s:0:\"\";s:19:\"WATERMARK_TEXT_SIZE\";s:0:\"\";s:23:\"WATERMARK_TEXT_POSITION\";s:2:\"tl\";s:18:\"USE_WATERMARK_FILE\";s:1:\"N\";s:14:\"WATERMARK_FILE\";s:0:\"\";s:20:\"WATERMARK_FILE_ALPHA\";s:0:\"\";s:23:\"WATERMARK_FILE_POSITION\";s:2:\"tl\";s:20:\"WATERMARK_FILE_ORDER\";s:0:\"\";}'),
+(11,'DETAIL_TEXT','N',''),
+(11,'DETAIL_TEXT_TYPE','Y','text'),
+(11,'DETAIL_TEXT_TYPE_ALLOW_CHANGE','N','Y'),
+(11,'IBLOCK_SECTION','N','a:1:{s:22:\"KEEP_IBLOCK_SECTION_ID\";s:1:\"N\";}'),
+(11,'LOG_ELEMENT_ADD','N',NULL),
+(11,'LOG_ELEMENT_DELETE','N',NULL),
+(11,'LOG_ELEMENT_EDIT','N',NULL),
+(11,'LOG_SECTION_ADD','N',NULL),
+(11,'LOG_SECTION_DELETE','N',NULL),
+(11,'LOG_SECTION_EDIT','N',NULL),
+(11,'NAME','Y',''),
+(11,'PREVIEW_PICTURE','N','a:20:{s:5:\"SCALE\";s:1:\"N\";s:5:\"WIDTH\";s:0:\"\";s:6:\"HEIGHT\";s:0:\"\";s:13:\"IGNORE_ERRORS\";s:1:\"N\";s:6:\"METHOD\";s:8:\"resample\";s:11:\"COMPRESSION\";i:95;s:18:\"USE_WATERMARK_TEXT\";s:1:\"N\";s:14:\"WATERMARK_TEXT\";s:0:\"\";s:19:\"WATERMARK_TEXT_FONT\";s:0:\"\";s:20:\"WATERMARK_TEXT_COLOR\";s:0:\"\";s:19:\"WATERMARK_TEXT_SIZE\";s:0:\"\";s:23:\"WATERMARK_TEXT_POSITION\";s:2:\"tl\";s:18:\"USE_WATERMARK_FILE\";s:1:\"N\";s:14:\"WATERMARK_FILE\";s:0:\"\";s:20:\"WATERMARK_FILE_ALPHA\";s:0:\"\";s:23:\"WATERMARK_FILE_POSITION\";s:2:\"tl\";s:20:\"WATERMARK_FILE_ORDER\";s:0:\"\";s:11:\"FROM_DETAIL\";s:1:\"N\";s:18:\"DELETE_WITH_DETAIL\";s:1:\"N\";s:18:\"UPDATE_WITH_DETAIL\";s:1:\"N\";}'),
+(11,'PREVIEW_TEXT','N',''),
+(11,'PREVIEW_TEXT_TYPE','Y','text'),
+(11,'PREVIEW_TEXT_TYPE_ALLOW_CHANGE','N','Y'),
+(11,'SECTION_CODE','N','a:8:{s:6:\"UNIQUE\";s:1:\"N\";s:15:\"TRANSLITERATION\";s:1:\"N\";s:9:\"TRANS_LEN\";i:100;s:10:\"TRANS_CASE\";s:1:\"L\";s:11:\"TRANS_SPACE\";s:1:\"-\";s:11:\"TRANS_OTHER\";s:1:\"-\";s:9:\"TRANS_EAT\";s:1:\"Y\";s:10:\"USE_GOOGLE\";s:1:\"N\";}'),
+(11,'SECTION_DESCRIPTION','N',''),
+(11,'SECTION_DESCRIPTION_TYPE','Y','text'),
+(11,'SECTION_DESCRIPTION_TYPE_ALLOW_CHANGE','N','Y'),
+(11,'SECTION_DETAIL_PICTURE','N','a:17:{s:5:\"SCALE\";s:1:\"N\";s:5:\"WIDTH\";s:0:\"\";s:6:\"HEIGHT\";s:0:\"\";s:13:\"IGNORE_ERRORS\";s:1:\"N\";s:6:\"METHOD\";s:8:\"resample\";s:11:\"COMPRESSION\";i:95;s:18:\"USE_WATERMARK_TEXT\";s:1:\"N\";s:14:\"WATERMARK_TEXT\";s:0:\"\";s:19:\"WATERMARK_TEXT_FONT\";s:0:\"\";s:20:\"WATERMARK_TEXT_COLOR\";s:0:\"\";s:19:\"WATERMARK_TEXT_SIZE\";s:0:\"\";s:23:\"WATERMARK_TEXT_POSITION\";s:2:\"tl\";s:18:\"USE_WATERMARK_FILE\";s:1:\"N\";s:14:\"WATERMARK_FILE\";s:0:\"\";s:20:\"WATERMARK_FILE_ALPHA\";s:0:\"\";s:23:\"WATERMARK_FILE_POSITION\";s:2:\"tl\";s:20:\"WATERMARK_FILE_ORDER\";s:0:\"\";}'),
+(11,'SECTION_NAME','Y',''),
+(11,'SECTION_PICTURE','N','a:20:{s:5:\"SCALE\";s:1:\"N\";s:5:\"WIDTH\";s:0:\"\";s:6:\"HEIGHT\";s:0:\"\";s:13:\"IGNORE_ERRORS\";s:1:\"N\";s:6:\"METHOD\";s:8:\"resample\";s:11:\"COMPRESSION\";i:95;s:18:\"USE_WATERMARK_TEXT\";s:1:\"N\";s:14:\"WATERMARK_TEXT\";s:0:\"\";s:19:\"WATERMARK_TEXT_FONT\";s:0:\"\";s:20:\"WATERMARK_TEXT_COLOR\";s:0:\"\";s:19:\"WATERMARK_TEXT_SIZE\";s:0:\"\";s:23:\"WATERMARK_TEXT_POSITION\";s:2:\"tl\";s:18:\"USE_WATERMARK_FILE\";s:1:\"N\";s:14:\"WATERMARK_FILE\";s:0:\"\";s:20:\"WATERMARK_FILE_ALPHA\";s:0:\"\";s:23:\"WATERMARK_FILE_POSITION\";s:2:\"tl\";s:20:\"WATERMARK_FILE_ORDER\";s:0:\"\";s:11:\"FROM_DETAIL\";s:1:\"N\";s:18:\"DELETE_WITH_DETAIL\";s:1:\"N\";s:18:\"UPDATE_WITH_DETAIL\";s:1:\"N\";}'),
+(11,'SECTION_XML_ID','N',''),
+(11,'SORT','N','500'),
+(11,'TAGS','N',''),
+(11,'XML_ID','Y',''),
+(11,'XML_IMPORT_START_TIME','N',NULL);
 /*!40000 ALTER TABLE `b_iblock_fields` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -6738,7 +6798,9 @@ INSERT INTO `b_iblock_group` VALUES
 (9,1,'X'),
 (9,2,'R'),
 (10,1,'X'),
-(10,2,'R');
+(10,2,'R'),
+(11,1,'X'),
+(11,2,'R');
 /*!40000 ALTER TABLE `b_iblock_group` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -6856,7 +6918,17 @@ INSERT INTO `b_iblock_messages` VALUES
 (10,'SECTION_DELETE','Удалить раздел'),
 (10,'SECTION_EDIT','Изменить раздел'),
 (10,'SECTION_NAME','Раздел'),
-(10,'SECTIONS_NAME','Разделы');
+(10,'SECTIONS_NAME','Разделы'),
+(11,'ELEMENT_ADD','Добавить элемент'),
+(11,'ELEMENT_DELETE','Удалить элемент'),
+(11,'ELEMENT_EDIT','Изменить элемент'),
+(11,'ELEMENT_NAME','Элемент'),
+(11,'ELEMENTS_NAME','Элементы'),
+(11,'SECTION_ADD','Добавить раздел'),
+(11,'SECTION_DELETE','Удалить раздел'),
+(11,'SECTION_EDIT','Изменить раздел'),
+(11,'SECTION_NAME','Раздел'),
+(11,'SECTIONS_NAME','Разделы');
 /*!40000 ALTER TABLE `b_iblock_messages` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -6923,7 +6995,7 @@ CREATE TABLE `b_iblock_property` (
   KEY `ix_iblock_property_1` (`IBLOCK_ID`),
   KEY `ix_iblock_property_3` (`LINK_IBLOCK_ID`),
   KEY `ix_iblock_property_2` (`CODE`)
-) ENGINE=InnoDB AUTO_INCREMENT=41 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=44 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -6940,11 +7012,14 @@ INSERT INTO `b_iblock_property` VALUES
 (33,'2026-12-10 12:44:01',8,'Привязка к товару','Y',500,'product','','E',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,NULL,''),
 (34,'2026-12-10 14:16:18',9,'Автор','Y',500,'AUTHOR','','S',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,NULL,''),
 (35,'2026-12-10 14:16:18',9,'Время чтения в минутах','Y',500,'TIME','','S',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,NULL,''),
-(36,'2026-12-10 17:02:22',10,'Город','Y',500,'CITY','','S',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,NULL,''),
-(37,'2026-12-10 17:02:22',10,'Адрес','Y',500,'ADDRESS','','S',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,NULL,''),
-(38,'2026-12-10 17:02:22',10,'Телефон','Y',500,'PHONE','','S',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,NULL,''),
-(39,'2026-12-10 17:02:22',10,'Год','Y',500,'YEAR','','S',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,NULL,''),
-(40,'2026-12-10 17:02:22',10,'Соцсеть','Y',500,'SOCIALS','','S',1,30,'L','Y',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,NULL,'');
+(36,'2026-12-10 22:50:07',10,'Город','Y',500,'CITY','','S',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,'a:0:{}',''),
+(37,'2026-12-10 22:50:07',10,'Адрес','Y',500,'ADDRESS','','S',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,'a:0:{}',''),
+(38,'2026-12-10 22:50:07',10,'Телефон','Y',500,'PHONE','','S',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,'a:0:{}',''),
+(39,'2026-12-10 22:50:07',10,'Год','Y',500,'YEAR','','S',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,'a:0:{}',''),
+(40,'2026-12-10 22:50:07',10,'Соцсеть','Y',500,'SOCIALS','','S',1,30,'L','Y',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,'a:0:{}',''),
+(41,'2026-12-10 22:31:39',11,'Телефон','Y',500,'PHONE','','S',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,NULL,''),
+(42,'2026-12-10 22:31:39',11,'E-mail','Y',500,'EMAIL','','S',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,NULL,''),
+(43,'2026-12-10 22:50:07',10,'Email','Y',500,'EMAIL','','S',1,30,'L','N',NULL,'',5,NULL,0,'N','N','N','N',1,NULL,NULL,'');
 /*!40000 ALTER TABLE `b_iblock_property` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -7290,7 +7365,8 @@ INSERT INTO `b_iblock_site` VALUES
 (7,'s1'),
 (8,'s1'),
 (9,'s1'),
-(10,'s1');
+(10,'s1'),
+(11,'s1');
 /*!40000 ALTER TABLE `b_iblock_site` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -10698,14 +10774,89 @@ INSERT INTO `b_option` VALUES
 ('main','~update_autocheck_result','a:4:{s:10:\"check_date\";i:1793271680;s:6:\"result\";b:0;s:5:\"error\";s:125:\"[TYPENC_MISMATCH] Ваша лицензия не позволяет получить обновления этого типа\";s:7:\"modules\";a:0:{}}',NULL,NULL),
 ('main','admin_lid','ru',NULL,NULL),
 ('main','admin_passwordh','FVoQeWYUBwUtCUVcARcPCgsTAQ==',NULL,NULL),
+('main','all_bcc','',NULL,NULL),
+('main','allow_qrcode_auth','N',NULL,NULL),
+('main','allow_socserv_authorization','Y',NULL,NULL),
+('main','allow_spread_cookie','Y',NULL,NULL),
+('main','attach_images','N',NULL,NULL),
+('main','auth_components_template','',NULL,NULL),
+('main','auth_controller_sso','N',NULL,NULL),
+('main','auth_multisite','N',NULL,NULL),
+('main','auto_time_zone','N',NULL,NULL),
+('main','bx_fast_download','N',NULL,NULL),
+('main','captcha_registration','N',NULL,NULL),
+('main','captcha_restoring_password','N',NULL,NULL),
+('main','collect_geonames','N',NULL,NULL),
+('main','compres_css_js_files','N',NULL,NULL),
 ('main','control_file_duplicates','Y',NULL,NULL),
+('main','convert_mail_header','Y',NULL,NULL),
+('main','convert_original_file_name','Y',NULL,NULL),
+('main','convert_unix_newline_2_windows','N',NULL,NULL),
+('main','cookie_name','BITRIX_SM',NULL,NULL),
+('main','custom_register_page','',NULL,NULL),
+('main','device_history_cleanup_days','180',NULL,NULL),
+('main','disk_space','',NULL,NULL),
+('main','duplicates_max_size','100',NULL,NULL),
 ('main','email_from','vans281122@gmail.com',NULL,NULL),
+('main','error_reporting','85',NULL,NULL),
+('main','event_log_block_user','N',NULL,NULL),
+('main','event_log_cleanup_days','7',NULL,NULL),
+('main','event_log_file_access','N',NULL,NULL),
+('main','event_log_filelog','N',NULL,NULL),
+('main','event_log_filelog_path','',NULL,NULL),
+('main','event_log_group_edit','N',NULL,NULL),
+('main','event_log_group_policy','N',NULL,NULL),
+('main','event_log_login_fail','N',NULL,NULL),
+('main','event_log_login_success','N',NULL,NULL),
+('main','event_log_logout','N',NULL,NULL),
+('main','event_log_marketplace','N',NULL,NULL),
+('main','event_log_module_access','N',NULL,NULL),
+('main','event_log_password_change','N',NULL,NULL),
+('main','event_log_password_request','N',NULL,NULL),
+('main','event_log_permissions_fail','N',NULL,NULL),
+('main','event_log_register','N',NULL,NULL),
+('main','event_log_register_fail','N',NULL,NULL),
+('main','event_log_syslog','N',NULL,NULL),
+('main','event_log_task','N',NULL,NULL),
+('main','event_log_user_delete','N',NULL,NULL),
+('main','event_log_user_edit','N',NULL,NULL),
+('main','event_log_user_groups','N',NULL,NULL),
+('main','fill_to_mail','N',NULL,NULL),
+('main','group_default_right','D',NULL,NULL),
 ('main','group_default_task','1',NULL,NULL),
-('main','last_mp_modules_result','a:4:{s:10:\"check_date\";i:1796884604;s:13:\"update_module\";a:0:{}s:10:\"end_update\";a:0:{}s:10:\"new_module\";a:0:{}}',NULL,NULL),
+('main','hide_panel_for_users','s:0:\"\";',NULL,NULL),
+('main','image_resize_quality','95',NULL,NULL),
+('main','imageeditor_proxy_enabled','N',NULL,NULL),
+('main','imageeditor_proxy_white_list','s:0:\"\";',NULL,NULL),
+('main','inactive_users_block_days','0',NULL,NULL),
+('main','last_mp_modules_result','a:4:{s:10:\"check_date\";i:1796983820;s:13:\"update_module\";a:0:{}s:10:\"end_update\";a:0:{}s:10:\"new_module\";a:0:{}}',NULL,NULL),
+('main','mail_additional_parameters','',NULL,NULL),
+('main','mail_event_bulk','5',NULL,NULL),
+('main','mail_event_period','14',NULL,NULL),
+('main','mail_gen_text_version','Y',NULL,NULL),
+('main','mail_link_protocol','',NULL,NULL),
+('main','map_left_menu_type','left',NULL,NULL),
+('main','map_top_menu_type','top',NULL,NULL),
+('main','max_file_size','20000000',NULL,NULL),
+('main','move_js_to_body','N',NULL,NULL),
+('main','new_user_email_auth','Y',NULL,NULL),
+('main','new_user_email_required','Y',NULL,NULL),
+('main','new_user_email_uniq_check','N',NULL,NULL),
+('main','new_user_phone_auth','N',NULL,NULL),
+('main','new_user_phone_required','N',NULL,NULL),
+('main','new_user_registration','Y',NULL,NULL),
+('main','new_user_registration_cleanup_days','7',NULL,NULL),
+('main','new_user_registration_def_group','5',NULL,NULL),
+('main','new_user_registration_email_confirmation','N',NULL,NULL),
 ('main','optimize_css_files','Y',NULL,NULL),
 ('main','optimize_js_files','Y',NULL,NULL),
 ('main','param_max_sites','0',NULL,NULL),
 ('main','param_max_users','0',NULL,NULL),
+('main','phone_number_default_country','',NULL,NULL),
+('main','profile_history_cleanup_days','0',NULL,NULL),
+('main','profile_image_height','',NULL,NULL),
+('main','profile_image_size','',NULL,NULL),
+('main','profile_image_width','',NULL,NULL),
 ('main','rating_assign_authority_group','4',NULL,NULL),
 ('main','rating_assign_authority_group_add','2',NULL,NULL),
 ('main','rating_assign_authority_group_delete','2',NULL,NULL),
@@ -10730,22 +10881,67 @@ INSERT INTO `b_option` VALUES
 ('main','rating_vote_template','like',NULL,NULL),
 ('main','rating_vote_type','like',NULL,NULL),
 ('main','rating_vote_weight','10',NULL,NULL),
+('main','save_original_file_name','N',NULL,NULL),
+('main','secure_auth_forms','N',NULL,NULL),
 ('main','secure_logout','Y',NULL,NULL),
+('main','send_mid','N',NULL,NULL),
+('main','server_name','localhost',NULL,NULL),
 ('main','server_uniq_id','1ru2o7w78sjj74ivn85wv75r6so4kuhs',NULL,NULL),
+('main','session_auth_only','Y',NULL,NULL),
+('main','session_expand','Y',NULL,NULL),
+('main','session_show_message','Y',NULL,NULL),
+('main','show_panel_for_users','s:0:\"\";',NULL,NULL),
 ('main','signer_default_key','2755db6645128f3c5aa49cb5e228381a4195544f313209a2532ec584de01bded8f82965cadc3bcef41105fe89e178e318ccb1bd313fc1062486c10ef716ae7fa',NULL,NULL),
 ('main','site_checker_success','Y',NULL,NULL),
+('main','site_name','localhost',NULL,NULL),
+('main','smile_gallery_id','1',NULL,NULL),
 ('main','smile_last_update','1793271046',NULL,NULL),
+('main','sms_default_service','',NULL,NULL),
+('main','stable_versions_only','Y',NULL,NULL),
+('main','store_password','Y',NULL,NULL),
+('main','strong_update_check','Y',NULL,NULL),
+('main','track_outgoing_emails_click','Y',NULL,NULL),
+('main','track_outgoing_emails_read','Y',NULL,NULL),
+('main','translate_key_yandex','',NULL,NULL),
+('main','translit_original_file_name','N',NULL,NULL),
+('main','update_autocheck','',NULL,NULL),
+('main','update_devsrv','N',NULL,NULL),
+('main','update_is_gzip_installed','Y',NULL,NULL),
+('main','update_load_timeout','30',NULL,NULL),
+('main','update_safe_mode','N',NULL,NULL),
 ('main','update_site','www.1c-bitrix.ru',NULL,NULL),
 ('main','update_site_ns','Y',NULL,NULL),
+('main','update_site_proxy_addr','',NULL,NULL),
+('main','update_site_proxy_port','',NULL,NULL),
+('main','update_site_proxy_user','',NULL,NULL),
+('main','update_stop_autocheck','N',NULL,NULL),
 ('main','update_system_check_time','1795429168',NULL,NULL),
+('main','update_system_expert_mode','N',NULL,NULL),
 ('main','update_use_https','Y',NULL,NULL),
+('main','upload_dir','upload',NULL,NULL),
+('main','url_preview_enable','N',NULL,NULL),
+('main','url_preview_save_images','N',NULL,NULL),
+('main','use_digest_auth','N',NULL,NULL),
+('main','use_encrypted_auth','N',NULL,NULL),
+('main','use_hot_keys','Y',NULL,NULL),
+('main','use_minified_assets','Y',NULL,NULL),
+('main','use_secure_password_cookies','N',NULL,NULL),
+('main','use_time_zones','N',NULL,NULL),
+('main','user_device_geodata','N',NULL,NULL),
+('main','user_device_history','N',NULL,NULL),
+('main','user_device_notify','N',NULL,NULL),
+('main','user_device_notify_codes','s:0:\"\";',NULL,NULL),
+('main','user_device_notify_im','N',NULL,NULL),
+('main','user_profile_history','N',NULL,NULL),
 ('main','vendor','1c_bitrix',NULL,NULL),
-('main_sec','sec_actualize_vendor_notifications','1796884604',NULL,NULL),
-('main_sec','wwall_actualize_rules','1796906422',NULL,NULL),
+('main_sec','sec_actualize_vendor_notifications','1796972806',NULL,NULL),
+('main_sec','wwall_actualize_rules','1796994041',NULL,NULL),
 ('messageservice','clean_up_period','14',NULL,NULL),
+('messageservice','force_region','ru',NULL,NULL),
 ('rest','entity_iblock_type','rest_entity',NULL,NULL),
 ('rest','server_path','/rest',NULL,NULL),
 ('sale','basket_discount_converted','Y',NULL,NULL),
+('sale','discount_separately_calculation','N',NULL,NULL),
 ('sale','encode_fuser_id','Y',NULL,NULL),
 ('sale','expiration_processing_events','Y',NULL,NULL),
 ('sale','p2p_status_list','a:7:{i:0;s:1:\"N\";i:1;s:1:\"P\";i:2;s:1:\"F\";i:3;s:10:\"F_CANCELED\";i:4;s:10:\"F_DELIVERY\";i:5;s:5:\"F_PAY\";i:6;s:5:\"F_OUT\";}',NULL,NULL),
@@ -10760,6 +10956,7 @@ INSERT INTO `b_option` VALUES
 ('sale','viewed_time','5',NULL,NULL),
 ('search','dbnode_id','N',NULL,NULL),
 ('search','dbnode_status','ok',NULL,NULL),
+('search','max_execution_time','20',NULL,NULL),
 ('security','ipcheck_disable_file','/bitrix/modules/ipcheck_disable_cd7b887ff017c3b21a22d369655c8f6a',NULL,NULL),
 ('security','redirect_sid','0g8ybascg0m4idlxyw8vf18mnzpa4pjp',NULL,NULL),
 ('sender','sender_file_info_load_completed','Y',NULL,NULL),
@@ -11905,9 +12102,7 @@ CREATE TABLE `b_rating_user` (
 LOCK TABLES `b_rating_user` WRITE;
 /*!40000 ALTER TABLE `b_rating_user` DISABLE KEYS */;
 INSERT INTO `b_rating_user` VALUES
-(1,2,1,3.0000,30.0000,13),
-(3,2,3,3.0000,30.0000,13),
-(4,2,4,3.0000,30.0000,13);
+(1,2,1,3.0000,30.0000,13);
 /*!40000 ALTER TABLE `b_rating_user` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -16296,7 +16491,7 @@ CREATE TABLE `b_sale_discount` (
   KEY `IXS_DISCOUNT_LID` (`LID`),
   KEY `IX_SSD_ACTIVE_DATE` (`ACTIVE_FROM`,`ACTIVE_TO`),
   KEY `IX_PRESET_ID` (`PRESET_ID`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -16305,6 +16500,8 @@ CREATE TABLE `b_sale_discount` (
 
 LOCK TABLES `b_sale_discount` WRITE;
 /*!40000 ALTER TABLE `b_sale_discount` DISABLE KEYS */;
+INSERT INTO `b_sale_discount` VALUES
+(1,'','s1','Скидка для авторизованных пользователей',NULL,NULL,'RUB',0.00000000,'P','Y',100,NULL,NULL,'2026-12-11 13:51:23',1,'2026-12-11 13:51:23',1,1,'Y','N',3,'a:3:{s:8:\"CLASS_ID\";s:9:\"CondGroup\";s:4:\"DATA\";a:2:{s:3:\"All\";s:3:\"AND\";s:4:\"True\";s:4:\"True\";}s:8:\"CHILDREN\";a:1:{i:0;a:2:{s:8:\"CLASS_ID\";s:22:\"BX:CondMainUserGroupId\";s:4:\"DATA\";a:2:{s:5:\"logic\";s:5:\"Equal\";s:5:\"value\";a:2:{i:0;i:1;i:1;i:5;}}}}}','function($arOrder){return (((isset($arOrder[\'USER_GROUPS\']) && ((in_array(1, $arOrder[\'USER_GROUPS\'])) || (in_array(5, $arOrder[\'USER_GROUPS\'])))))); };','a:3:{s:8:\"CLASS_ID\";s:9:\"CondGroup\";s:4:\"DATA\";a:1:{s:3:\"All\";s:3:\"AND\";}s:8:\"CHILDREN\";a:1:{i:0;a:3:{s:8:\"CLASS_ID\";s:14:\"ActSaleBsktGrp\";s:4:\"DATA\";a:6:{s:4:\"Type\";s:8:\"Discount\";s:5:\"Value\";d:10;s:4:\"Unit\";s:4:\"Perc\";s:3:\"Max\";i:0;s:3:\"All\";s:3:\"AND\";s:4:\"True\";s:4:\"True\";}s:8:\"CHILDREN\";a:0:{}}}}','function (&$arOrder){\\Bitrix\\Sale\\Discount\\Actions::applyToBasket($arOrder, array (\n  \'VALUE\' => -10.0,\n  \'UNIT\' => \'P\',\n  \'LIMIT_VALUE\' => 0,\n), \"\");};',NULL,NULL,'','N','all',0,'N',NULL,'a:4:{s:4:\"TYPE\";s:8:\"Discount\";s:5:\"VALUE\";d:10;s:11:\"LIMIT_VALUE\";i:0;s:10:\"VALUE_TYPE\";s:1:\"P\";}');
 /*!40000 ALTER TABLE `b_sale_discount` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -16362,7 +16559,7 @@ CREATE TABLE `b_sale_discount_entities` (
   `FIELD_TABLE` varchar(255) NOT NULL,
   PRIMARY KEY (`ID`),
   KEY `IX_SALE_DSC_ENT_DISCOUNT_ID` (`DISCOUNT_ID`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -16371,6 +16568,8 @@ CREATE TABLE `b_sale_discount_entities` (
 
 LOCK TABLES `b_sale_discount_entities` WRITE;
 /*!40000 ALTER TABLE `b_sale_discount_entities` DISABLE KEYS */;
+INSERT INTO `b_sale_discount_entities` VALUES
+(1,1,'main','USER_GROUPS','USER_GROUPS','USER_GROUPS');
 /*!40000 ALTER TABLE `b_sale_discount_entities` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -16389,7 +16588,7 @@ CREATE TABLE `b_sale_discount_group` (
   PRIMARY KEY (`ID`),
   UNIQUE KEY `IX_S_DISGRP` (`DISCOUNT_ID`,`GROUP_ID`),
   UNIQUE KEY `IX_S_DISGRP_G` (`GROUP_ID`,`DISCOUNT_ID`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -16398,6 +16597,12 @@ CREATE TABLE `b_sale_discount_group` (
 
 LOCK TABLES `b_sale_discount_group` WRITE;
 /*!40000 ALTER TABLE `b_sale_discount_group` DISABLE KEYS */;
+INSERT INTO `b_sale_discount_group` VALUES
+(1,1,'Y',1),
+(2,1,'Y',2),
+(3,1,'Y',3),
+(4,1,'Y',4),
+(5,1,'Y',5);
 /*!40000 ALTER TABLE `b_sale_discount_group` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -16414,7 +16619,7 @@ CREATE TABLE `b_sale_discount_module` (
   `MODULE_ID` varchar(50) NOT NULL,
   PRIMARY KEY (`ID`),
   KEY `IX_SALE_DSC_MOD` (`DISCOUNT_ID`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -16423,6 +16628,8 @@ CREATE TABLE `b_sale_discount_module` (
 
 LOCK TABLES `b_sale_discount_module` WRITE;
 /*!40000 ALTER TABLE `b_sale_discount_module` DISABLE KEYS */;
+INSERT INTO `b_sale_discount_module` VALUES
+(1,1,'main');
 /*!40000 ALTER TABLE `b_sale_discount_module` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -16656,8 +16863,7 @@ CREATE TABLE `b_sale_fuser` (
 LOCK TABLES `b_sale_fuser` WRITE;
 /*!40000 ALTER TABLE `b_sale_fuser` DISABLE KEYS */;
 INSERT INTO `b_sale_fuser` VALUES
-(1,'2026-10-29 12:01:06','2026-12-10 15:12:35',1,'d152113112f8ef75ec7a4bdf55e2fb6c'),
-(2,'2026-11-16 10:08:54','2026-11-16 10:45:40',3,'bbea0e7dd3e37dcf228524f583f7830d');
+(1,'2026-10-29 12:01:06','2026-12-11 14:03:43',1,'d152113112f8ef75ec7a4bdf55e2fb6c');
 /*!40000 ALTER TABLE `b_sale_fuser` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -17656,7 +17862,7 @@ CREATE TABLE `b_sale_order_discount` (
   `ACTIONS_DESCR` mediumtext DEFAULT NULL,
   PRIMARY KEY (`ID`),
   KEY `IX_SALE_ORDER_DSC_HASH` (`DISCOUNT_HASH`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -17665,6 +17871,8 @@ CREATE TABLE `b_sale_order_discount` (
 
 LOCK TABLES `b_sale_order_discount` WRITE;
 /*!40000 ALTER TABLE `b_sale_order_discount` DISABLE KEYS */;
+INSERT INTO `b_sale_order_discount` VALUES
+(1,'sale',1,'Скидка для авторизованных пользователей','67cf950e7114851b8c25e066d5c8e9dd','a:3:{s:8:\"CLASS_ID\";s:9:\"CondGroup\";s:4:\"DATA\";a:2:{s:3:\"All\";s:3:\"AND\";s:4:\"True\";s:4:\"True\";}s:8:\"CHILDREN\";a:1:{i:0;a:2:{s:8:\"CLASS_ID\";s:22:\"BX:CondMainUserGroupId\";s:4:\"DATA\";a:2:{s:5:\"logic\";s:5:\"Equal\";s:5:\"value\";a:2:{i:0;i:1;i:1;i:5;}}}}}','function($arOrder){return (((isset($arOrder[\'USER_GROUPS\']) && ((in_array(1, $arOrder[\'USER_GROUPS\'])) || (in_array(5, $arOrder[\'USER_GROUPS\'])))))); };','a:3:{s:8:\"CLASS_ID\";s:9:\"CondGroup\";s:4:\"DATA\";a:1:{s:3:\"All\";s:3:\"AND\";}s:8:\"CHILDREN\";a:1:{i:0;a:3:{s:8:\"CLASS_ID\";s:14:\"ActSaleBsktGrp\";s:4:\"DATA\";a:6:{s:4:\"Type\";s:8:\"Discount\";s:5:\"Value\";d:10;s:4:\"Unit\";s:4:\"Perc\";s:3:\"Max\";i:0;s:3:\"All\";s:3:\"AND\";s:4:\"True\";s:4:\"True\";}s:8:\"CHILDREN\";a:0:{}}}}','function (&$arOrder){\\Bitrix\\Sale\\Discount\\Actions::applyToBasket($arOrder, array (\n  \'VALUE\' => -10.0,\n  \'UNIT\' => \'P\',\n  \'LIMIT_VALUE\' => 0,\n), \"\");};','N',100,1,'Y','a:1:{s:6:\"BASKET\";a:1:{i:0;a:4:{s:4:\"TYPE\";i:2;s:5:\"VALUE\";d:10;s:10:\"VALUE_TYPE\";s:1:\"P\";s:12:\"VALUE_ACTION\";s:1:\"D\";}}}');
 /*!40000 ALTER TABLE `b_sale_order_discount` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -17858,7 +18066,7 @@ CREATE TABLE `b_sale_order_modules` (
   `MODULE_ID` varchar(50) NOT NULL,
   PRIMARY KEY (`ID`),
   KEY `IX_SALE_ORDER_MDL_DSC` (`ORDER_DISCOUNT_ID`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -17867,6 +18075,8 @@ CREATE TABLE `b_sale_order_modules` (
 
 LOCK TABLES `b_sale_order_modules` WRITE;
 /*!40000 ALTER TABLE `b_sale_order_modules` DISABLE KEYS */;
+INSERT INTO `b_sale_order_modules` VALUES
+(1,1,'main');
 /*!40000 ALTER TABLE `b_sale_order_modules` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -18376,7 +18586,7 @@ CREATE TABLE `b_sale_pay_system_action` (
   `XML_ID` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`ID`),
   KEY `B_SALE_PAY_SYSTEM_ACTION_PS_CLIENT_TYPE` (`PS_CLIENT_TYPE`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -18385,6 +18595,8 @@ CREATE TABLE `b_sale_pay_system_action` (
 
 LOCK TABLES `b_sale_pay_system_action` WRITE;
 /*!40000 ALTER TABLE `b_sale_pay_system_action` DISABLE KEYS */;
+INSERT INTO `b_sale_pay_system_action` VALUES
+(1,NULL,NULL,'Внутренний счет','Внутренний счет',NULL,100,NULL,'inner',NULL,'N','Y',NULL,NULL,NULL,NULL,'N','N','N','N','N','N','N','Y',NULL,34,'N','N','ORDER',NULL);
 /*!40000 ALTER TABLE `b_sale_pay_system_action` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -19447,7 +19659,7 @@ CREATE TABLE `b_search_content` (
   UNIQUE KEY `UX_B_SEARCH_CONTENT` (`MODULE_ID`,`ITEM_ID`),
   KEY `IX_B_SEARCH_CONTENT_1` (`MODULE_ID`,`PARAM1`(50),`PARAM2`(50)),
   KEY `IX_B_SEARCH_CONTENT_2` (`ENTITY_ID`(50),`ENTITY_TYPE_ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=63 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=70 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -19457,26 +19669,32 @@ CREATE TABLE `b_search_content` (
 LOCK TABLES `b_search_content` WRITE;
 /*!40000 ALTER TABLE `b_search_content` DISABLE KEYS */;
 INSERT INTO `b_search_content` VALUES
-(42,'2026-11-02 13:59:11','iblock','34',0,NULL,NULL,NULL,'=ID=34&EXTERNAL_ID=prod_1&IBLOCK_SECTION_ID=9&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=kristin','KRISTIN','','','Katalog','7',NULL,NULL,NULL),
-(43,'2026-11-02 13:59:19','iblock','35',0,NULL,NULL,NULL,'=ID=35&EXTERNAL_ID=prod_2&IBLOCK_SECTION_ID=9&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=arlene','ARLENE','','','Katalog','7',NULL,NULL,NULL),
-(44,'2026-11-02 13:59:28','iblock','36',0,NULL,NULL,NULL,'=ID=36&EXTERNAL_ID=prod_3&IBLOCK_SECTION_ID=10&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=aurey','AUREY','','','Katalog','7',NULL,NULL,NULL),
-(45,'2026-11-02 13:59:38','iblock','37',0,NULL,NULL,NULL,'=ID=37&EXTERNAL_ID=prod_4&IBLOCK_SECTION_ID=10&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=darrell','DARRELL','','','Katalog','7',NULL,NULL,NULL),
-(46,'2026-11-02 13:59:50','iblock','38',0,NULL,NULL,NULL,'=ID=38&EXTERNAL_ID=prod_5&IBLOCK_SECTION_ID=10&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=coppelia','COPPELIA','','','Katalog','7',NULL,NULL,NULL),
-(47,'2026-11-02 22:08:53','iblock','39',0,NULL,NULL,NULL,'=ID=39&EXTERNAL_ID=prod_6&IBLOCK_SECTION_ID=10&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=artemide','ARTEMIDE','Функциональная дизайнерская лампа для создания максимально комфортного освещения','','Katalog','7',NULL,NULL,NULL),
-(48,'2026-11-02 14:00:06','iblock','40',0,NULL,NULL,NULL,'=ID=40&EXTERNAL_ID=prod_7&IBLOCK_SECTION_ID=11&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=santa-trinita','SANTA TRINITA','','','Katalog','7',NULL,NULL,NULL),
-(49,'2026-11-02 14:00:13','iblock','41',0,NULL,NULL,NULL,'=ID=41&EXTERNAL_ID=prod_8&IBLOCK_SECTION_ID=11&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=kathryn','KATHRYN','','','Katalog','7',NULL,NULL,NULL),
-(50,'2026-11-02 14:00:20','iblock','42',0,NULL,NULL,NULL,'=ID=42&EXTERNAL_ID=prod_9&IBLOCK_SECTION_ID=11&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=wendy','WENDY','','','Katalog','7',NULL,NULL,NULL),
-(52,'2026-11-02 13:58:52','iblock','44',0,NULL,NULL,NULL,'=ID=44&EXTERNAL_ID=prod_11&IBLOCK_SECTION_ID=12&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=judith','JUDITH','','','Katalog','7',NULL,NULL,NULL),
-(53,'2026-11-03 11:54:28','iblock','45',0,NULL,NULL,NULL,'=ID=45&EXTERNAL_ID=45&IBLOCK_SECTION_ID=13&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=test-tov','test-tov','','','Katalog','7',NULL,NULL,NULL),
-(54,'2026-12-10 12:45:59','iblock','46',0,NULL,NULL,NULL,'=ID=46&EXTERNAL_ID=46&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=8&IBLOCK_CODE=banner_main&IBLOCK_EXTERNAL_ID=&CODE=1','1','','','Katalog','8',NULL,NULL,NULL),
-(55,'2026-12-10 12:46:23','iblock','47',0,NULL,NULL,NULL,'=ID=47&EXTERNAL_ID=47&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=8&IBLOCK_CODE=banner_main&IBLOCK_EXTERNAL_ID=&CODE=2','2','','','Katalog','8',NULL,NULL,NULL),
-(56,'2026-12-10 12:46:45','iblock','48',0,NULL,NULL,NULL,'=ID=48&EXTERNAL_ID=48&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=8&IBLOCK_CODE=banner_main&IBLOCK_EXTERNAL_ID=&CODE=3','3','','','Katalog','8',NULL,NULL,NULL),
-(57,'2026-12-10 14:18:13','iblock','49',0,NULL,NULL,NULL,'=ID=49&EXTERNAL_ID=49&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Napolnenie&IBLOCK_ID=9&IBLOCK_CODE=Blog&IBLOCK_EXTERNAL_ID=&CODE=test-1','TEST 1','','','Napolnenie','9',NULL,NULL,NULL),
-(58,'2026-12-10 14:18:57','iblock','50',0,NULL,NULL,NULL,'=ID=50&EXTERNAL_ID=50&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Napolnenie&IBLOCK_ID=9&IBLOCK_CODE=Blog&IBLOCK_EXTERNAL_ID=&CODE=test-2','TEST 2','','','Napolnenie','9',NULL,NULL,NULL),
-(59,'2026-12-10 14:19:44','iblock','51',0,NULL,NULL,NULL,'=ID=51&EXTERNAL_ID=51&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Napolnenie&IBLOCK_ID=9&IBLOCK_CODE=Blog&IBLOCK_EXTERNAL_ID=&CODE=test-3','TEST 3','','','Napolnenie','9',NULL,NULL,NULL),
-(60,'2026-12-10 14:20:37','iblock','52',0,NULL,NULL,NULL,'=ID=52&EXTERNAL_ID=52&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Napolnenie&IBLOCK_ID=9&IBLOCK_CODE=Blog&IBLOCK_EXTERNAL_ID=&CODE=test-4','TEST 4','','','Napolnenie','9',NULL,NULL,NULL),
-(61,'2026-12-10 16:26:11','iblock','53',0,NULL,NULL,NULL,'=ID=53&EXTERNAL_ID=53&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Napolnenie&IBLOCK_ID=9&IBLOCK_CODE=Blog&IBLOCK_EXTERNAL_ID=&CODE=test-5','TEST 5','ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ','','Napolnenie','9',NULL,NULL,NULL),
-(62,'2026-12-10 17:04:21','iblock','54',0,NULL,NULL,NULL,'=ID=54&EXTERNAL_ID=54&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Statica&IBLOCK_ID=10&IBLOCK_CODE=Kontakty&IBLOCK_EXTERNAL_ID=&CODE=kontakty-1','Контакты 1','','','Statica','10',NULL,NULL,NULL);
+(42,'2026-11-02 13:59:11','iblock','34',0,NULL,NULL,NULL,'=ID=34&EXTERNAL_ID=prod_1&IBLOCK_SECTION_ID=9&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=kristin','KRISTIN','','','Katalog','7','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(43,'2026-11-02 13:59:19','iblock','35',0,NULL,NULL,NULL,'=ID=35&EXTERNAL_ID=prod_2&IBLOCK_SECTION_ID=9&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=arlene','ARLENE','','','Katalog','7','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(44,'2026-11-02 13:59:28','iblock','36',0,NULL,NULL,NULL,'=ID=36&EXTERNAL_ID=prod_3&IBLOCK_SECTION_ID=10&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=aurey','AUREY','','','Katalog','7','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(45,'2026-11-02 13:59:38','iblock','37',0,NULL,NULL,NULL,'=ID=37&EXTERNAL_ID=prod_4&IBLOCK_SECTION_ID=10&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=darrell','DARRELL','','','Katalog','7','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(46,'2026-11-02 13:59:50','iblock','38',0,NULL,NULL,NULL,'=ID=38&EXTERNAL_ID=prod_5&IBLOCK_SECTION_ID=10&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=coppelia','COPPELIA','','','Katalog','7','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(47,'2026-11-02 22:08:53','iblock','39',0,NULL,NULL,NULL,'=ID=39&EXTERNAL_ID=prod_6&IBLOCK_SECTION_ID=10&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=artemide','ARTEMIDE','Функциональная дизайнерская лампа для создания максимально комфортного освещения','','Katalog','7','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(48,'2026-11-02 14:00:06','iblock','40',0,NULL,NULL,NULL,'=ID=40&EXTERNAL_ID=prod_7&IBLOCK_SECTION_ID=11&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=santa-trinita','SANTA TRINITA','','','Katalog','7','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(49,'2026-11-02 14:00:13','iblock','41',0,NULL,NULL,NULL,'=ID=41&EXTERNAL_ID=prod_8&IBLOCK_SECTION_ID=11&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=kathryn','KATHRYN','','','Katalog','7','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(50,'2026-11-02 14:00:20','iblock','42',0,NULL,NULL,NULL,'=ID=42&EXTERNAL_ID=prod_9&IBLOCK_SECTION_ID=11&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=wendy','WENDY','','','Katalog','7','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(52,'2026-11-02 13:58:52','iblock','44',0,NULL,NULL,NULL,'=ID=44&EXTERNAL_ID=prod_11&IBLOCK_SECTION_ID=12&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=judith','JUDITH','','','Katalog','7','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(53,'2026-11-03 11:54:28','iblock','45',0,NULL,NULL,NULL,'=ID=45&EXTERNAL_ID=45&IBLOCK_SECTION_ID=13&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=7&IBLOCK_CODE=Tovary&IBLOCK_EXTERNAL_ID=catalog_goods&CODE=test-tov','test-tov','','','Katalog','7','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(54,'2026-12-10 12:45:59','iblock','46',0,NULL,NULL,NULL,'=ID=46&EXTERNAL_ID=46&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=8&IBLOCK_CODE=banner_main&IBLOCK_EXTERNAL_ID=&CODE=1','1','','','Katalog','8','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(55,'2026-12-10 12:46:23','iblock','47',0,NULL,NULL,NULL,'=ID=47&EXTERNAL_ID=47&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=8&IBLOCK_CODE=banner_main&IBLOCK_EXTERNAL_ID=&CODE=2','2','','','Katalog','8','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(56,'2026-12-10 12:46:45','iblock','48',0,NULL,NULL,NULL,'=ID=48&EXTERNAL_ID=48&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Katalog&IBLOCK_ID=8&IBLOCK_CODE=banner_main&IBLOCK_EXTERNAL_ID=&CODE=3','3','','','Katalog','8','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(57,'2026-12-10 14:18:13','iblock','49',0,NULL,NULL,NULL,'=ID=49&EXTERNAL_ID=49&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Napolnenie&IBLOCK_ID=9&IBLOCK_CODE=Blog&IBLOCK_EXTERNAL_ID=&CODE=test-1','TEST 1','','','Napolnenie','9','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(58,'2026-12-10 14:18:57','iblock','50',0,NULL,NULL,NULL,'=ID=50&EXTERNAL_ID=50&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Napolnenie&IBLOCK_ID=9&IBLOCK_CODE=Blog&IBLOCK_EXTERNAL_ID=&CODE=test-2','TEST 2','','','Napolnenie','9','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(59,'2026-12-10 14:19:44','iblock','51',0,NULL,NULL,NULL,'=ID=51&EXTERNAL_ID=51&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Napolnenie&IBLOCK_ID=9&IBLOCK_CODE=Blog&IBLOCK_EXTERNAL_ID=&CODE=test-3','TEST 3','','','Napolnenie','9','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(60,'2026-12-10 14:20:37','iblock','52',0,NULL,NULL,NULL,'=ID=52&EXTERNAL_ID=52&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Napolnenie&IBLOCK_ID=9&IBLOCK_CODE=Blog&IBLOCK_EXTERNAL_ID=&CODE=test-4','TEST 4','','','Napolnenie','9','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(61,'2026-12-10 16:26:11','iblock','53',0,NULL,NULL,NULL,'=ID=53&EXTERNAL_ID=53&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Napolnenie&IBLOCK_ID=9&IBLOCK_CODE=Blog&IBLOCK_EXTERNAL_ID=&CODE=test-5','TEST 5','ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ','','Napolnenie','9','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(62,'2026-12-10 22:50:41','iblock','54',0,NULL,NULL,NULL,'=ID=54&EXTERNAL_ID=54&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Statica&IBLOCK_ID=10&IBLOCK_CODE=Kontakty&IBLOCK_EXTERNAL_ID=&CODE=kontakty-1','Контакты 1','','','Statica','10','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(64,'2026-12-10 23:06:58','iblock','56',0,NULL,NULL,NULL,'=ID=56&EXTERNAL_ID=56&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Statica&IBLOCK_ID=11&IBLOCK_CODE=feedback&IBLOCK_EXTERNAL_ID=&CODE=','Иван (+375297562579)','кувувкаукпукпукпукп','','Statica','11','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(65,'2026-12-10 23:30:09','iblock','57',0,NULL,NULL,NULL,'=ID=57&EXTERNAL_ID=57&IBLOCK_SECTION_ID=&IBLOCK_TYPE_ID=Statica&IBLOCK_ID=11&IBLOCK_CODE=feedback&IBLOCK_EXTERNAL_ID=&CODE=','Иван (+375297562579)','Тестовое сообщение','','Statica','11','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(66,'2026-12-08 09:34:46','main','s1|/auth/index.php',0,NULL,NULL,NULL,'/auth/index.php','Авторизация','Вы зарегистрированы и успешно авторизовались.\rИспользуйте административную панель в верхней части экрана для быстрого доступа к функциям управления структурой и информационным наполнением сайта. Набор кнопок верхней панели отличается для различных разделов сайта. Так отдельные наборы действий предусмотрены для управления статическим содержимым страниц, динамическими публикациями (новостями, каталогом, фотогалереей) и т.п.\rВернуться на главную страницу','','','','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(67,'2026-12-08 09:56:13','main','s1|/BitrixTest/index.html',0,NULL,NULL,NULL,'/BitrixTest/index.html','Elfen Lied - Product Page','Elfen lied\rКаталог\rБлог\rКонтакты\rПоиск\rВаша корзина\rКорзина пуста\rИТОГО:\r450 000\r₽\rОформить\rТовары в избранном\rСписок пуст\rВход\rE-MAIL\rПАРОЛЬ\rВойти\rНЕТ АККАУНТА?\rРегистрация\rРегистрация\rE-MAIL\rПАРОЛЬ\rПОВТОРИТЕ ПАРОЛЬ\rРегистрация\rВход\rТовар дня\rBenjamin Moore\rСветильник\rФункциональная дизайнерская лампа для создания максимально\rкомфортного освещения\rФункциональная дизайнерская лампа для создания максимально\rкомфортного освещения\r150 000\r₽\rСлайд\r01\rКупить\rТовар дня\rPaint Here Glory\rКресло\rФункциональная дизайнерская лампа для создания максимально\rкомфортного освещения\rФункциональная дизайнерская лампа для создания максимально\rкомфортного освещения\r120 000\r₽\rСлайд\r02\rКупить\rТовар дня\rBenjamin Moore\rСтол\rФункциональная дизайнерская лампа для создания максимально\rкомфортного освещения\rФункциональная дизайнерская лампа для создания максимально\rкомфортного освещения\r235 000\r₽\rСлайд\r03\rКупить\r01\r03\rКАТЕГОРИИ\r4\rшт\rНАПОЛЬНЫЕ ЗЕРКАЛА\r4\rшт\rТОРШЕРЫ И ЛАМПЫ\r4\rшт\rКРЕСЛА И СТУЛЬЯ\r4\rшт\rСТОЛЫ И ТУМБЫ\rФильтры\rЦена\r67 000\r521 000\rЦвета\rЗеленый\r(580)\rСиний\r(1296)\rОранжевый\r(2340)\rРозовый\r(656)\rЛавандовый\r(1)\rГолубой\r(113)\r20 позиций в категории\rЗагрузить ещё\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rБЛОГ\r02\r04\r01\rLaura Busche\rНОВАЯ КОЛЛЕКЦИЯ КРЕСЕЛ\r14 ЯНВАРЯ 2023\r3\rмин\r02\rLaura Busche\rСВЕТОВОЙ ДИЗАЙН В ИНТЕРЬЕРЕ\r14 ЯНВАРЯ 2023\r3\rмин\r03\rLaura Busche\rКАК ВЫБРАТЬ ШКАФ В СПАЛЬНЮ\r14 ЯНВАРЯ 2023\r3\rмин\r04\rJohn Doe\rИДЕИ ДЛЯ ДЕКОРА\r10 ФЕВРАЛЯ 2023\r4\rмин\r05\rJane Smith\rСТИЛЬНЫЕ ИДЕИ ДЛЯ ВАШЕГО ДОМА\r05 МАРТА 2023\r5\rмин\r02\rLaura Busche\rСВЕТОВОЙ ДИЗАЙН В ИНТЕРЬЕРЕ\r14 ЯНВАРЯ 2023\r3\rмин\r03\rLaura Busche\rКАК ВЫБРАТЬ ШКАФ В СПАЛЬНЮ\r14 ЯНВАРЯ 2023\r3\rмин\r04\rJohn Doe\rИДЕИ ДЛЯ ДЕКОРА\r10 ФЕВРАЛЯ 2023\r4\rмин\r05\rJane Smith\rСТИЛЬНЫЕ ИДЕИ ДЛЯ ВАШЕГО ДОМА\r05 МАРТА 2023\r5\rмин\rЗакрыть\rАрт. GNM007\rЦВЕТ:\rЛаванда\rВысота: \r60см\rSanta Trinita\r₽\rКупить\rТоршеры и лампы\r@2023\rВсе права защищены','','','','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(68,'2026-12-11 11:21:25','main','s1|/index.php',0,NULL,NULL,NULL,'/index.php','Главная','Товар дня\r₽\rКупить\r01\rКАТЕГОРИИ\rшт\rФильтры\rЦена\r67 000\r521 000\rЦвета\r() \rНЕТ ПОЗИЦИЙ В КАТЕГОРИИ\rЗагрузить ещё\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART','','','','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL),
+(69,'2026-12-11 11:55:22','main','s1|/search/index.php',0,NULL,NULL,NULL,'/search/index.php','Результаты поиска','','','','','59795ed150a15736a779aefd8eb9ea2c',NULL,NULL);
 /*!40000 ALTER TABLE `b_search_content` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -19552,46 +19770,32 @@ CREATE TABLE `b_search_content_right` (
 LOCK TABLES `b_search_content_right` WRITE;
 /*!40000 ALTER TABLE `b_search_content_right` DISABLE KEYS */;
 INSERT INTO `b_search_content_right` VALUES
-(42,'G1'),
 (42,'G2'),
-(43,'G1'),
 (43,'G2'),
-(44,'G1'),
 (44,'G2'),
-(45,'G1'),
 (45,'G2'),
-(46,'G1'),
 (46,'G2'),
-(47,'G1'),
 (47,'G2'),
-(48,'G1'),
 (48,'G2'),
-(49,'G1'),
 (49,'G2'),
-(50,'G1'),
 (50,'G2'),
-(52,'G1'),
 (52,'G2'),
-(53,'G1'),
 (53,'G2'),
-(54,'G1'),
 (54,'G2'),
-(55,'G1'),
 (55,'G2'),
-(56,'G1'),
 (56,'G2'),
-(57,'G1'),
 (57,'G2'),
-(58,'G1'),
 (58,'G2'),
-(59,'G1'),
 (59,'G2'),
-(60,'G1'),
 (60,'G2'),
-(61,'G1'),
 (61,'G2'),
-(62,'G1'),
-(62,'G2');
+(62,'G2'),
+(64,'G2'),
+(65,'G2'),
+(66,'G2'),
+(67,'G2'),
+(68,'G2'),
+(69,'G2');
 /*!40000 ALTER TABLE `b_search_content_right` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -19658,7 +19862,13 @@ INSERT INTO `b_search_content_site` VALUES
 (59,'s1',''),
 (60,'s1',''),
 (61,'s1',''),
-(62,'s1','');
+(62,'s1',''),
+(64,'s1',''),
+(65,'s1',''),
+(66,'s1',''),
+(67,'s1',''),
+(68,'s1',''),
+(69,'s1','');
 /*!40000 ALTER TABLE `b_search_content_site` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -19687,28 +19897,200 @@ CREATE TABLE `b_search_content_stem` (
 LOCK TABLES `b_search_content_stem` WRITE;
 /*!40000 ALTER TABLE `b_search_content_stem` DISABLE KEYS */;
 INSERT INTO `b_search_content_stem` VALUES
+(67,'ru',1,0.1233,123),
+(67,'ru',2,0.1233,124),
+(67,'ru',20,0.1233,327),
+(67,'ru',37,0.1955,229.5),
 (47,'ru',38,0.2314,4),
+(67,'ru',38,0.3909,115.375),
+(67,'ru',46,0.1233,60),
+(67,'ru',69,0.1955,101),
+(67,'ru',70,0.1233,134),
+(67,'ru',79,0.1233,147),
 (47,'ru',87,0.2314,3),
+(67,'ru',87,0.3462,75.6667),
+(67,'ru',100,0.1955,116.5),
+(67,'ru',101,0.1233,139),
+(68,'ru',128,0.18,2),
+(67,'ru',128,0.2864,52.75),
 (42,'ru',129,0.2314,1),
+(67,'ru',130,0.1955,141),
+(68,'ru',130,0.2853,12),
 (43,'ru',132,0.2314,1),
 (44,'ru',133,0.2314,1),
 (45,'ru',134,0.2314,1),
 (46,'ru',135,0.2314,1),
 (47,'ru',136,0.2314,1),
+(67,'ru',137,0.1233,329),
 (48,'ru',137,0.2314,1),
+(67,'ru',138,0.1233,330),
 (48,'ru',138,0.2314,2),
 (49,'ru',139,0.2314,1),
 (50,'ru',140,0.2314,1),
 (52,'ru',148,0.2314,1),
 (47,'ru',149,0.2314,2),
+(67,'ru',149,0.3462,74.6667),
 (47,'ru',150,0.2314,6),
+(67,'ru',150,0.3462,78.6667),
 (47,'ru',151,0.2314,7),
+(67,'ru',151,0.3462,79.6667),
 (47,'ru',152,0.2314,8),
+(67,'ru',152,0.3462,80.6667),
 (47,'ru',153,0.2314,9),
+(67,'ru',153,0.3462,81.6667),
 (61,'ru',154,0.1253,1),
+(65,'ru',155,0.2314,1),
 (61,'ru',155,0.8754,128),
 (61,'ru',156,0.8754,129),
-(62,'ru',157,0.2314,1);
+(67,'ru',157,0.1233,5),
+(62,'ru',157,0.2314,1),
+(65,'ru',158,0.2314,2),
+(64,'ru',159,0.2314,1),
+(66,'ru',160,0.1843,2),
+(66,'ru',161,0.1843,4),
+(66,'ru',162,0.1843,5),
+(66,'ru',163,0.1843,11),
+(66,'ru',164,0.1843,12),
+(66,'ru',165,0.2921,25),
+(66,'ru',166,0.2921,25.5),
+(66,'ru',167,0.1843,16),
+(66,'ru',168,0.1843,17),
+(66,'ru',169,0.1843,19),
+(66,'ru',170,0.1843,20),
+(66,'ru',171,0.1843,22),
+(66,'ru',172,0.2921,38.5),
+(66,'ru',173,0.1843,24),
+(66,'ru',174,0.1843,26),
+(66,'ru',175,0.1843,27),
+(66,'ru',176,0.2921,35),
+(66,'ru',177,0.2921,42),
+(66,'ru',178,0.1843,35),
+(66,'ru',179,0.1843,38),
+(66,'ru',180,0.1843,40),
+(66,'ru',181,0.1843,41),
+(66,'ru',182,0.2921,41),
+(66,'ru',183,0.1843,49),
+(66,'ru',184,0.1843,51),
+(66,'ru',185,0.1843,52),
+(66,'ru',186,0.1843,55),
+(66,'ru',187,0.1843,56),
+(66,'ru',188,0.2921,68),
+(66,'ru',189,0.1843,58),
+(66,'ru',190,0.1843,59),
+(66,'ru',191,0.1843,60),
+(67,'ru',192,0.1233,3),
+(66,'ru',192,0.1843,61),
+(66,'ru',193,0.1843,62),
+(66,'ru',194,0.1843,76),
+(68,'ru',195,0.18,1),
+(66,'ru',195,0.1843,78),
+(67,'ru',196,0.1233,1),
+(67,'ru',197,0.1233,2),
+(67,'ru',198,0.1955,104.5),
+(67,'ru',199,0.1233,6),
+(69,'ru',199,0.2314,2),
+(67,'ru',200,0.1955,8.5),
+(67,'ru',201,0.1955,14.5),
+(67,'ru',202,0.1233,11),
+(67,'ru',203,0.1233,12),
+(68,'ru',204,0.2853,12),
+(67,'ru',204,0.3462,94),
+(67,'ru',205,0.1233,14),
+(67,'ru',206,0.1233,17),
+(67,'ru',207,0.1233,18),
+(67,'ru',208,0.1955,29),
+(67,'ru',209,0.1955,27),
+(67,'ru',210,0.2467,30.6667),
+(67,'ru',211,0.1233,23),
+(67,'ru',212,0.1233,25),
+(67,'ru',213,0.2467,33.3333),
+(67,'ru',214,0.1233,35),
+(68,'ru',215,0.18,3),
+(67,'ru',215,0.2467,66.3333),
+(67,'ru',216,0.1955,67.5),
+(67,'ru',217,0.1955,68.5),
+(67,'ru',218,0.1233,43),
+(67,'ru',219,0.2467,88.6667),
+(68,'ru',220,0.18,5),
+(67,'ru',220,0.2467,129.667),
+(68,'ru',221,0.18,4),
+(67,'ru',221,0.2864,150.75),
+(67,'ru',222,0.1233,67),
+(67,'ru',223,0.1233,68),
+(67,'ru',224,0.1233,69),
+(67,'ru',225,0.1233,87),
+(67,'ru',226,0.2864,195.75),
+(67,'ru',227,0.1233,113),
+(67,'ru',228,0.2864,186.5),
+(68,'ru',229,0.18,7),
+(67,'ru',229,0.2864,128.75),
+(67,'ru',230,0.1233,140),
+(68,'ru',230,0.18,8),
+(67,'ru',231,0.1233,141),
+(68,'ru',231,0.18,9),
+(67,'ru',232,0.1233,142),
+(68,'ru',232,0.18,10),
+(67,'ru',233,0.1233,144),
+(68,'ru',233,0.18,12),
+(68,'ru',234,0.18,14),
+(67,'ru',234,0.1955,235.5),
+(67,'ru',235,0.1233,148),
+(67,'ru',236,0.1233,149),
+(67,'ru',237,0.1233,150),
+(67,'ru',238,0.1233,151),
+(67,'ru',239,0.1233,152),
+(67,'ru',240,0.1233,153),
+(67,'ru',241,0.1233,154),
+(67,'ru',242,0.1233,155),
+(67,'ru',243,0.1233,157),
+(67,'ru',244,0.1233,158),
+(67,'ru',245,0.1233,159),
+(67,'ru',246,0.1233,160),
+(68,'ru',246,0.18,16),
+(67,'ru',247,0.1233,163),
+(68,'ru',247,0.18,19),
+(67,'ru',248,0.4266,183),
+(68,'ru',248,0.6228,39),
+(67,'ru',249,0.4266,185),
+(68,'ru',249,0.6228,41),
+(67,'ru',250,0.4266,186),
+(68,'ru',250,0.6228,42),
+(67,'ru',251,0.2467,248),
+(67,'ru',252,0.3188,242.2),
+(67,'ru',253,0.3188,243.2),
+(67,'ru',254,0.1233,211),
+(67,'ru',255,0.1233,212),
+(67,'ru',256,0.1233,213),
+(67,'ru',257,0.3188,248.4),
+(67,'ru',258,0.3188,249.4),
+(67,'ru',259,0.4266,271.9),
+(67,'ru',260,0.4097,266.889),
+(67,'ru',261,0.1955,246.5),
+(67,'ru',262,0.1955,247.5),
+(67,'ru',263,0.1955,249.5),
+(67,'ru',264,0.1955,259.5),
+(67,'ru',265,0.1955,260.5),
+(67,'ru',266,0.1955,262.5),
+(67,'ru',267,0.1955,269.5),
+(67,'ru',268,0.1955,270.5),
+(67,'ru',269,0.2864,277.5),
+(67,'ru',270,0.1955,273.5),
+(67,'ru',271,0.1955,274.5),
+(67,'ru',272,0.1955,275.5),
+(67,'ru',273,0.2864,283.5),
+(67,'ru',274,0.1955,280.5),
+(67,'ru',275,0.1955,281.5),
+(67,'ru',276,0.1955,282.5),
+(67,'ru',277,0.1955,286.5),
+(67,'ru',278,0.1955,288.5),
+(67,'ru',279,0.1233,317),
+(67,'ru',280,0.1233,318),
+(67,'ru',281,0.1233,324),
+(67,'ru',282,0.1233,326),
+(67,'ru',283,0.1233,328),
+(67,'ru',284,0.1233,337),
+(67,'ru',285,0.1233,338),
+(69,'ru',287,0.2314,1);
 /*!40000 ALTER TABLE `b_search_content_stem` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -19753,7 +20135,13 @@ INSERT INTO `b_search_content_text` VALUES
 (59,'68b329da9893e34099c7d8ad5cb9c940','\n'),
 (60,'68b329da9893e34099c7d8ad5cb9c940','\n'),
 (61,'911adf33c52050c1b4bcca02b9b31943','TEST 5\nТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ ТЕСТОВЫЙ ТЕКСТ\n'),
-(62,'2da1b54da1513c8d1676daf5b24640da','КОНТАКТЫ 1\n\n');
+(62,'2da1b54da1513c8d1676daf5b24640da','КОНТАКТЫ 1\n\n'),
+(64,'1246106a4391b13a79716f50bc1944ec','КУВУВКАУКПУКПУКПУКП\n'),
+(65,'8a3d47a9dae89013c9ed1a3b01568c5f','ТЕСТОВОЕ СООБЩЕНИЕ\n'),
+(66,'72042ff01fc63da98500b47de66677a7','ВЫ ЗАРЕГИСТРИРОВАНЫ И УСПЕШНО АВТОРИЗОВАЛИСЬ.\rИСПОЛЬЗУЙТЕ АДМИНИСТРАТИВНУЮ ПАНЕЛЬ В ВЕРХНЕЙ ЧАСТИ ЭКРАНА ДЛЯ БЫСТРОГО ДОСТУПА К ФУНКЦИЯМ УПРАВЛЕНИЯ СТРУКТУРОЙ И ИНФОРМАЦИОННЫМ НАПОЛНЕНИЕМ САЙТА. НАБОР КНОПОК ВЕРХНЕЙ ПАНЕЛИ ОТЛИЧАЕТСЯ ДЛЯ РАЗЛИЧНЫХ РАЗДЕЛОВ САЙТА. ТАК ОТДЕЛЬНЫЕ НАБОРЫ ДЕЙСТВИЙ ПРЕДУСМОТРЕНЫ ДЛЯ УПРАВЛЕНИЯ СТАТИЧЕСКИМ СОДЕРЖИМЫМ СТРАНИЦ, ДИНАМИЧЕСКИМИ ПУБЛИКАЦИЯМИ (НОВОСТЯМИ, КАТАЛОГОМ, ФОТОГАЛЕРЕЕЙ) И Т.П.\rВЕРНУТЬСЯ НА ГЛАВНУЮ СТРАНИЦУ\n'),
+(67,'ea3428a4156400ba14c32678c95f5bc6','ELFEN LIED\rКАТАЛОГ\rБЛОГ\rКОНТАКТЫ\rПОИСК\rВАША КОРЗИНА\rКОРЗИНА ПУСТА\rИТОГО:\r450 000\r₽\rОФОРМИТЬ\rТОВАРЫ В ИЗБРАННОМ\rСПИСОК ПУСТ\rВХОД\rE-MAIL\rПАРОЛЬ\rВОЙТИ\rНЕТ АККАУНТА?\rРЕГИСТРАЦИЯ\rРЕГИСТРАЦИЯ\rE-MAIL\rПАРОЛЬ\rПОВТОРИТЕ ПАРОЛЬ\rРЕГИСТРАЦИЯ\rВХОД\rТОВАР ДНЯ\rBENJAMIN MOORE\rСВЕТИЛЬНИК\rФУНКЦИОНАЛЬНАЯ ДИЗАЙНЕРСКАЯ ЛАМПА ДЛЯ СОЗДАНИЯ МАКСИМАЛЬНО\rКОМФОРТНОГО ОСВЕЩЕНИЯ\rФУНКЦИОНАЛЬНАЯ ДИЗАЙНЕРСКАЯ ЛАМПА ДЛЯ СОЗДАНИЯ МАКСИМАЛЬНО\rКОМФОРТНОГО ОСВЕЩЕНИЯ\r150 000\r₽\rСЛАЙД\r01\rКУПИТЬ\rТОВАР ДНЯ\rPAINT HERE GLORY\rКРЕСЛО\rФУНКЦИОНАЛЬНАЯ ДИЗАЙНЕРСКАЯ ЛАМПА ДЛЯ СОЗДАНИЯ МАКСИМАЛЬНО\rКОМФОРТНОГО ОСВЕЩЕНИЯ\rФУНКЦИОНАЛЬНАЯ ДИЗАЙНЕРСКАЯ ЛАМПА ДЛЯ СОЗДАНИЯ МАКСИМАЛЬНО\rКОМФОРТНОГО ОСВЕЩЕНИЯ\r120 000\r₽\rСЛАЙД\r02\rКУПИТЬ\rТОВАР ДНЯ\rBENJAMIN MOORE\rСТОЛ\rФУНКЦИОНАЛЬНАЯ ДИЗАЙНЕРСКАЯ ЛАМПА ДЛЯ СОЗДАНИЯ МАКСИМАЛЬНО\rКОМФОРТНОГО ОСВЕЩЕНИЯ\rФУНКЦИОНАЛЬНАЯ ДИЗАЙНЕРСКАЯ ЛАМПА ДЛЯ СОЗДАНИЯ МАКСИМАЛЬНО\rКОМФОРТНОГО ОСВЕЩЕНИЯ\r235 000\r₽\rСЛАЙД\r03\rКУПИТЬ\r01\r03\rКАТЕГОРИИ\r4\rШТ\rНАПОЛЬНЫЕ ЗЕРКАЛА\r4\rШТ\rТОРШЕРЫ И ЛАМПЫ\r4\rШТ\rКРЕСЛА И СТУЛЬЯ\r4\rШТ\rСТОЛЫ И ТУМБЫ\rФИЛЬТРЫ\rЦЕНА\r67 000\r521 000\rЦВЕТА\rЗЕЛЕНЫЙ\r(580)\rСИНИЙ\r(1296)\rОРАНЖЕВЫЙ\r(2340)\rРОЗОВЫЙ\r(656)\rЛАВАНДОВЫЙ\r(1)\rГОЛУБОЙ\r(113)\r20 ПОЗИЦИЙ В КАТЕГОРИИ\rЗАГРУЗИТЬ ЕЩЁ\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rБЛОГ\r02\r04\r01\rLAURA BUSCHE\rНОВАЯ КОЛЛЕКЦИЯ КРЕСЕЛ\r14 ЯНВАРЯ 2023\r3\rМИН\r02\rLAURA BUSCHE\rСВЕТОВОЙ ДИЗАЙН В ИНТЕРЬЕРЕ\r14 ЯНВАРЯ 2023\r3\rМИН\r03\rLAURA BUSCHE\rКАК ВЫБРАТЬ ШКАФ В СПАЛЬНЮ\r14 ЯНВАРЯ 2023\r3\rМИН\r04\rJOHN DOE\rИДЕИ ДЛЯ ДЕКОРА\r10 ФЕВРАЛЯ 2023\r4\rМИН\r05\rJANE SMITH\rСТИЛЬНЫЕ ИДЕИ ДЛЯ ВАШЕГО ДОМА\r05 МАРТА 2023\r5\rМИН\r02\rLAURA BUSCHE\rСВЕТОВОЙ ДИЗАЙН В ИНТЕРЬЕРЕ\r14 ЯНВАРЯ 2023\r3\rМИН\r03\rLAURA BUSCHE\rКАК ВЫБРАТЬ ШКАФ В СПАЛЬНЮ\r14 ЯНВАРЯ 2023\r3\rМИН\r04\rJOHN DOE\rИДЕИ ДЛЯ ДЕКОРА\r10 ФЕВРАЛЯ 2023\r4\rМИН\r05\rJANE SMITH\rСТИЛЬНЫЕ ИДЕИ ДЛЯ ВАШЕГО ДОМА\r05 МАРТА 2023\r5\rМИН\rЗАКРЫТЬ\rАРТ. GNM007\rЦВЕТ:\rЛАВАНДА\rВЫСОТА: \r60СМ\rSANTA TRINITA\r₽\rКУПИТЬ\rТОРШЕРЫ И ЛАМПЫ\r@2023\rВСЕ ПРАВА ЗАЩИЩЕНЫ\n'),
+(68,'59ef6860ee8425ea059ddd6490b70af3','ГЛАВНАЯ\nТОВАР ДНЯ\r₽\rКУПИТЬ\r01\rКАТЕГОРИИ\rШТ\rФИЛЬТРЫ\rЦЕНА\r67 000\r521 000\rЦВЕТА\r() \rНЕТ ПОЗИЦИЙ В КАТЕГОРИИ\rЗАГРУЗИТЬ ЕЩЁ\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\rCREATING A GREAT ART\n'),
+(69,'6790a59f757b1ca690b66ac1b9a790d7','РЕЗУЛЬТАТЫ ПОИСКА\n\n');
 /*!40000 ALTER TABLE `b_search_content_text` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -19781,6 +20169,7 @@ CREATE TABLE `b_search_content_title` (
 LOCK TABLES `b_search_content_title` WRITE;
 /*!40000 ALTER TABLE `b_search_content_title` DISABLE KEYS */;
 INSERT INTO `b_search_content_title` VALUES
+(67,'s1',11,'-'),
 (54,'s1',0,'1'),
 (57,'s1',5,'1'),
 (62,'s1',9,'1'),
@@ -19788,6 +20177,8 @@ INSERT INTO `b_search_content_title` VALUES
 (58,'s1',5,'2'),
 (56,'s1',0,'3'),
 (59,'s1',5,'3'),
+(64,'s1',7,'375297562579'),
+(65,'s1',7,'375297562579'),
 (60,'s1',5,'4'),
 (61,'s1',5,'5'),
 (43,'s1',0,'ARLENE'),
@@ -19795,9 +20186,13 @@ INSERT INTO `b_search_content_title` VALUES
 (44,'s1',0,'AUREY'),
 (46,'s1',0,'COPPELIA'),
 (45,'s1',0,'DARRELL'),
+(67,'s1',0,'ELFEN'),
 (52,'s1',0,'JUDITH'),
 (49,'s1',0,'KATHRYN'),
 (42,'s1',0,'KRISTIN'),
+(67,'s1',6,'LIED'),
+(67,'s1',21,'PAGE'),
+(67,'s1',13,'PRODUCT'),
 (48,'s1',0,'SANTA'),
 (57,'s1',0,'TEST'),
 (58,'s1',0,'TEST'),
@@ -19807,7 +20202,13 @@ INSERT INTO `b_search_content_title` VALUES
 (53,'s1',0,'TEST-TOV'),
 (48,'s1',6,'TRINITA'),
 (50,'s1',0,'WENDY'),
-(62,'s1',0,'КОНТАКТЫ');
+(66,'s1',0,'АВТОРИЗАЦИЯ'),
+(68,'s1',0,'ГЛАВНАЯ'),
+(64,'s1',0,'ИВАН'),
+(65,'s1',0,'ИВАН'),
+(62,'s1',0,'КОНТАКТЫ'),
+(69,'s1',11,'ПОИСКА'),
+(69,'s1',0,'РЕЗУЛЬТАТЫ');
 /*!40000 ALTER TABLE `b_search_content_title` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -19866,7 +20267,7 @@ CREATE TABLE `b_search_phrase` (
   KEY `IND_PK_B_SEARCH_PHRASE_SESS_PH` (`SESSION_ID`,`PHRASE`(50)),
   KEY `IND_PK_B_SEARCH_PHRASE_SESS_TG` (`SESSION_ID`,`TAGS`(50)),
   KEY `IND_PK_B_SEARCH_PHRASE_TIME` (`TIMESTAMP_X`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -19875,6 +20276,19 @@ CREATE TABLE `b_search_phrase` (
 
 LOCK TABLES `b_search_phrase` WRITE;
 /*!40000 ALTER TABLE `b_search_phrase` DISABLE KEYS */;
+INSERT INTO `b_search_phrase` VALUES
+(1,'2026-12-11 13:48:44','s1',0,0,'a46daf2031d6bd11ccbe88a52130c4f7','rgreg',NULL,NULL,NULL,NULL,NULL,NULL),
+(2,'2026-12-11 13:57:57','s1',0,1,'a46daf2031d6bd11ccbe88a52130c4f7','kris',NULL,NULL,NULL,NULL,NULL,NULL),
+(3,'2026-12-11 14:20:06','s1',0,1,'a46daf2031d6bd11ccbe88a52130c4f7','kristi',NULL,NULL,NULL,NULL,NULL,NULL),
+(4,'2026-12-11 14:33:24','s1',0,1,'a46daf2031d6bd11ccbe88a52130c4f7','kat',NULL,NULL,NULL,NULL,NULL,NULL),
+(5,'2026-12-11 14:33:30','s1',0,1,'a46daf2031d6bd11ccbe88a52130c4f7','kath',NULL,NULL,NULL,NULL,NULL,NULL),
+(6,'2026-12-11 14:33:33','s1',0,1,'a46daf2031d6bd11ccbe88a52130c4f7','kathr',NULL,NULL,NULL,NULL,NULL,NULL),
+(7,'2026-12-11 14:38:42','s1',0,0,'a46daf2031d6bd11ccbe88a52130c4f7','лфер',NULL,NULL,NULL,NULL,NULL,NULL),
+(8,'2026-12-11 14:38:58','s1',0,0,'a46daf2031d6bd11ccbe88a52130c4f7','kathri',NULL,NULL,NULL,NULL,NULL,NULL),
+(9,'2026-12-11 14:45:57','s1',0,1,'a46daf2031d6bd11ccbe88a52130c4f7','arte',NULL,NULL,NULL,NULL,NULL,NULL),
+(10,'2026-12-11 15:35:27','s1',0,1,'bed284fc65867d8938dee435ad8149a6','kat',NULL,NULL,NULL,NULL,NULL,NULL),
+(11,'2026-12-11 15:59:13','s1',0,1,'3ff4156f31d82959abcbc23d1b81522a','arle',NULL,NULL,NULL,NULL,NULL,NULL),
+(12,'2026-12-11 16:02:16','s1',0,1,'44b7feedf4bde580173032db67104ede','sant',NULL,NULL,NULL,NULL,NULL,NULL);
 /*!40000 ALTER TABLE `b_search_phrase` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -19890,7 +20304,7 @@ CREATE TABLE `b_search_stem` (
   `STEM` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
   PRIMARY KEY (`ID`),
   UNIQUE KEY `UX_B_SEARCH_STEM` (`STEM`)
-) ENGINE=InnoDB AUTO_INCREMENT=158 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=289 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -19900,100 +20314,186 @@ CREATE TABLE `b_search_stem` (
 LOCK TABLES `b_search_stem` WRITE;
 /*!40000 ALTER TABLE `b_search_stem` DISABLE KEYS */;
 INSERT INTO `b_search_stem` VALUES
+(204,'000'),
+(220,'01'),
+(226,'02'),
+(228,'03'),
+(251,'04'),
+(273,'05'),
+(271,'10'),
+(244,'113'),
+(225,'120'),
+(237,'1296'),
+(257,'14'),
 (46,'150'),
 (60,'160'),
 (29,'170'),
 (21,'175'),
 (12,'180'),
 (35,'185'),
+(245,'20'),
+(259,'2023'),
+(239,'2340'),
+(227,'235'),
 (127,'40'),
 (53,'45'),
+(203,'450'),
 (67,'50'),
+(233,'521'),
 (115,'55'),
+(235,'580'),
+(283,'60СМ'),
+(241,'656'),
+(232,'67'),
 (122,'75'),
 (92,'80'),
 (77,'85'),
 (84,'90'),
 (99,'95'),
 (132,'ARLENE'),
+(250,'ART'),
 (136,'ARTEMIDE'),
 (133,'AUREY'),
+(216,'BENJAMIN'),
 (19,'BLACK'),
 (143,'BRONZE'),
+(253,'BUSCHE'),
 (66,'CLASSIC'),
 (135,'COPPELIA'),
+(248,'CREATING'),
 (134,'DARRELL'),
+(268,'DOE'),
+(209,'E-MAIL'),
+(196,'ELFEN'),
+(224,'GLORY'),
+(281,'GNM007'),
 (10,'GOLD'),
+(249,'GREAT'),
+(223,'HERE'),
+(274,'JANE'),
+(267,'JOHN'),
 (148,'JUDITH'),
 (139,'KATHRYN'),
 (129,'KRISTIN'),
+(252,'LAURA'),
+(197,'LIED'),
 (141,'LOFT'),
 (91,'LOUNGE'),
 (145,'LUNA'),
 (144,'LUX'),
 (146,'MARBLE'),
+(217,'MOORE'),
 (114,'OAK'),
 (142,'OVAL'),
+(222,'PAINT'),
 (147,'ROUND'),
 (137,'SANTA'),
 (28,'SILVER'),
+(275,'SMITH'),
 (52,'STEEL'),
 (154,'TEST'),
+(288,'TEXT'),
 (138,'TRINITA'),
 (140,'WENDY'),
 (44,'АБАЖУР'),
+(162,'АВТОРИЗОВА'),
+(164,'АДМИНИСТРАТИВН'),
+(212,'АККАУНТ'),
+(280,'АРТ'),
 (9,'АФИН'),
 (78,'БАРХАТ'),
 (74,'БАРХАТН'),
 (105,'БЕЛ'),
+(198,'БЛОГ'),
 (36,'БРОНЗ'),
 (33,'БРОНЗОВ'),
+(169,'БЫСТР'),
+(194,'ВЕРНУТ'),
+(166,'ВЕРХН'),
+(211,'ВОЙТ'),
+(208,'ВХОД'),
+(264,'ВЫБРА'),
 (111,'ВЫДВИЖН'),
 (20,'ВЫСОТ'),
+(195,'ГЛАВН'),
 (88,'ГЛУБОК'),
+(243,'ГОЛУБ'),
 (120,'ГОСТИН'),
+(184,'ДЕЙСТВ'),
+(270,'ДЕКОР'),
 (40,'ДЕР'),
 (39,'ДЕРЕВ'),
 (97,'ДЕРЕВЯ'),
 (7,'ДЕТАЛЬН'),
+(262,'ДИЗАЙН'),
 (87,'ДИЗАЙНЕРСК'),
+(189,'ДИНАМИЧЕСК'),
+(215,'ДНЯ'),
+(277,'ДОМ'),
+(170,'ДОСТУП'),
 (116,'ДУБ'),
 (107,'ЖУРНАЛЬН'),
+(247,'ЗАГРУЗ'),
+(279,'ЗАКР'),
+(160,'ЗАРЕГИСТРИРОВА'),
+(285,'ЗАЩИЩ'),
 (79,'ЗЕЛЕН'),
 (2,'ЗЕРКА'),
 (5,'ЗОЛОТ'),
+(269,'ИД'),
+(206,'ИЗБРА'),
 (76,'ИЗУМРУД'),
+(263,'ИНТЕРЬЕР'),
 (72,'ИНТЕРЬЕРН'),
+(174,'ИНФОРМАЦИОН'),
+(163,'ИСПОЛЬЗ'),
+(202,'ИТ'),
 (82,'КАРКАС'),
+(192,'КАТАЛОГ'),
 (130,'КАТЕГОР'),
 (68,'КЛАССИК'),
 (61,'КЛАССИЧЕСК'),
+(178,'КНОПОК'),
+(255,'КОЛЛЕКЦ'),
 (47,'КОМПАКТН'),
 (152,'КОМФОРТН'),
 (123,'КОНСОЛ'),
 (118,'КОНСОЛЬН'),
 (157,'КОНТАКТ'),
+(200,'КОРЗИН'),
 (64,'КОРПУС'),
+(256,'КРЕСЕЛ'),
 (69,'КРЕСЛ'),
 (126,'КРУГ'),
 (124,'КРУГЛ'),
+(159,'КУВУВКАУКПУКПУКПУКП'),
+(221,'КУП'),
+(282,'ЛАВАНД'),
+(242,'ЛАВАНДОВ'),
 (14,'ЛАКОНИЧН'),
 (38,'ЛАМП'),
 (65,'ЛАТУН'),
 (22,'ЛОФТ'),
 (151,'МАКСИМАЛЬН'),
+(278,'МАРТ'),
 (125,'МАССИВ'),
 (4,'МАТОВ'),
 (26,'МЕТАЛЛИЧЕСК'),
+(260,'МИН'),
 (18,'МИНИМА'),
 (55,'МИНИМАЛИСТИЧН'),
 (59,'МОДЕРН'),
 (106,'МРАМОР'),
 (108,'МРАМОРН'),
 (73,'МЯГК'),
+(177,'НАБОР'),
+(286,'НАЙТ'),
 (58,'НАКЛОН'),
+(175,'НАПОЛНЕН'),
 (1,'НАПОЛЬН'),
 (48,'НАСТОЛЬН'),
+(254,'НОВ'),
+(191,'НОВОСТ'),
 (98,'НОЖК'),
 (113,'НОРДИК'),
 (83,'ОБЕДЕН'),
@@ -20002,39 +20502,71 @@ INSERT INTO `b_search_stem` VALUES
 (31,'ОВАЛЬН'),
 (27,'ОКЛАД'),
 (8,'ОПИСАН'),
+(238,'ОРАНЖЕВ'),
 (153,'ОСВЕЩЕН'),
+(183,'ОТДЕЛЬН'),
+(179,'ОТЛИЧА'),
 (34,'ОТТЕНК'),
+(205,'ОФОРМ'),
+(165,'ПАНЕЛ'),
+(210,'ПАРОЛ'),
 (96,'ПЛАСТИК'),
 (49,'ПЛАФОН'),
+(214,'ПОВТОР'),
 (131,'ПОДРОБН'),
 (32,'ПОДСТАВК'),
+(246,'ПОЗИЦ'),
+(199,'ПОИСК'),
 (94,'ПОЛУБАРН'),
 (89,'ПОСАДК'),
+(284,'ПРАВ'),
+(185,'ПРЕДУСМОТР'),
 (110,'ПРИКРОВАТН'),
 (119,'ПРИХОЖ'),
 (17,'ПРОФИЛ'),
 (81,'ПРОЧН'),
+(190,'ПУБЛИКАЦ'),
+(201,'ПУСТ'),
 (62,'РАБОЧ'),
+(182,'РАЗДЕЛ'),
+(181,'РАЗДЕЛОВ'),
+(180,'РАЗЛИЧН'),
 (11,'РАЗМЕР'),
 (6,'РАМ'),
+(213,'РЕГИСТРАЦ'),
 (56,'РЕГУЛИРУЕМ'),
+(287,'РЕЗУЛЬТАТ'),
 (104,'РИСУНК'),
+(240,'РОЗОВ'),
+(176,'САЙТ'),
+(218,'СВЕТИЛЬНИК'),
 (42,'СВЕТЛ'),
+(261,'СВЕТОВ'),
 (85,'СЕР'),
 (30,'СЕРЕБР'),
 (25,'СЕРЕБРИСТ'),
+(236,'СИН'),
 (45,'СКАНД'),
+(219,'СЛАЙД'),
 (121,'СЛИМ'),
 (13,'СМ'),
 (41,'СО'),
 (23,'СОВРЕМЕН'),
+(187,'СОДЕРЖИМ'),
 (150,'СОЗДАН'),
+(158,'СООБЩЕН'),
+(266,'СПАЛЬН'),
+(207,'СПИСОК'),
 (54,'СТАЛ'),
+(186,'СТАТИЧЕСК'),
 (50,'СТЕКЛ'),
 (24,'СТИЛ'),
+(276,'СТИЛЬН'),
 (100,'СТОЛ'),
 (103,'СТОЛЕШНИЦ'),
 (102,'СТОЛИК'),
+(188,'СТРАНИЦ'),
+(173,'СТРУКТУР'),
 (70,'СТУЛ'),
 (51,'СФЕР'),
 (156,'ТЕКСТ'),
@@ -20048,14 +20580,27 @@ INSERT INTO `b_search_stem` VALUES
 (101,'ТУМБ'),
 (57,'УГЛ'),
 (117,'УЗК'),
+(172,'УПРАВЛЕН'),
+(161,'УСПЕШН'),
 (71,'УЮТН'),
+(272,'ФЕВРАЛ'),
+(230,'ФИЛЬТР'),
 (95,'ФОРМОВА'),
+(193,'ФОТОГАЛЕРЕ'),
+(171,'ФУНКЦ'),
 (149,'ФУНКЦИОНАЛЬН'),
+(234,'ЦВЕТ'),
+(231,'ЦЕН'),
+(167,'ЧАСТ'),
 (16,'ЧЕРН'),
 (63,'ШАРНИРН'),
 (86,'ШИРОК'),
+(265,'ШКАФ'),
+(229,'ШТ'),
+(168,'ЭКРА'),
 (3,'ЭЛЕГАНТН'),
 (80,'ЭРГОНОМИЧН'),
+(258,'ЯНВАР'),
 (112,'ЯЩИК');
 /*!40000 ALTER TABLE `b_search_stem` ENABLE KEYS */;
 UNLOCK TABLES;
@@ -24236,7 +24781,11 @@ CREATE TABLE `b_undo` (
 LOCK TABLES `b_undo` WRITE;
 /*!40000 ALTER TABLE `b_undo` DISABLE KEYS */;
 INSERT INTO `b_undo` VALUES
+('104ac4a2134114cba87c617791fb87d85','fileman','edit_file','CFileman::UndoEditFile','a:2:{s:7:\"absPath\";s:77:\"D:/mpstln/Downloads/BitrixTestRD/bitrix/templates/dev_test/include/search.php\";s:7:\"content\";N;}',1,1796984988),
+('104bf603a81f55f762b3c82a6af445cc9','fileman','new_section','CFileman::UndoNewSection','a:4:{s:7:\"absPath\";s:39:\"D:/mpstln/Downloads/BitrixTestRD/search\";s:4:\"path\";s:7:\"/search\";s:4:\"site\";s:2:\"s1\";s:4:\"menu\";a:3:{s:8:\"menuFile\";s:15:\"/.left.menu.php\";s:8:\"menuName\";s:33:\"Результаты поиска\";s:8:\"menuPath\";s:8:\"/search/\";}}',1,1796985272),
+('1a0e70a80c0c26f7ca632b442cbb7885c','fileman','edit_component_props','CFileman::UndoEditFile','a:2:{s:7:\"absPath\";s:49:\"D:/mpstln/Downloads/BitrixTestRD/search/index.php\";s:7:\"content\";s:1138:\"<?php\n\nrequire($_SERVER[\"DOCUMENT_ROOT\"].\"/bitrix/header.php\");\n\n/**\n * @global CMain $APPLICATION\n */\n\n$APPLICATION->SetTitle(\"Результаты поиска\");\n?><?$APPLICATION->IncludeComponent(\n	\"bitrix:search.page\", \n	\"dev_search_page\", \n	[\n		\"AJAX_MODE\" => \"N\",\n		\"AJAX_OPTION_ADDITIONAL\" => \"\",\n		\"AJAX_OPTION_HISTORY\" => \"N\",\n		\"AJAX_OPTION_JUMP\" => \"N\",\n		\"AJAX_OPTION_STYLE\" => \"Y\",\n		\"CACHE_TIME\" => \"3600\",\n		\"CACHE_TYPE\" => \"A\",\n		\"CHECK_DATES\" => \"N\",\n		\"DEFAULT_SORT\" => \"rank\",\n		\"DISPLAY_BOTTOM_PAGER\" => \"Y\",\n		\"DISPLAY_TOP_PAGER\" => \"Y\",\n		\"FILTER_NAME\" => \"\",\n		\"NO_WORD_LOGIC\" => \"N\",\n		\"PAGER_SHOW_ALWAYS\" => \"Y\",\n		\"PAGER_TEMPLATE\" => \"\",\n		\"PAGER_TITLE\" => \"Результаты поиска\",\n		\"PAGE_RESULT_COUNT\" => \"50\",\n		\"RESTART\" => \"N\",\n		\"SHOW_WHEN\" => \"N\",\n		\"SHOW_WHERE\" => \"Y\",\n		\"USE_LANGUAGE_GUESS\" => \"Y\",\n		\"USE_SUGGEST\" => \"N\",\n		\"USE_TITLE_RANK\" => \"N\",\n		\"arrFILTER\" => [\n			0 => \"iblock_Katalog\",\n		],\n		\"arrWHERE\" => \"\",\n		\"COMPONENT_TEMPLATE\" => \".default\",\n		\"arrFILTER_iblock_Katalog\" => [\n			0 => \"7\",\n		]\n	],\n	false\n);?><?php\nrequire($_SERVER[\"DOCUMENT_ROOT\"].\"/bitrix/footer.php\");\n?>\";}',1,1796986522),
 ('1aa81f0e87b410c4698d407d7548b5dcc','fileman','edit_component_props','CFileman::UndoEditFile','a:2:{s:7:\"absPath\";s:48:\"D:/mpstln/Downloads/BitrixTestRD/blog/detail.php\";s:7:\"content\";s:1700:\"<?\r\nrequire($_SERVER[\'DOCUMENT_ROOT\'].\'/bitrix/header.php\');\r\n?>\r\n\r\n<?$APPLICATION->IncludeComponent(\r\n	\"bitrix:news.detail\",\r\n	\"news-detail\",\r\n	Array(\r\n		\"ACTIVE_DATE_FORMAT\" => \"d.m.Y\",\r\n		\"ADD_ELEMENT_CHAIN\" => \"N\",\r\n		\"ADD_SECTIONS_CHAIN\" => \"Y\",\r\n		\"AJAX_MODE\" => \"N\",\r\n		\"AJAX_OPTION_ADDITIONAL\" => \"\",\r\n		\"AJAX_OPTION_HISTORY\" => \"N\",\r\n		\"AJAX_OPTION_JUMP\" => \"N\",\r\n		\"AJAX_OPTION_STYLE\" => \"Y\",\r\n		\"BROWSER_TITLE\" => \"-\",\r\n		\"CACHE_GROUPS\" => \"Y\",\r\n		\"CACHE_TIME\" => \"36000000\",\r\n		\"CACHE_TYPE\" => \"N\",\r\n		\"CHECK_DATES\" => \"Y\",\r\n		\"DETAIL_URL\" => \"\",\r\n		\"DISPLAY_BOTTOM_PAGER\" => \"Y\",\r\n		\"DISPLAY_DATE\" => \"Y\",\r\n		\"DISPLAY_NAME\" => \"Y\",\r\n		\"DISPLAY_PICTURE\" => \"Y\",\r\n		\"DISPLAY_PREVIEW_TEXT\" => \"Y\",\r\n		\"DISPLAY_TOP_PAGER\" => \"N\",\r\n		\"ELEMENT_CODE\" => $_REQUEST[\"CODE\"],\r\n		\"ELEMENT_ID\" => \"\",\r\n		\"FIELD_CODE\" => array(\"NAME\", \"PREVIEW_TEXT\", \"PREVIEW_PICTURE\", \"DETAIL_TEXT\", \"DETAIL_PICTURE\", \"DATE_CREATE\"),\r\n		\"IBLOCK_ID\" => \"9\",\r\n		\"IBLOCK_TYPE\" => \"Napolnenie\",\r\n		\"IBLOCK_URL\" => \"\",\r\n		\"INCLUDE_IBLOCK_INTO_CHAIN\" => \"Y\",\r\n		\"MESSAGE_404\" => \"\",\r\n		\"META_DESCRIPTION\" => \"-\",\r\n		\"META_KEYWORDS\" => \"-\",\r\n		\"PAGER_BASE_LINK_ENABLE\" => \"N\",\r\n		\"PAGER_SHOW_ALL\" => \"N\",\r\n		\"PAGER_TEMPLATE\" => \".default\",\r\n		\"PAGER_TITLE\" => \"Страница\",\r\n		\"PROPERTY_CODE\" => array(\"AUTHOR\",\"TIME\",\"\"),\r\n		\"SET_BROWSER_TITLE\" => \"Y\",\r\n		\"SET_CANONICAL_URL\" => \"N\",\r\n		\"SET_LAST_MODIFIED\" => \"N\",\r\n		\"SET_META_DESCRIPTION\" => \"Y\",\r\n		\"SET_META_KEYWORDS\" => \"Y\",\r\n		\"SET_STATUS_404\" => \"Y\",\r\n		\"SET_TITLE\" => \"Y\",\r\n		\"SHOW_404\" => \"N\",\r\n		\"STRICT_SECTION_CHECK\" => \"N\",\r\n		\"USE_PERMISSIONS\" => \"N\",\r\n		\"USE_SHARE\" => \"N\"\r\n	)\r\n);?>\r\n\r\n<?\r\nrequire($_SERVER[\'DOCUMENT_ROOT\'].\'/bitrix/footer.php\');\r\n?>\";}',1,1796908493),
+('1f968b3adf78ec5eacab0da79324c1a04','fileman','edit_component_props','CFileman::UndoEditFile','a:2:{s:7:\"absPath\";s:49:\"D:/mpstln/Downloads/BitrixTestRD/search/index.php\";s:7:\"content\";s:1009:\"<?php\n\nrequire($_SERVER[\"DOCUMENT_ROOT\"].\"/bitrix/header.php\");\n\n/**\n * @global CMain $APPLICATION\n */\n\n$APPLICATION->SetTitle(\"Результаты поиска\");\n?><?$APPLICATION->IncludeComponent(\n	\"bitrix:search.page\",\n	\"\",\n	Array(\n		\"AJAX_MODE\" => \"N\",\n		\"AJAX_OPTION_ADDITIONAL\" => \"\",\n		\"AJAX_OPTION_HISTORY\" => \"N\",\n		\"AJAX_OPTION_JUMP\" => \"N\",\n		\"AJAX_OPTION_STYLE\" => \"Y\",\n		\"CACHE_TIME\" => \"3600\",\n		\"CACHE_TYPE\" => \"A\",\n		\"CHECK_DATES\" => \"N\",\n		\"DEFAULT_SORT\" => \"rank\",\n		\"DISPLAY_BOTTOM_PAGER\" => \"Y\",\n		\"DISPLAY_TOP_PAGER\" => \"Y\",\n		\"FILTER_NAME\" => \"\",\n		\"NO_WORD_LOGIC\" => \"N\",\n		\"PAGER_SHOW_ALWAYS\" => \"Y\",\n		\"PAGER_TEMPLATE\" => \"\",\n		\"PAGER_TITLE\" => \"Результаты поиска\",\n		\"PAGE_RESULT_COUNT\" => \"50\",\n		\"RESTART\" => \"N\",\n		\"SHOW_WHEN\" => \"N\",\n		\"SHOW_WHERE\" => \"Y\",\n		\"USE_LANGUAGE_GUESS\" => \"Y\",\n		\"USE_SUGGEST\" => \"N\",\n		\"USE_TITLE_RANK\" => \"N\",\n		\"arrFILTER\" => array(),\n		\"arrWHERE\" => array()\n	)\n);?><?php\nrequire($_SERVER[\"DOCUMENT_ROOT\"].\"/bitrix/footer.php\");\n?>\";}',1,1796985416),
 ('2754e6c5e8ad28e78bef81c7002ff1b09','main','autosave','CAutoSave::_Restore','a:324:{s:6:\"filter\";s:1:\"Y\";s:10:\"set_filter\";s:1:\"Y\";s:6:\"Update\";s:1:\"Y\";s:2:\"ID\";s:1:\"8\";s:7:\"VERSION\";s:1:\"1\";s:6:\"ACTIVE\";s:1:\"Y\";s:4:\"save\";s:0:\"\";s:4:\"CODE\";s:11:\"banner_main\";s:8:\"API_CODE\";s:0:\"\";s:7:\"REST_ON\";s:0:\"\";s:19:\"LIDX000091XX000093X\";a:1:{i:0;s:2:\"s1\";}s:4:\"NAME\";s:30:\"Банер на главной\";s:4:\"SORT\";s:3:\"500\";s:13:\"LIST_PAGE_URL\";s:43:\"#SITE_DIR#/Katalog/index.php?ID=#IBLOCK_ID#\";s:16:\"SECTION_PAGE_URL\";s:51:\"#SITE_DIR#/Katalog/list.php?SECTION_ID=#SECTION_ID#\";s:15:\"DETAIL_PAGE_URL\";s:45:\"#SITE_DIR#/Katalog/detail.php?ID=#ELEMENT_ID#\";s:18:\"CANONICAL_PAGE_URL\";s:0:\"\";s:13:\"INDEX_SECTION\";s:1:\"Y\";s:13:\"INDEX_ELEMENT\";s:1:\"Y\";s:15:\"SECTION_CHOOSER\";s:1:\"L\";s:9:\"LIST_MODE\";s:0:\"\";s:16:\"EDIT_FILE_BEFORE\";s:0:\"\";s:6:\"browse\";s:0:\"\";s:15:\"EDIT_FILE_AFTER\";s:0:\"\";s:7:\"PICTURE\";s:0:\"\";s:16:\"DESCRIPTION_TYPE\";s:0:\"\";s:11:\"DESCRIPTION\";s:0:\"\";s:77:\"IPROPERTY_TEMPLATESX000091XSECTION_META_TITLEX000093XX000091XTEMPLATEX000093X\";s:0:\"\";s:80:\"IPROPERTY_TEMPLATESX000091XSECTION_META_KEYWORDSX000093XX000091XTEMPLATEX000093X\";s:0:\"\";s:83:\"IPROPERTY_TEMPLATESX000091XSECTION_META_DESCRIPTIONX000093XX000091XTEMPLATEX000093X\";s:0:\"\";s:77:\"IPROPERTY_TEMPLATESX000091XSECTION_PAGE_TITLEX000093XX000091XTEMPLATEX000093X\";s:0:\"\";s:77:\"IPROPERTY_TEMPLATESX000091XELEMENT_META_TITLEX000093XX000091XTEMPLATEX000093X\";s:0:\"\";s:80:\"IPROPERTY_TEMPLATESX000091XELEMENT_META_KEYWORDSX000093XX000091XTEMPLATEX000093X\";s:0:\"\";s:83:\"IPROPERTY_TEMPLATESX000091XELEMENT_META_DESCRIPTIONX000093XX000091XTEMPLATEX000093X\";s:0:\"\";s:77:\"IPROPERTY_TEMPLATESX000091XELEMENT_PAGE_TITLEX000093XX000091XTEMPLATEX000093X\";s:0:\"\";s:83:\"IPROPERTY_TEMPLATESX000091XSECTION_PICTURE_FILE_ALTX000093XX000091XTEMPLATEX000093X\";s:0:\"\";s:85:\"IPROPERTY_TEMPLATESX000091XSECTION_PICTURE_FILE_TITLEX000093XX000091XTEMPLATEX000093X\";s:0:\"\";s:84:\"IPROPERTY_TEMPLATESX000091XSECTION_PICTURE_FILE_NAMEX000093XX000091XTEMPLATEX000093X\";s:0:\"\";s:81:\"IPROPERTY_TEMPLATESX000091XSECTION_PICTURE_FILE_NAMEX000093XX000091XLOWERX000093X\";s:0:\"\";s:84:\"IPROPERTY_TEMPLATESX000091XSECTION_PICTURE_FILE_NAMEX000093XX000091XTRANSLITX000093X\";s:0:\"\";s:81:\"IPROPERTY_TEMPLATESX000091XSECTION_PICTURE_FILE_NAMEX000093XX000091XSPACEX000093X\";s:0:\"\";s:90:\"IPROPERTY_TEMPLATESX000091XSECTION_DETAIL_PICTURE_FILE_ALTX000093XX000091XTEMPLATEX000093X\";s:0:\"\";s:92:\"IPROPERTY_TEMPLATESX000091XSECTION_DETAIL_PICTURE_FILE_TITLEX000093XX000091XTEMPLATEX000093X\";s:0:\"\";s:91:\"IPROPERTY_TEMPLATESX000091XSECTION_DETAIL_PICTURE_FILE_NAMEX000093XX000091XTEMPLATEX000093X\";s:0:\"\";s:88:\"IPROPERTY_TEMPLATESX000091XSECTION_DETAIL_PICTURE_FILE_NAMEX000093XX000091XLOWERX000093X\";s:0:\"\";s:91:\"IPROPERTY_TEMPLATESX000091XSECTION_DETAIL_PICTURE_FILE_NAMEX000093XX000091XTRANSLITX000093X\";s:0:\"\";s:88:\"IPROPERTY_TEMPLATESX000091XSECTION_DETAIL_PICTURE_FILE_NAMEX000093XX000091XSPACEX000093X\";s:0:\"\";s:91:\"IPROPERTY_TEMPLATESX000091XELEMENT_PREVIEW_PICTURE_FILE_ALTX000093XX000091XTEMPLATEX000093X\";s:0:\"\";s:93:\"IPROPERTY_TEMPLATESX000091XELEMENT_PREVIEW_PICTURE_FILE_TITLEX000093XX000091XTEMPLATEX000093X\";s:0:\"\";s:92:\"IPROPERTY_TEMPLATESX000091XELEMENT_PREVIEW_PICTURE_FILE_NAMEX000093XX000091XTEMPLATEX000093X\";s:0:\"\";s:89:\"IPROPERTY_TEMPLATESX000091XELEMENT_PREVIEW_PICTURE_FILE_NAMEX000093XX000091XLOWERX000093X\";s:0:\"\";s:92:\"IPROPERTY_TEMPLATESX000091XELEMENT_PREVIEW_PICTURE_FILE_NAMEX000093XX000091XTRANSLITX000093X\";s:0:\"\";s:89:\"IPROPERTY_TEMPLATESX000091XELEMENT_PREVIEW_PICTURE_FILE_NAMEX000093XX000091XSPACEX000093X\";s:0:\"\";s:90:\"IPROPERTY_TEMPLATESX000091XELEMENT_DETAIL_PICTURE_FILE_ALTX000093XX000091XTEMPLATEX000093X\";s:0:\"\";s:92:\"IPROPERTY_TEMPLATESX000091XELEMENT_DETAIL_PICTURE_FILE_TITLEX000093XX000091XTEMPLATEX000093X\";s:0:\"\";s:91:\"IPROPERTY_TEMPLATESX000091XELEMENT_DETAIL_PICTURE_FILE_NAMEX000093XX000091XTEMPLATEX000093X\";s:0:\"\";s:88:\"IPROPERTY_TEMPLATESX000091XELEMENT_DETAIL_PICTURE_FILE_NAMEX000093XX000091XLOWERX000093X\";s:0:\"\";s:91:\"IPROPERTY_TEMPLATESX000091XELEMENT_DETAIL_PICTURE_FILE_NAMEX000093XX000091XTRANSLITX000093X\";s:0:\"\";s:88:\"IPROPERTY_TEMPLATESX000091XELEMENT_DETAIL_PICTURE_FILE_NAMEX000093XX000091XSPACEX000093X\";s:0:\"\";s:22:\"IPROPERTY_CLEAR_VALUES\";s:0:\"\";s:63:\"FIELDSX000091XIBLOCK_SECTIONX000093XX000091XIS_REQUIREDX000093X\";s:0:\"\";s:103:\"FIELDSX000091XIBLOCK_SECTIONX000093XX000091XDEFAULT_VALUEX000093XX000091XKEEP_IBLOCK_SECTION_IDX000093X\";s:0:\"\";s:55:\"FIELDSX000091XACTIVEX000093XX000091XIS_REQUIREDX000093X\";s:1:\"Y\";s:57:\"FIELDSX000091XACTIVEX000093XX000091XDEFAULT_VALUEX000093X\";s:1:\"Y\";s:60:\"FIELDSX000091XACTIVE_FROMX000093XX000091XIS_REQUIREDX000093X\";s:0:\"\";s:62:\"FIELDSX000091XACTIVE_FROMX000093XX000091XDEFAULT_VALUEX000093X\";s:0:\"\";s:58:\"FIELDSX000091XACTIVE_TOX000093XX000091XIS_REQUIREDX000093X\";s:0:\"\";s:60:\"FIELDSX000091XACTIVE_TOX000093XX000091XDEFAULT_VALUEX000093X\";s:0:\"\";s:53:\"FIELDSX000091XSORTX000093XX000091XIS_REQUIREDX000093X\";s:0:\"\";s:55:\"FIELDSX000091XSORTX000093XX000091XDEFAULT_VALUEX000093X\";s:3:\"500\";s:53:\"FIELDSX000091XNAMEX000093XX000091XIS_REQUIREDX000093X\";s:1:\"Y\";s:55:\"FIELDSX000091XNAMEX000093XX000091XDEFAULT_VALUEX000093X\";s:0:\"\";s:64:\"FIELDSX000091XPREVIEW_PICTUREX000093XX000091XIS_REQUIREDX000093X\";s:0:\"\";s:93:\"FIELDSX000091XPREVIEW_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XFROM_DETAILX000093X\";s:0:\"\";s:100:\"FIELDSX000091XPREVIEW_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XUPDATE_WITH_DETAILX000093X\";s:0:\"\";s:100:\"FIELDSX000091XPREVIEW_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XDELETE_WITH_DETAILX000093X\";s:0:\"\";s:87:\"FIELDSX000091XPREVIEW_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XSCALEX000093X\";s:0:\"\";s:87:\"FIELDSX000091XPREVIEW_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWIDTHX000093X\";s:0:\"\";s:88:\"FIELDSX000091XPREVIEW_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XHEIGHTX000093X\";s:0:\"\";s:95:\"FIELDSX000091XPREVIEW_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XIGNORE_ERRORSX000093X\";s:0:\"\";s:88:\"FIELDSX000091XPREVIEW_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XMETHODX000093X\";s:8:\"resample\";s:93:\"FIELDSX000091XPREVIEW_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XCOMPRESSIONX000093X\";s:2:\"95\";s:100:\"FIELDSX000091XPREVIEW_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XUSE_WATERMARK_FILEX000093X\";s:0:\"\";s:96:\"FIELDSX000091XPREVIEW_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_FILEX000093X\";s:0:\"\";s:102:\"FIELDSX000091XPREVIEW_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_FILE_ALPHAX000093X\";s:0:\"\";s:105:\"FIELDSX000091XPREVIEW_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_FILE_POSITIONX000093X\";s:2:\"tl\";s:100:\"FIELDSX000091XPREVIEW_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XUSE_WATERMARK_TEXTX000093X\";s:0:\"\";s:96:\"FIELDSX000091XPREVIEW_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_TEXTX000093X\";s:0:\"\";s:101:\"FIELDSX000091XPREVIEW_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_TEXT_FONTX000093X\";s:0:\"\";s:102:\"FIELDSX000091XPREVIEW_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_TEXT_COLORX000093X\";s:0:\"\";s:101:\"FIELDSX000091XPREVIEW_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_TEXT_SIZEX000093X\";s:0:\"\";s:105:\"FIELDSX000091XPREVIEW_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_TEXT_POSITIONX000093X\";s:2:\"tl\";s:66:\"FIELDSX000091XPREVIEW_TEXT_TYPEX000093XX000091XIS_REQUIREDX000093X\";s:1:\"Y\";s:68:\"FIELDSX000091XPREVIEW_TEXT_TYPEX000093XX000091XDEFAULT_VALUEX000093X\";s:4:\"text\";s:81:\"FIELDSX000091XPREVIEW_TEXT_TYPE_ALLOW_CHANGEX000093XX000091XDEFAULT_VALUEX000093X\";s:1:\"Y\";s:61:\"FIELDSX000091XPREVIEW_TEXTX000093XX000091XIS_REQUIREDX000093X\";s:0:\"\";s:63:\"FIELDSX000091XPREVIEW_TEXTX000093XX000091XDEFAULT_VALUEX000093X\";s:0:\"\";s:63:\"FIELDSX000091XDETAIL_PICTUREX000093XX000091XIS_REQUIREDX000093X\";s:0:\"\";s:86:\"FIELDSX000091XDETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XSCALEX000093X\";s:0:\"\";s:86:\"FIELDSX000091XDETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWIDTHX000093X\";s:0:\"\";s:87:\"FIELDSX000091XDETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XHEIGHTX000093X\";s:0:\"\";s:94:\"FIELDSX000091XDETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XIGNORE_ERRORSX000093X\";s:0:\"\";s:87:\"FIELDSX000091XDETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XMETHODX000093X\";s:8:\"resample\";s:92:\"FIELDSX000091XDETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XCOMPRESSIONX000093X\";s:2:\"95\";s:99:\"FIELDSX000091XDETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XUSE_WATERMARK_FILEX000093X\";s:0:\"\";s:95:\"FIELDSX000091XDETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_FILEX000093X\";s:0:\"\";s:101:\"FIELDSX000091XDETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_FILE_ALPHAX000093X\";s:0:\"\";s:104:\"FIELDSX000091XDETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_FILE_POSITIONX000093X\";s:2:\"tl\";s:99:\"FIELDSX000091XDETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XUSE_WATERMARK_TEXTX000093X\";s:0:\"\";s:95:\"FIELDSX000091XDETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_TEXTX000093X\";s:0:\"\";s:100:\"FIELDSX000091XDETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_TEXT_FONTX000093X\";s:0:\"\";s:101:\"FIELDSX000091XDETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_TEXT_COLORX000093X\";s:0:\"\";s:100:\"FIELDSX000091XDETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_TEXT_SIZEX000093X\";s:0:\"\";s:104:\"FIELDSX000091XDETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_TEXT_POSITIONX000093X\";s:2:\"tl\";s:65:\"FIELDSX000091XDETAIL_TEXT_TYPEX000093XX000091XIS_REQUIREDX000093X\";s:1:\"Y\";s:67:\"FIELDSX000091XDETAIL_TEXT_TYPEX000093XX000091XDEFAULT_VALUEX000093X\";s:4:\"text\";s:80:\"FIELDSX000091XDETAIL_TEXT_TYPE_ALLOW_CHANGEX000093XX000091XDEFAULT_VALUEX000093X\";s:1:\"Y\";s:60:\"FIELDSX000091XDETAIL_TEXTX000093XX000091XIS_REQUIREDX000093X\";s:0:\"\";s:62:\"FIELDSX000091XDETAIL_TEXTX000093XX000091XDEFAULT_VALUEX000093X\";s:0:\"\";s:55:\"FIELDSX000091XXML_IDX000093XX000091XIS_REQUIREDX000093X\";s:1:\"Y\";s:57:\"FIELDSX000091XXML_IDX000093XX000091XDEFAULT_VALUEX000093X\";s:0:\"\";s:53:\"FIELDSX000091XCODEX000093XX000091XIS_REQUIREDX000093X\";s:0:\"\";s:77:\"FIELDSX000091XCODEX000093XX000091XDEFAULT_VALUEX000093XX000091XUNIQUEX000093X\";s:1:\"Y\";s:86:\"FIELDSX000091XCODEX000093XX000091XDEFAULT_VALUEX000093XX000091XTRANSLITERATIONX000093X\";s:1:\"Y\";s:80:\"FIELDSX000091XCODEX000093XX000091XDEFAULT_VALUEX000093XX000091XTRANS_LENX000093X\";s:3:\"100\";s:81:\"FIELDSX000091XCODEX000093XX000091XDEFAULT_VALUEX000093XX000091XTRANS_CASEX000093X\";s:1:\"L\";s:82:\"FIELDSX000091XCODEX000093XX000091XDEFAULT_VALUEX000093XX000091XTRANS_SPACEX000093X\";s:1:\"-\";s:82:\"FIELDSX000091XCODEX000093XX000091XDEFAULT_VALUEX000093XX000091XTRANS_OTHERX000093X\";s:1:\"-\";s:80:\"FIELDSX000091XCODEX000093XX000091XDEFAULT_VALUEX000093XX000091XTRANS_EATX000093X\";s:1:\"Y\";s:81:\"FIELDSX000091XCODEX000093XX000091XDEFAULT_VALUEX000093XX000091XUSE_GOOGLEX000093X\";s:0:\"\";s:53:\"FIELDSX000091XTAGSX000093XX000091XIS_REQUIREDX000093X\";s:0:\"\";s:55:\"FIELDSX000091XTAGSX000093XX000091XDEFAULT_VALUEX000093X\";s:0:\"\";s:19:\"IB_PROPERTY_33_NAME\";s:32:\"Привязка к товару\";s:23:\"IB_PROPERTY_33_PROPINFO\";s:1072:\"YToxOTp7czo5OiJGSUxFX1RZUEUiO3M6MDoiIjtzOjk6IkxJU1RfVFlQRSI7czoxOiJMIjtzOjk6IlJPV19DT1VOVCI7czoxOiIxIjtzOjk6IkNPTF9DT1VOVCI7czoyOiIzMCI7czoxNDoiTElOS19JQkxPQ0tfSUQiO3M6MToiNyI7czoxMzoiREVGQVVMVF9WQUxVRSI7czowOiIiO3M6MTg6IlVTRVJfVFlQRV9TRVRUSU5HUyI7YjowO3M6MTY6IldJVEhfREVTQ1JJUFRJT04iO3M6MToiTiI7czoxMDoiU0VBUkNIQUJMRSI7czoxOiJOIjtzOjk6IkZJTFRSQUJMRSI7czoxOiJOIjtzOjEyOiJNVUxUSVBMRV9DTlQiO2k6NTtzOjQ6IkhJTlQiO3M6MDoiIjtzOjY6IlhNTF9JRCI7czowOiIiO3M6MTY6IlNFQ1RJT05fUFJPUEVSVFkiO3M6MToiWSI7czoxMjoiU01BUlRfRklMVEVSIjtzOjE6Ik4iO3M6MTI6IkRJU1BMQVlfVFlQRSI7czoxOiJGIjtzOjE2OiJESVNQTEFZX0VYUEFOREVEIjtzOjE6Ik4iO3M6MTE6IkZJTFRFUl9ISU5UIjtzOjA6IiI7czo4OiJGRUFUVVJFUyI7YToyOntzOjIxOiJpYmxvY2s6TElTVF9QQUdFX1NIT1ciO2E6NDp7czoyOiJJRCI7czoyOiJuMCI7czo5OiJNT0RVTEVfSUQiO3M6NjoiaWJsb2NrIjtzOjEwOiJGRUFUVVJFX0lEIjtzOjE0OiJMSVNUX1BBR0VfU0hPVyI7czoxMDoiSVNfRU5BQkxFRCI7czoxOiJOIjt9czoyMzoiaWJsb2NrOkRFVEFJTF9QQUdFX1NIT1ciO2E6NDp7czoyOiJJRCI7czoyOiJuMSI7czo5OiJNT0RVTEVfSUQiO3M6NjoiaWJsb2NrIjtzOjEwOiJGRUFUVVJFX0lEIjtzOjE2OiJERVRBSUxfUEFHRV9TSE9XIjtzOjEwOiJJU19FTkFCTEVEIjtzOjE6Ik4iO319fQ==\";s:28:\"IB_PROPERTY_33_PROPERTY_TYPE\";s:1:\"E\";s:21:\"IB_PROPERTY_33_ACTIVE\";s:1:\"Y\";s:23:\"IB_PROPERTY_33_MULTIPLE\";s:0:\"\";s:26:\"IB_PROPERTY_33_IS_REQUIRED\";s:0:\"\";s:19:\"IB_PROPERTY_33_SORT\";s:3:\"500\";s:19:\"IB_PROPERTY_33_CODE\";s:7:\"product\";s:18:\"IB_PROPERTY_33_BTN\";s:0:\"\";s:18:\"IB_PROPERTY_33_DEL\";s:0:\"\";s:19:\"IB_PROPERTY_n0_NAME\";s:0:\"\";s:23:\"IB_PROPERTY_n0_PROPINFO\";s:724:\"YToyMTp7czo5OiJJQkxPQ0tfSUQiO2k6MDtzOjk6IkZJTEVfVFlQRSI7czowOiIiO3M6OToiTElTVF9UWVBFIjtzOjE6IkwiO3M6OToiUk9XX0NPVU5UIjtzOjE6IjEiO3M6OToiQ09MX0NPVU5UIjtzOjI6IjMwIjtzOjE0OiJMSU5LX0lCTE9DS19JRCI7czoxOiIwIjtzOjEzOiJERUZBVUxUX1ZBTFVFIjtzOjA6IiI7czoxODoiVVNFUl9UWVBFX1NFVFRJTkdTIjthOjA6e31zOjE2OiJXSVRIX0RFU0NSSVBUSU9OIjtzOjA6IiI7czoxMDoiU0VBUkNIQUJMRSI7czowOiIiO3M6OToiRklMVFJBQkxFIjtzOjA6IiI7czoxMjoiTVVMVElQTEVfQ05UIjtzOjE6IjUiO3M6NDoiSElOVCI7czowOiIiO3M6NjoiWE1MX0lEIjtzOjA6IiI7czo2OiJWQUxVRVMiO2E6MDp7fXM6MTY6IlNFQ1RJT05fUFJPUEVSVFkiO3M6MToiWSI7czoxMjoiU01BUlRfRklMVEVSIjtzOjE6Ik4iO3M6MTI6IkRJU1BMQVlfVFlQRSI7czowOiIiO3M6MTY6IkRJU1BMQVlfRVhQQU5ERUQiO3M6MToiTiI7czoxMToiRklMVEVSX0hJTlQiO3M6MDoiIjtzOjg6IkZFQVRVUkVTIjthOjA6e319\";s:28:\"IB_PROPERTY_n0_PROPERTY_TYPE\";s:1:\"S\";s:21:\"IB_PROPERTY_n0_ACTIVE\";s:1:\"Y\";s:23:\"IB_PROPERTY_n0_MULTIPLE\";s:0:\"\";s:26:\"IB_PROPERTY_n0_IS_REQUIRED\";s:0:\"\";s:19:\"IB_PROPERTY_n0_SORT\";s:3:\"500\";s:19:\"IB_PROPERTY_n0_CODE\";s:0:\"\";s:18:\"IB_PROPERTY_n0_BTN\";s:0:\"\";s:19:\"IB_PROPERTY_n1_NAME\";s:0:\"\";s:23:\"IB_PROPERTY_n1_PROPINFO\";s:724:\"YToyMTp7czo5OiJJQkxPQ0tfSUQiO2k6MDtzOjk6IkZJTEVfVFlQRSI7czowOiIiO3M6OToiTElTVF9UWVBFIjtzOjE6IkwiO3M6OToiUk9XX0NPVU5UIjtzOjE6IjEiO3M6OToiQ09MX0NPVU5UIjtzOjI6IjMwIjtzOjE0OiJMSU5LX0lCTE9DS19JRCI7czoxOiIwIjtzOjEzOiJERUZBVUxUX1ZBTFVFIjtzOjA6IiI7czoxODoiVVNFUl9UWVBFX1NFVFRJTkdTIjthOjA6e31zOjE2OiJXSVRIX0RFU0NSSVBUSU9OIjtzOjA6IiI7czoxMDoiU0VBUkNIQUJMRSI7czowOiIiO3M6OToiRklMVFJBQkxFIjtzOjA6IiI7czoxMjoiTVVMVElQTEVfQ05UIjtzOjE6IjUiO3M6NDoiSElOVCI7czowOiIiO3M6NjoiWE1MX0lEIjtzOjA6IiI7czo2OiJWQUxVRVMiO2E6MDp7fXM6MTY6IlNFQ1RJT05fUFJPUEVSVFkiO3M6MToiWSI7czoxMjoiU01BUlRfRklMVEVSIjtzOjE6Ik4iO3M6MTI6IkRJU1BMQVlfVFlQRSI7czowOiIiO3M6MTY6IkRJU1BMQVlfRVhQQU5ERUQiO3M6MToiTiI7czoxMToiRklMVEVSX0hJTlQiO3M6MDoiIjtzOjg6IkZFQVRVUkVTIjthOjA6e319\";s:28:\"IB_PROPERTY_n1_PROPERTY_TYPE\";s:1:\"S\";s:21:\"IB_PROPERTY_n1_ACTIVE\";s:1:\"Y\";s:23:\"IB_PROPERTY_n1_MULTIPLE\";s:0:\"\";s:26:\"IB_PROPERTY_n1_IS_REQUIRED\";s:0:\"\";s:19:\"IB_PROPERTY_n1_SORT\";s:3:\"500\";s:19:\"IB_PROPERTY_n1_CODE\";s:0:\"\";s:18:\"IB_PROPERTY_n1_BTN\";s:0:\"\";s:19:\"IB_PROPERTY_n2_NAME\";s:0:\"\";s:23:\"IB_PROPERTY_n2_PROPINFO\";s:724:\"YToyMTp7czo5OiJJQkxPQ0tfSUQiO2k6MDtzOjk6IkZJTEVfVFlQRSI7czowOiIiO3M6OToiTElTVF9UWVBFIjtzOjE6IkwiO3M6OToiUk9XX0NPVU5UIjtzOjE6IjEiO3M6OToiQ09MX0NPVU5UIjtzOjI6IjMwIjtzOjE0OiJMSU5LX0lCTE9DS19JRCI7czoxOiIwIjtzOjEzOiJERUZBVUxUX1ZBTFVFIjtzOjA6IiI7czoxODoiVVNFUl9UWVBFX1NFVFRJTkdTIjthOjA6e31zOjE2OiJXSVRIX0RFU0NSSVBUSU9OIjtzOjA6IiI7czoxMDoiU0VBUkNIQUJMRSI7czowOiIiO3M6OToiRklMVFJBQkxFIjtzOjA6IiI7czoxMjoiTVVMVElQTEVfQ05UIjtzOjE6IjUiO3M6NDoiSElOVCI7czowOiIiO3M6NjoiWE1MX0lEIjtzOjA6IiI7czo2OiJWQUxVRVMiO2E6MDp7fXM6MTY6IlNFQ1RJT05fUFJPUEVSVFkiO3M6MToiWSI7czoxMjoiU01BUlRfRklMVEVSIjtzOjE6Ik4iO3M6MTI6IkRJU1BMQVlfVFlQRSI7czowOiIiO3M6MTY6IkRJU1BMQVlfRVhQQU5ERUQiO3M6MToiTiI7czoxMToiRklMVEVSX0hJTlQiO3M6MDoiIjtzOjg6IkZFQVRVUkVTIjthOjA6e319\";s:28:\"IB_PROPERTY_n2_PROPERTY_TYPE\";s:1:\"S\";s:21:\"IB_PROPERTY_n2_ACTIVE\";s:1:\"Y\";s:23:\"IB_PROPERTY_n2_MULTIPLE\";s:0:\"\";s:26:\"IB_PROPERTY_n2_IS_REQUIRED\";s:0:\"\";s:19:\"IB_PROPERTY_n2_SORT\";s:3:\"500\";s:19:\"IB_PROPERTY_n2_CODE\";s:0:\"\";s:18:\"IB_PROPERTY_n2_BTN\";s:0:\"\";s:19:\"IB_PROPERTY_n3_NAME\";s:0:\"\";s:23:\"IB_PROPERTY_n3_PROPINFO\";s:724:\"YToyMTp7czo5OiJJQkxPQ0tfSUQiO2k6MDtzOjk6IkZJTEVfVFlQRSI7czowOiIiO3M6OToiTElTVF9UWVBFIjtzOjE6IkwiO3M6OToiUk9XX0NPVU5UIjtzOjE6IjEiO3M6OToiQ09MX0NPVU5UIjtzOjI6IjMwIjtzOjE0OiJMSU5LX0lCTE9DS19JRCI7czoxOiIwIjtzOjEzOiJERUZBVUxUX1ZBTFVFIjtzOjA6IiI7czoxODoiVVNFUl9UWVBFX1NFVFRJTkdTIjthOjA6e31zOjE2OiJXSVRIX0RFU0NSSVBUSU9OIjtzOjA6IiI7czoxMDoiU0VBUkNIQUJMRSI7czowOiIiO3M6OToiRklMVFJBQkxFIjtzOjA6IiI7czoxMjoiTVVMVElQTEVfQ05UIjtzOjE6IjUiO3M6NDoiSElOVCI7czowOiIiO3M6NjoiWE1MX0lEIjtzOjA6IiI7czo2OiJWQUxVRVMiO2E6MDp7fXM6MTY6IlNFQ1RJT05fUFJPUEVSVFkiO3M6MToiWSI7czoxMjoiU01BUlRfRklMVEVSIjtzOjE6Ik4iO3M6MTI6IkRJU1BMQVlfVFlQRSI7czowOiIiO3M6MTY6IkRJU1BMQVlfRVhQQU5ERUQiO3M6MToiTiI7czoxMToiRklMVEVSX0hJTlQiO3M6MDoiIjtzOjg6IkZFQVRVUkVTIjthOjA6e319\";s:28:\"IB_PROPERTY_n3_PROPERTY_TYPE\";s:1:\"S\";s:21:\"IB_PROPERTY_n3_ACTIVE\";s:1:\"Y\";s:23:\"IB_PROPERTY_n3_MULTIPLE\";s:0:\"\";s:26:\"IB_PROPERTY_n3_IS_REQUIRED\";s:0:\"\";s:19:\"IB_PROPERTY_n3_SORT\";s:3:\"500\";s:19:\"IB_PROPERTY_n3_CODE\";s:0:\"\";s:18:\"IB_PROPERTY_n3_BTN\";s:0:\"\";s:19:\"IB_PROPERTY_n4_NAME\";s:0:\"\";s:23:\"IB_PROPERTY_n4_PROPINFO\";s:724:\"YToyMTp7czo5OiJJQkxPQ0tfSUQiO2k6MDtzOjk6IkZJTEVfVFlQRSI7czowOiIiO3M6OToiTElTVF9UWVBFIjtzOjE6IkwiO3M6OToiUk9XX0NPVU5UIjtzOjE6IjEiO3M6OToiQ09MX0NPVU5UIjtzOjI6IjMwIjtzOjE0OiJMSU5LX0lCTE9DS19JRCI7czoxOiIwIjtzOjEzOiJERUZBVUxUX1ZBTFVFIjtzOjA6IiI7czoxODoiVVNFUl9UWVBFX1NFVFRJTkdTIjthOjA6e31zOjE2OiJXSVRIX0RFU0NSSVBUSU9OIjtzOjA6IiI7czoxMDoiU0VBUkNIQUJMRSI7czowOiIiO3M6OToiRklMVFJBQkxFIjtzOjA6IiI7czoxMjoiTVVMVElQTEVfQ05UIjtzOjE6IjUiO3M6NDoiSElOVCI7czowOiIiO3M6NjoiWE1MX0lEIjtzOjA6IiI7czo2OiJWQUxVRVMiO2E6MDp7fXM6MTY6IlNFQ1RJT05fUFJPUEVSVFkiO3M6MToiWSI7czoxMjoiU01BUlRfRklMVEVSIjtzOjE6Ik4iO3M6MTI6IkRJU1BMQVlfVFlQRSI7czowOiIiO3M6MTY6IkRJU1BMQVlfRVhQQU5ERUQiO3M6MToiTiI7czoxMToiRklMVEVSX0hJTlQiO3M6MDoiIjtzOjg6IkZFQVRVUkVTIjthOjA6e319\";s:28:\"IB_PROPERTY_n4_PROPERTY_TYPE\";s:1:\"S\";s:21:\"IB_PROPERTY_n4_ACTIVE\";s:1:\"Y\";s:23:\"IB_PROPERTY_n4_MULTIPLE\";s:0:\"\";s:26:\"IB_PROPERTY_n4_IS_REQUIRED\";s:0:\"\";s:19:\"IB_PROPERTY_n4_SORT\";s:3:\"500\";s:19:\"IB_PROPERTY_n4_CODE\";s:0:\"\";s:18:\"IB_PROPERTY_n4_BTN\";s:0:\"\";s:21:\"IBLOCK_PROPERTY_COUNT\";s:1:\"5\";s:61:\"FIELDSX000091XSECTION_NAMEX000093XX000091XIS_REQUIREDX000093X\";s:1:\"Y\";s:63:\"FIELDSX000091XSECTION_NAMEX000093XX000091XDEFAULT_VALUEX000093X\";s:0:\"\";s:64:\"FIELDSX000091XSECTION_PICTUREX000093XX000091XIS_REQUIREDX000093X\";s:0:\"\";s:93:\"FIELDSX000091XSECTION_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XFROM_DETAILX000093X\";s:0:\"\";s:100:\"FIELDSX000091XSECTION_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XUPDATE_WITH_DETAILX000093X\";s:0:\"\";s:100:\"FIELDSX000091XSECTION_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XDELETE_WITH_DETAILX000093X\";s:0:\"\";s:87:\"FIELDSX000091XSECTION_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XSCALEX000093X\";s:0:\"\";s:87:\"FIELDSX000091XSECTION_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWIDTHX000093X\";s:0:\"\";s:88:\"FIELDSX000091XSECTION_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XHEIGHTX000093X\";s:0:\"\";s:95:\"FIELDSX000091XSECTION_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XIGNORE_ERRORSX000093X\";s:0:\"\";s:88:\"FIELDSX000091XSECTION_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XMETHODX000093X\";s:8:\"resample\";s:93:\"FIELDSX000091XSECTION_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XCOMPRESSIONX000093X\";s:2:\"95\";s:100:\"FIELDSX000091XSECTION_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XUSE_WATERMARK_FILEX000093X\";s:0:\"\";s:96:\"FIELDSX000091XSECTION_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_FILEX000093X\";s:0:\"\";s:102:\"FIELDSX000091XSECTION_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_FILE_ALPHAX000093X\";s:0:\"\";s:105:\"FIELDSX000091XSECTION_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_FILE_POSITIONX000093X\";s:2:\"tl\";s:100:\"FIELDSX000091XSECTION_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XUSE_WATERMARK_TEXTX000093X\";s:0:\"\";s:96:\"FIELDSX000091XSECTION_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_TEXTX000093X\";s:0:\"\";s:101:\"FIELDSX000091XSECTION_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_TEXT_FONTX000093X\";s:0:\"\";s:102:\"FIELDSX000091XSECTION_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_TEXT_COLORX000093X\";s:0:\"\";s:101:\"FIELDSX000091XSECTION_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_TEXT_SIZEX000093X\";s:0:\"\";s:105:\"FIELDSX000091XSECTION_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_TEXT_POSITIONX000093X\";s:2:\"tl\";s:73:\"FIELDSX000091XSECTION_DESCRIPTION_TYPEX000093XX000091XIS_REQUIREDX000093X\";s:1:\"Y\";s:75:\"FIELDSX000091XSECTION_DESCRIPTION_TYPEX000093XX000091XDEFAULT_VALUEX000093X\";s:4:\"text\";s:88:\"FIELDSX000091XSECTION_DESCRIPTION_TYPE_ALLOW_CHANGEX000093XX000091XDEFAULT_VALUEX000093X\";s:1:\"Y\";s:68:\"FIELDSX000091XSECTION_DESCRIPTIONX000093XX000091XIS_REQUIREDX000093X\";s:0:\"\";s:70:\"FIELDSX000091XSECTION_DESCRIPTIONX000093XX000091XDEFAULT_VALUEX000093X\";s:0:\"\";s:71:\"FIELDSX000091XSECTION_DETAIL_PICTUREX000093XX000091XIS_REQUIREDX000093X\";s:0:\"\";s:94:\"FIELDSX000091XSECTION_DETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XSCALEX000093X\";s:0:\"\";s:94:\"FIELDSX000091XSECTION_DETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWIDTHX000093X\";s:0:\"\";s:95:\"FIELDSX000091XSECTION_DETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XHEIGHTX000093X\";s:0:\"\";s:102:\"FIELDSX000091XSECTION_DETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XIGNORE_ERRORSX000093X\";s:0:\"\";s:95:\"FIELDSX000091XSECTION_DETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XMETHODX000093X\";s:8:\"resample\";s:100:\"FIELDSX000091XSECTION_DETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XCOMPRESSIONX000093X\";s:2:\"95\";s:107:\"FIELDSX000091XSECTION_DETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XUSE_WATERMARK_FILEX000093X\";s:0:\"\";s:103:\"FIELDSX000091XSECTION_DETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_FILEX000093X\";s:0:\"\";s:109:\"FIELDSX000091XSECTION_DETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_FILE_ALPHAX000093X\";s:0:\"\";s:112:\"FIELDSX000091XSECTION_DETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_FILE_POSITIONX000093X\";s:2:\"tl\";s:107:\"FIELDSX000091XSECTION_DETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XUSE_WATERMARK_TEXTX000093X\";s:0:\"\";s:103:\"FIELDSX000091XSECTION_DETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_TEXTX000093X\";s:0:\"\";s:108:\"FIELDSX000091XSECTION_DETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_TEXT_FONTX000093X\";s:0:\"\";s:109:\"FIELDSX000091XSECTION_DETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_TEXT_COLORX000093X\";s:0:\"\";s:108:\"FIELDSX000091XSECTION_DETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_TEXT_SIZEX000093X\";s:0:\"\";s:112:\"FIELDSX000091XSECTION_DETAIL_PICTUREX000093XX000091XDEFAULT_VALUEX000093XX000091XWATERMARK_TEXT_POSITIONX000093X\";s:2:\"tl\";s:63:\"FIELDSX000091XSECTION_XML_IDX000093XX000091XIS_REQUIREDX000093X\";s:0:\"\";s:65:\"FIELDSX000091XSECTION_XML_IDX000093XX000091XDEFAULT_VALUEX000093X\";s:0:\"\";s:61:\"FIELDSX000091XSECTION_CODEX000093XX000091XIS_REQUIREDX000093X\";s:0:\"\";s:85:\"FIELDSX000091XSECTION_CODEX000093XX000091XDEFAULT_VALUEX000093XX000091XUNIQUEX000093X\";s:0:\"\";s:94:\"FIELDSX000091XSECTION_CODEX000093XX000091XDEFAULT_VALUEX000093XX000091XTRANSLITERATIONX000093X\";s:0:\"\";s:88:\"FIELDSX000091XSECTION_CODEX000093XX000091XDEFAULT_VALUEX000093XX000091XTRANS_LENX000093X\";s:3:\"100\";s:89:\"FIELDSX000091XSECTION_CODEX000093XX000091XDEFAULT_VALUEX000093XX000091XTRANS_CASEX000093X\";s:1:\"L\";s:90:\"FIELDSX000091XSECTION_CODEX000093XX000091XDEFAULT_VALUEX000093XX000091XTRANS_SPACEX000093X\";s:1:\"-\";s:90:\"FIELDSX000091XSECTION_CODEX000093XX000091XDEFAULT_VALUEX000093XX000091XTRANS_OTHERX000093X\";s:1:\"-\";s:88:\"FIELDSX000091XSECTION_CODEX000093XX000091XDEFAULT_VALUEX000093XX000091XTRANS_EATX000093X\";s:1:\"Y\";s:89:\"FIELDSX000091XSECTION_CODEX000093XX000091XDEFAULT_VALUEX000093XX000091XUSE_GOOGLEX000093X\";s:0:\"\";s:10:\"IS_CATALOG\";s:0:\"\";s:12:\"SUBSCRIPTION\";s:1:\"N\";s:13:\"YANDEX_EXPORT\";s:0:\"\";s:6:\"VAT_ID\";s:0:\"\";s:12:\"CATALOG_TYPE\";s:0:\"\";s:8:\"USED_SKU\";s:0:\"\";s:12:\"OF_IBLOCK_ID\";s:1:\"0\";s:14:\"OF_IBLOCK_NAME\";s:0:\"\";s:24:\"OF_CREATE_IBLOCK_TYPE_ID\";s:0:\"\";s:17:\"OF_IBLOCK_TYPE_ID\";s:7:\"Katalog\";s:21:\"OF_NEW_IBLOCK_TYPE_ID\";s:0:\"\";s:19:\"OF_PROPERTY_n0_NAME\";s:0:\"\";s:23:\"OF_PROPERTY_n0_PROPINFO\";s:724:\"YToyMTp7czo5OiJJQkxPQ0tfSUQiO2k6MDtzOjk6IkZJTEVfVFlQRSI7czowOiIiO3M6OToiTElTVF9UWVBFIjtzOjE6IkwiO3M6OToiUk9XX0NPVU5UIjtzOjE6IjEiO3M6OToiQ09MX0NPVU5UIjtzOjI6IjMwIjtzOjE0OiJMSU5LX0lCTE9DS19JRCI7czoxOiIwIjtzOjEzOiJERUZBVUxUX1ZBTFVFIjtzOjA6IiI7czoxODoiVVNFUl9UWVBFX1NFVFRJTkdTIjthOjA6e31zOjE2OiJXSVRIX0RFU0NSSVBUSU9OIjtzOjA6IiI7czoxMDoiU0VBUkNIQUJMRSI7czowOiIiO3M6OToiRklMVFJBQkxFIjtzOjA6IiI7czoxMjoiTVVMVElQTEVfQ05UIjtzOjE6IjUiO3M6NDoiSElOVCI7czowOiIiO3M6NjoiWE1MX0lEIjtzOjA6IiI7czo2OiJWQUxVRVMiO2E6MDp7fXM6MTY6IlNFQ1RJT05fUFJPUEVSVFkiO3M6MToiWSI7czoxMjoiU01BUlRfRklMVEVSIjtzOjE6Ik4iO3M6MTI6IkRJU1BMQVlfVFlQRSI7czowOiIiO3M6MTY6IkRJU1BMQVlfRVhQQU5ERUQiO3M6MToiTiI7czoxMToiRklMVEVSX0hJTlQiO3M6MDoiIjtzOjg6IkZFQVRVUkVTIjthOjA6e319\";s:28:\"OF_PROPERTY_n0_PROPERTY_TYPE\";s:1:\"S\";s:21:\"OF_PROPERTY_n0_ACTIVE\";s:1:\"Y\";s:23:\"OF_PROPERTY_n0_MULTIPLE\";s:0:\"\";s:26:\"OF_PROPERTY_n0_IS_REQUIRED\";s:0:\"\";s:19:\"OF_PROPERTY_n0_SORT\";s:3:\"500\";s:19:\"OF_PROPERTY_n0_CODE\";s:0:\"\";s:18:\"OF_PROPERTY_n0_BTN\";s:0:\"\";s:19:\"OF_PROPERTY_n1_NAME\";s:0:\"\";s:23:\"OF_PROPERTY_n1_PROPINFO\";s:724:\"YToyMTp7czo5OiJJQkxPQ0tfSUQiO2k6MDtzOjk6IkZJTEVfVFlQRSI7czowOiIiO3M6OToiTElTVF9UWVBFIjtzOjE6IkwiO3M6OToiUk9XX0NPVU5UIjtzOjE6IjEiO3M6OToiQ09MX0NPVU5UIjtzOjI6IjMwIjtzOjE0OiJMSU5LX0lCTE9DS19JRCI7czoxOiIwIjtzOjEzOiJERUZBVUxUX1ZBTFVFIjtzOjA6IiI7czoxODoiVVNFUl9UWVBFX1NFVFRJTkdTIjthOjA6e31zOjE2OiJXSVRIX0RFU0NSSVBUSU9OIjtzOjA6IiI7czoxMDoiU0VBUkNIQUJMRSI7czowOiIiO3M6OToiRklMVFJBQkxFIjtzOjA6IiI7czoxMjoiTVVMVElQTEVfQ05UIjtzOjE6IjUiO3M6NDoiSElOVCI7czowOiIiO3M6NjoiWE1MX0lEIjtzOjA6IiI7czo2OiJWQUxVRVMiO2E6MDp7fXM6MTY6IlNFQ1RJT05fUFJPUEVSVFkiO3M6MToiWSI7czoxMjoiU01BUlRfRklMVEVSIjtzOjE6Ik4iO3M6MTI6IkRJU1BMQVlfVFlQRSI7czowOiIiO3M6MTY6IkRJU1BMQVlfRVhQQU5ERUQiO3M6MToiTiI7czoxMToiRklMVEVSX0hJTlQiO3M6MDoiIjtzOjg6IkZFQVRVUkVTIjthOjA6e319\";s:28:\"OF_PROPERTY_n1_PROPERTY_TYPE\";s:1:\"S\";s:21:\"OF_PROPERTY_n1_ACTIVE\";s:1:\"Y\";s:23:\"OF_PROPERTY_n1_MULTIPLE\";s:0:\"\";s:26:\"OF_PROPERTY_n1_IS_REQUIRED\";s:0:\"\";s:19:\"OF_PROPERTY_n1_SORT\";s:3:\"500\";s:19:\"OF_PROPERTY_n1_CODE\";s:0:\"\";s:18:\"OF_PROPERTY_n1_BTN\";s:0:\"\";s:19:\"OF_PROPERTY_n2_NAME\";s:0:\"\";s:23:\"OF_PROPERTY_n2_PROPINFO\";s:724:\"YToyMTp7czo5OiJJQkxPQ0tfSUQiO2k6MDtzOjk6IkZJTEVfVFlQRSI7czowOiIiO3M6OToiTElTVF9UWVBFIjtzOjE6IkwiO3M6OToiUk9XX0NPVU5UIjtzOjE6IjEiO3M6OToiQ09MX0NPVU5UIjtzOjI6IjMwIjtzOjE0OiJMSU5LX0lCTE9DS19JRCI7czoxOiIwIjtzOjEzOiJERUZBVUxUX1ZBTFVFIjtzOjA6IiI7czoxODoiVVNFUl9UWVBFX1NFVFRJTkdTIjthOjA6e31zOjE2OiJXSVRIX0RFU0NSSVBUSU9OIjtzOjA6IiI7czoxMDoiU0VBUkNIQUJMRSI7czowOiIiO3M6OToiRklMVFJBQkxFIjtzOjA6IiI7czoxMjoiTVVMVElQTEVfQ05UIjtzOjE6IjUiO3M6NDoiSElOVCI7czowOiIiO3M6NjoiWE1MX0lEIjtzOjA6IiI7czo2OiJWQUxVRVMiO2E6MDp7fXM6MTY6IlNFQ1RJT05fUFJPUEVSVFkiO3M6MToiWSI7czoxMjoiU01BUlRfRklMVEVSIjtzOjE6Ik4iO3M6MTI6IkRJU1BMQVlfVFlQRSI7czowOiIiO3M6MTY6IkRJU1BMQVlfRVhQQU5ERUQiO3M6MToiTiI7czoxMToiRklMVEVSX0hJTlQiO3M6MDoiIjtzOjg6IkZFQVRVUkVTIjthOjA6e319\";s:28:\"OF_PROPERTY_n2_PROPERTY_TYPE\";s:1:\"S\";s:21:\"OF_PROPERTY_n2_ACTIVE\";s:1:\"Y\";s:23:\"OF_PROPERTY_n2_MULTIPLE\";s:0:\"\";s:26:\"OF_PROPERTY_n2_IS_REQUIRED\";s:0:\"\";s:19:\"OF_PROPERTY_n2_SORT\";s:3:\"500\";s:19:\"OF_PROPERTY_n2_CODE\";s:0:\"\";s:18:\"OF_PROPERTY_n2_BTN\";s:0:\"\";s:19:\"OF_PROPERTY_n3_NAME\";s:0:\"\";s:23:\"OF_PROPERTY_n3_PROPINFO\";s:724:\"YToyMTp7czo5OiJJQkxPQ0tfSUQiO2k6MDtzOjk6IkZJTEVfVFlQRSI7czowOiIiO3M6OToiTElTVF9UWVBFIjtzOjE6IkwiO3M6OToiUk9XX0NPVU5UIjtzOjE6IjEiO3M6OToiQ09MX0NPVU5UIjtzOjI6IjMwIjtzOjE0OiJMSU5LX0lCTE9DS19JRCI7czoxOiIwIjtzOjEzOiJERUZBVUxUX1ZBTFVFIjtzOjA6IiI7czoxODoiVVNFUl9UWVBFX1NFVFRJTkdTIjthOjA6e31zOjE2OiJXSVRIX0RFU0NSSVBUSU9OIjtzOjA6IiI7czoxMDoiU0VBUkNIQUJMRSI7czowOiIiO3M6OToiRklMVFJBQkxFIjtzOjA6IiI7czoxMjoiTVVMVElQTEVfQ05UIjtzOjE6IjUiO3M6NDoiSElOVCI7czowOiIiO3M6NjoiWE1MX0lEIjtzOjA6IiI7czo2OiJWQUxVRVMiO2E6MDp7fXM6MTY6IlNFQ1RJT05fUFJPUEVSVFkiO3M6MToiWSI7czoxMjoiU01BUlRfRklMVEVSIjtzOjE6Ik4iO3M6MTI6IkRJU1BMQVlfVFlQRSI7czowOiIiO3M6MTY6IkRJU1BMQVlfRVhQQU5ERUQiO3M6MToiTiI7czoxMToiRklMVEVSX0hJTlQiO3M6MDoiIjtzOjg6IkZFQVRVUkVTIjthOjA6e319\";s:28:\"OF_PROPERTY_n3_PROPERTY_TYPE\";s:1:\"S\";s:21:\"OF_PROPERTY_n3_ACTIVE\";s:1:\"Y\";s:23:\"OF_PROPERTY_n3_MULTIPLE\";s:0:\"\";s:26:\"OF_PROPERTY_n3_IS_REQUIRED\";s:0:\"\";s:19:\"OF_PROPERTY_n3_SORT\";s:3:\"500\";s:19:\"OF_PROPERTY_n3_CODE\";s:0:\"\";s:18:\"OF_PROPERTY_n3_BTN\";s:0:\"\";s:19:\"OF_PROPERTY_n4_NAME\";s:0:\"\";s:23:\"OF_PROPERTY_n4_PROPINFO\";s:724:\"YToyMTp7czo5OiJJQkxPQ0tfSUQiO2k6MDtzOjk6IkZJTEVfVFlQRSI7czowOiIiO3M6OToiTElTVF9UWVBFIjtzOjE6IkwiO3M6OToiUk9XX0NPVU5UIjtzOjE6IjEiO3M6OToiQ09MX0NPVU5UIjtzOjI6IjMwIjtzOjE0OiJMSU5LX0lCTE9DS19JRCI7czoxOiIwIjtzOjEzOiJERUZBVUxUX1ZBTFVFIjtzOjA6IiI7czoxODoiVVNFUl9UWVBFX1NFVFRJTkdTIjthOjA6e31zOjE2OiJXSVRIX0RFU0NSSVBUSU9OIjtzOjA6IiI7czoxMDoiU0VBUkNIQUJMRSI7czowOiIiO3M6OToiRklMVFJBQkxFIjtzOjA6IiI7czoxMjoiTVVMVElQTEVfQ05UIjtzOjE6IjUiO3M6NDoiSElOVCI7czowOiIiO3M6NjoiWE1MX0lEIjtzOjA6IiI7czo2OiJWQUxVRVMiO2E6MDp7fXM6MTY6IlNFQ1RJT05fUFJPUEVSVFkiO3M6MToiWSI7czoxMjoiU01BUlRfRklMVEVSIjtzOjE6Ik4iO3M6MTI6IkRJU1BMQVlfVFlQRSI7czowOiIiO3M6MTY6IkRJU1BMQVlfRVhQQU5ERUQiO3M6MToiTiI7czoxMToiRklMVEVSX0hJTlQiO3M6MDoiIjtzOjg6IkZFQVRVUkVTIjthOjA6e319\";s:28:\"OF_PROPERTY_n4_PROPERTY_TYPE\";s:1:\"S\";s:21:\"OF_PROPERTY_n4_ACTIVE\";s:1:\"Y\";s:23:\"OF_PROPERTY_n4_MULTIPLE\";s:0:\"\";s:26:\"OF_PROPERTY_n4_IS_REQUIRED\";s:0:\"\";s:19:\"OF_PROPERTY_n4_SORT\";s:3:\"500\";s:19:\"OF_PROPERTY_n4_CODE\";s:0:\"\";s:18:\"OF_PROPERTY_n4_BTN\";s:0:\"\";s:21:\"OFFERS_PROPERTY_COUNT\";s:1:\"5\";s:11:\"RIGHTS_MODE\";s:0:\"\";s:22:\"GROUPX000091X2X000093X\";s:1:\"R\";s:22:\"GROUPX000091X1X000093X\";s:1:\"X\";s:22:\"GROUPX000091X3X000093X\";s:0:\"\";s:22:\"GROUPX000091X4X000093X\";s:0:\"\";s:13:\"SECTIONS_NAME\";s:14:\"Разделы\";s:12:\"SECTION_NAME\";s:12:\"Раздел\";s:11:\"SECTION_ADD\";s:29:\"Добавить раздел\";s:12:\"SECTION_EDIT\";s:29:\"Изменить раздел\";s:14:\"SECTION_DELETE\";s:27:\"Удалить раздел\";s:13:\"ELEMENTS_NAME\";s:16:\"Элементы\";s:12:\"ELEMENT_NAME\";s:14:\"Элемент\";s:11:\"ELEMENT_ADD\";s:31:\"Добавить элемент\";s:12:\"ELEMENT_EDIT\";s:31:\"Изменить элемент\";s:14:\"ELEMENT_DELETE\";s:29:\"Удалить элемент\";s:64:\"FIELDSX000091XLOG_SECTION_ADDX000093XX000091XIS_REQUIREDX000093X\";s:0:\"\";s:65:\"FIELDSX000091XLOG_SECTION_EDITX000093XX000091XIS_REQUIREDX000093X\";s:0:\"\";s:67:\"FIELDSX000091XLOG_SECTION_DELETEX000093XX000091XIS_REQUIREDX000093X\";s:0:\"\";s:64:\"FIELDSX000091XLOG_ELEMENT_ADDX000093XX000091XIS_REQUIREDX000093X\";s:0:\"\";s:65:\"FIELDSX000091XLOG_ELEMENT_EDITX000093XX000091XIS_REQUIREDX000093X\";s:0:\"\";s:67:\"FIELDSX000091XLOG_ELEMENT_DELETEX000093XX000091XIS_REQUIREDX000093X\";s:0:\"\";s:5:\"apply\";s:0:\"\";s:6:\"cancel\";s:0:\"\";s:21:\"tabControl_active_tab\";s:5:\"edit2\";}',1,1796895920),
 ('27dbf584aeaf9cd2e13760e230ae2fb29','main','autosave','CAutoSave::_Restore','a:11:{s:6:\"Update\";s:1:\"Y\";s:7:\"site_id\";s:2:\"s1\";s:13:\"CONDITION_OLD\";s:0:\"\";s:9:\"CONDITION\";s:20:\"#^/blog/([\\w,-]+)?$#\";s:2:\"ID\";s:0:\"\";s:4:\"PATH\";s:16:\"/blog/detail.php\";s:4:\"RULE\";s:7:\"CODE=$1\";s:4:\"save\";s:0:\"\";s:5:\"apply\";s:0:\"\";s:6:\"cancel\";s:0:\"\";s:21:\"tabControl_active_tab\";s:5:\"edit1\";}',1,1796906251),
 ('2d957e7370c8c6ea3070ce56538d7d97f','main','autosave','CAutoSave::_Restore','a:11:{s:6:\"Update\";s:1:\"Y\";s:7:\"site_id\";s:2:\"s1\";s:13:\"CONDITION_OLD\";s:20:\"#^/blog/([\\w,-]+)?$#\";s:9:\"CONDITION\";s:13:\"#^/blog/()?)#\";s:2:\"ID\";s:0:\"\";s:4:\"PATH\";s:16:\"/blog/detail.php\";s:4:\"RULE\";s:7:\"CODE=$1\";s:4:\"save\";s:0:\"\";s:5:\"apply\";s:0:\"\";s:6:\"cancel\";s:0:\"\";s:21:\"tabControl_active_tab\";s:5:\"edit1\";}',1,1796906757),
@@ -24398,9 +24947,7 @@ CREATE TABLE `b_user` (
 LOCK TABLES `b_user` WRITE;
 /*!40000 ALTER TABLE `b_user` DISABLE KEYS */;
 INSERT INTO `b_user` VALUES
-(1,NULL,'RD_DEV_TEST','$6$woXzC5415pRRNRkx$DBisIzc50rn7qVoUa4Au.LWM777djQALujv6Yq1YgaNpg1haF8VXojs1EviVpzzE1uNAo0K7FXDaAHHpuiYur/','$6$FgBurmV8Too2K90t$TnUAx1UYPrS/6/zg5h.1fqCEaNQv2Y8GK/58J4wDHWbZXJXMeVgla.TvUxVUzglX/C1fmopVBbCjLWonH1kAo/','Y','Иван','Скоробогатов','vans281122@gmail.com','2026-12-10 17:12:35','2026-10-29 14:01:06',NULL,NULL,NULL,NULL,'',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2026-10-29 14:01:06',NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,NULL,'ru','N','N'),
-(3,NULL,'vans1414@mail.ru','$6$AS2eHyoqYYNsKDRy$oYhiVDu9Whx0uQTv9X4MeBrjKgwT6mz7KIchUIjoUdGpCIlL9JttVMBth2GbdO7B3ss0mTgr.qpLVIfS8bKwu.','$6$O2xlNU3B69R1P4PX$es0PbJU6DtqFTIy8xY.tOk8ykUxxFHtHdE71e5jY7P8CSgTaLw7neCJKDPWzC34rZpHPuzEmCT3ntFU0q0chx.','Y',NULL,NULL,'vans1414@mail.ru','2026-11-16 12:45:40','2026-11-15 14:29:51','s1',NULL,NULL,NULL,'',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2026-11-15 14:29:51',NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,NULL,'ru','N','N'),
-(4,NULL,'vans14@list.ru','$6$KR90Ei5NmfAth5f0$S1Ue9SM8eQe73f3ek94IuDzt4iJl.zqv8JW5HL8brV81RrTaHGPWCQgg7/Z4JUlWoQdTuEyDXLUqsK4sIXRSx1','$6$MNWuUgxT5hmJR1Xi$qWumdAINJBttvpur1BOq41Jd4BrUToYMJvUzYUUqAeHM7kz2uZlwinW4qtObNMWsXbdeQvqMj0QiyoL8QVJ/v1','Y',NULL,NULL,'vans14@list.ru','2026-11-15 14:34:23','2026-11-15 14:32:32','s1',NULL,NULL,NULL,'',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2026-11-15 14:32:32',NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,NULL,'ru','N','N');
+(1,'2026-12-11 13:03:05','RD_DEV_TEST','$6$woXzC5415pRRNRkx$DBisIzc50rn7qVoUa4Au.LWM777djQALujv6Yq1YgaNpg1haF8VXojs1EviVpzzE1uNAo0K7FXDaAHHpuiYur/','$6$FgBurmV8Too2K90t$TnUAx1UYPrS/6/zg5h.1fqCEaNQv2Y8GK/58J4wDHWbZXJXMeVgla.TvUxVUzglX/C1fmopVBbCjLWonH1kAo/','Y','Иван','Скоробогатов','vans281122@gmail.com','2026-12-11 16:03:43','2026-10-29 14:01:06',NULL,NULL,NULL,NULL,'',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2026-10-29 14:01:06',NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,NULL,'ru','N','N');
 /*!40000 ALTER TABLE `b_user` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -24436,15 +24983,7 @@ INSERT INTO `b_user_access` VALUES
 (3,1,'group','G3'),
 (4,1,'group','G4'),
 (5,1,'group','G2'),
-(9,1,'user','U1'),
-(14,3,'group','G3'),
-(15,3,'group','G4'),
-(16,3,'group','G2'),
-(17,3,'user','U3'),
-(18,4,'group','G3'),
-(19,4,'group','G4'),
-(20,4,'group','G2'),
-(21,4,'user','U4');
+(9,1,'user','U1');
 /*!40000 ALTER TABLE `b_user_access` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -24489,7 +25028,7 @@ CREATE TABLE `b_user_auth_action` (
   PRIMARY KEY (`ID`),
   KEY `ix_auth_action_user` (`USER_ID`,`PRIORITY`),
   KEY `ix_auth_action_date` (`ACTION_DATE`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -24498,6 +25037,9 @@ CREATE TABLE `b_user_auth_action` (
 
 LOCK TABLES `b_user_auth_action` WRITE;
 /*!40000 ALTER TABLE `b_user_auth_action` DISABLE KEYS */;
+INSERT INTO `b_user_auth_action` VALUES
+(6,4,100,'logout','2026-12-11 13:46:50',NULL),
+(7,3,100,'logout','2026-12-11 13:46:50',NULL);
 /*!40000 ALTER TABLE `b_user_auth_action` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -24676,7 +25218,7 @@ CREATE TABLE `b_user_field` (
   `SETTINGS` text DEFAULT NULL,
   PRIMARY KEY (`ID`),
   UNIQUE KEY `ux_user_type_entity` (`ENTITY_ID`,`FIELD_NAME`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -24695,7 +25237,8 @@ INSERT INTO `b_user_field` VALUES
 (7,'FORUM_MESSAGE','UF_TASK_COMMENT_TYPE','integer','UF_TASK_COMMENT_TYPE',100,'N','N','N','N','Y','N','a:0:{}'),
 (8,'HLBLOCK_1','UF_XML_ID','string','XML_ID',100,'N','Y','S','Y','Y','N','a:6:{s:4:\"SIZE\";i:16;s:4:\"ROWS\";i:1;s:6:\"REGEXP\";s:15:\"/^[0-9]{1,16}$/\";s:10:\"MIN_LENGTH\";i:0;s:10:\"MAX_LENGTH\";i:0;s:13:\"DEFAULT_VALUE\";s:0:\"\";}'),
 (9,'HLBLOCK_1','UF_NAME','string','NAME',200,'N','Y','S','Y','Y','N','a:6:{s:4:\"SIZE\";i:100;s:4:\"ROWS\";i:1;s:6:\"REGEXP\";s:0:\"\";s:10:\"MIN_LENGTH\";i:1;s:10:\"MAX_LENGTH\";i:255;s:13:\"DEFAULT_VALUE\";s:0:\"\";}'),
-(10,'PRODUCT','UF_PRODUCT_GROUP','hlblock','MARKING_CODE_GROUP',100,'N','N','S','Y','Y','N','a:5:{s:7:\"DISPLAY\";s:4:\"LIST\";s:11:\"LIST_HEIGHT\";i:1;s:10:\"HLBLOCK_ID\";i:1;s:10:\"HLFIELD_ID\";i:9;s:13:\"DEFAULT_VALUE\";s:0:\"\";}');
+(10,'PRODUCT','UF_PRODUCT_GROUP','hlblock','MARKING_CODE_GROUP',100,'N','N','S','Y','Y','N','a:5:{s:7:\"DISPLAY\";s:4:\"LIST\";s:11:\"LIST_HEIGHT\";i:1;s:10:\"HLBLOCK_ID\";i:1;s:10:\"HLFIELD_ID\";i:9;s:13:\"DEFAULT_VALUE\";s:0:\"\";}'),
+(11,'USER','UF_FAVORITES','iblock_element','',100,'Y','N','N','Y','Y','N','a:5:{s:7:\"DISPLAY\";s:2:\"UI\";s:11:\"LIST_HEIGHT\";i:1;s:9:\"IBLOCK_ID\";i:7;s:13:\"DEFAULT_VALUE\";s:0:\"\";s:13:\"ACTIVE_FILTER\";s:1:\"N\";}');
 /*!40000 ALTER TABLE `b_user_field` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -24788,7 +25331,9 @@ INSERT INTO `b_user_field_lang` VALUES
 (9,'en','Product group','Product group','Product group',NULL,NULL),
 (9,'ru','Группа товаров','Группа товаров','Группа товаров',NULL,NULL),
 (10,'en','Product group','Product group','Product group',NULL,NULL),
-(10,'ru','Группа товаров','Группа товаров','Группа товаров',NULL,NULL);
+(10,'ru','Группа товаров','Группа товаров','Группа товаров',NULL,NULL),
+(11,'en','','','','',''),
+(11,'ru','Избранное','','','','');
 /*!40000 ALTER TABLE `b_user_field_lang` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -24848,11 +25393,7 @@ LOCK TABLES `b_user_group` WRITE;
 INSERT INTO `b_user_group` VALUES
 (1,1,NULL,NULL),
 (1,3,NULL,NULL),
-(1,4,NULL,NULL),
-(3,3,NULL,NULL),
-(3,4,NULL,NULL),
-(4,3,NULL,NULL),
-(4,4,NULL,NULL);
+(1,4,NULL,NULL);
 /*!40000 ALTER TABLE `b_user_group` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -24918,9 +25459,7 @@ CREATE TABLE `b_user_index` (
 LOCK TABLES `b_user_index` WRITE;
 /*!40000 ALTER TABLE `b_user_index` DISABLE KEYS */;
 INSERT INTO `b_user_index` VALUES
-(1,'001 Иван Скоробогатов ','','001 Иван Скоробогатов inaf281122 tznvy pbz inaf281122@tznvy.pbz EQ_QRI_GRFG','Иван','Скоробогатов','','',''),
-(3,'003','','003 inaf1414 znvy inaf1414@znvy.eh','','','','',''),
-(4,'004','','004 inaf14 yvfg inaf14@yvfg.eh','','','','','');
+(1,'001 Иван Скоробогатов ','','001 Иван Скоробогатов inaf281122 tznvy pbz inaf281122@tznvy.pbz EQ_QRI_GRFG','Иван','Скоробогатов','','','');
 /*!40000 ALTER TABLE `b_user_index` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -24941,7 +25480,7 @@ CREATE TABLE `b_user_option` (
   PRIMARY KEY (`ID`),
   UNIQUE KEY `ux_user_category_name` (`USER_ID`,`CATEGORY`,`NAME`),
   KEY `ix_b_user_option_category_name` (`CATEGORY`,`NAME`)
-) ENGINE=InnoDB AUTO_INCREMENT=595 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=662 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -24954,7 +25493,7 @@ INSERT INTO `b_user_option` VALUES
 (1,0,'intranet','~gadgets_admin_index','a:1:{i:0;a:1:{s:7:\"GADGETS\";a:12:{s:28:\"ADMIN_ORDERS_GRAPH@111111111\";a:3:{s:6:\"COLUMN\";i:0;s:3:\"ROW\";i:0;s:4:\"HIDE\";s:1:\"N\";}s:22:\"ADMIN_ORDERS@111111111\";a:3:{s:6:\"COLUMN\";i:0;s:3:\"ROW\";i:1;s:4:\"HIDE\";s:1:\"N\";}s:19:\"HTML_AREA@444444444\";a:5:{s:6:\"COLUMN\";i:1;s:3:\"ROW\";i:0;s:4:\"HIDE\";s:1:\"N\";s:8:\"USERDATA\";a:1:{s:7:\"content\";s:805:\"<table class=\"bx-gadgets-info-site-table\" cellspacing=\"0\"><tr>	<td class=\"bx-gadget-gray\">Создатель сайта:</td>	<td>Группа компаний &laquo;1С-Битрикс&raquo;.</td>	<td class=\"bx-gadgets-info-site-logo\" rowspan=\"5\"><img src=\"/bitrix/components/bitrix/desktop/templates/admin/images/site_logo.png\" alt=\"\"></td></tr><tr>	<td class=\"bx-gadget-gray\">Адрес сайта:</td>	<td><a href=\"https://www.1c-bitrix.ru\">www.1c-bitrix.ru</a></td></tr><tr>	<td class=\"bx-gadget-gray\">Сайт сдан:</td>	<td>12 декабря 2010 г.</td></tr><tr>	<td class=\"bx-gadget-gray\">Ответственное лицо:</td>	<td>Иван Иванов</td></tr><tr>	<td class=\"bx-gadget-gray\">E-mail:</td>	<td><a href=\"mailto:info@1c-bitrix.ru\">info@1c-bitrix.ru</a></td></tr></table>\";}s:8:\"SETTINGS\";a:1:{s:9:\"TITLE_STD\";s:34:\"Информация о сайте\";}}s:24:\"ADMIN_SECURITY@555555555\";a:3:{s:6:\"COLUMN\";i:1;s:3:\"ROW\";i:1;s:4:\"HIDE\";s:1:\"N\";}s:25:\"ADMIN_SITESPEED@666666777\";a:3:{s:6:\"COLUMN\";i:1;s:3:\"ROW\";i:2;s:4:\"HIDE\";s:1:\"N\";}s:23:\"ADMIN_PERFMON@666666666\";a:3:{s:6:\"COLUMN\";i:1;s:3:\"ROW\";i:3;s:4:\"HIDE\";s:1:\"N\";}s:24:\"ADMIN_PRODUCTS@111111111\";a:3:{s:6:\"COLUMN\";i:1;s:3:\"ROW\";i:6;s:4:\"HIDE\";s:1:\"N\";}s:20:\"ADMIN_INFO@333333333\";a:3:{s:6:\"COLUMN\";i:1;s:3:\"ROW\";i:7;s:4:\"HIDE\";s:1:\"N\";}s:25:\"ADMIN_CHECKLIST@777888999\";a:3:{s:6:\"COLUMN\";i:1;s:3:\"ROW\";i:8;s:4:\"HIDE\";s:1:\"N\";}s:19:\"RSSREADER@777777777\";a:4:{s:6:\"COLUMN\";i:1;s:3:\"ROW\";i:9;s:4:\"HIDE\";s:1:\"N\";s:8:\"SETTINGS\";a:3:{s:9:\"TITLE_STD\";s:33:\"Новости 1С-Битрикс\";s:3:\"CNT\";i:10;s:7:\"RSS_URL\";s:45:\"https://www.1c-bitrix.ru/about/life/news/rss/\";}}s:23:\"ADMIN_MARKETPALCE@22549\";a:3:{s:6:\"COLUMN\";i:1;s:3:\"ROW\";i:4;s:4:\"HIDE\";s:1:\"N\";}s:22:\"ADMIN_MOBILESHOP@13391\";a:3:{s:6:\"COLUMN\";i:1;s:3:\"ROW\";i:5;s:4:\"HIDE\";s:1:\"N\";}}}}','Y'),
 (2,1,'favorite','favorite_menu','a:1:{s:5:\"stick\";s:1:\"N\";}','N'),
 (3,1,'admin_panel','settings','a:2:{s:4:\"edit\";s:3:\"off\";s:9:\"collapsed\";s:2:\"on\";}','N'),
-(6,1,'admin_menu','pos','a:1:{s:8:\"sections\";s:308:\"menu_fileman,menu_iblock_/catalog,menu_system,menu_site,menu_iblock_/Katalog,menu_iblock,iblock_import,menu_iblock_/Katalog/6,menu_sale_settings,menu_catalog_prices,iblock_admin,menu_iblock_%2FKatalog%2F7,menu_users,menu_iblock_/Napolnenie,urlrewrite,menu_seo,menu_iblock_/Statica,menu_iblock_%2FStatica%2F10\";}','N'),
+(6,1,'admin_menu','pos','a:1:{s:8:\"sections\";s:376:\"menu_fileman,menu_iblock_/catalog,menu_system,menu_site,menu_iblock_/Katalog,menu_iblock,iblock_import,menu_iblock_/Katalog/6,menu_sale_settings,menu_catalog_prices,iblock_admin,menu_iblock_%2FKatalog%2F7,menu_users,menu_iblock_/Napolnenie,urlrewrite,menu_seo,menu_iblock_/Statica,menu_iblock_%2FStatica%2F10,menu_templates,menu_module_settings,menu_search,menu_sale_discounts\";}','N'),
 (12,1,'main.ui.filter','tbl_iblock_admin_46f22f2a56ddd091f4b2b2c35c5ca989','a:6:{s:14:\"use_pin_preset\";b:1;s:15:\"deleted_presets\";a:0:{}s:15:\"default_presets\";a:0:{}s:7:\"default\";s:14:\"default_filter\";s:6:\"filter\";s:14:\"default_filter\";s:7:\"filters\";a:0:{}}','N'),
 (13,1,'main.interface.grid','tbl_iblock_admin_46f22f2a56ddd091f4b2b2c35c5ca989','a:3:{s:5:\"views\";a:1:{s:7:\"default\";a:3:{s:7:\"columns\";s:0:\"\";s:13:\"columns_sizes\";a:3:{s:6:\"expand\";i:1;s:7:\"columns\";a:0:{}s:7:\"resized\";a:0:{}}s:15:\"sticked_columns\";a:0:{}}}s:7:\"filters\";a:0:{}s:12:\"current_view\";s:7:\"default\";}','N'),
 (14,1,'main.ui.filter','tbl_iblock_property_admin_1','a:6:{s:14:\"use_pin_preset\";b:1;s:15:\"deleted_presets\";a:0:{}s:15:\"default_presets\";a:0:{}s:7:\"default\";s:14:\"default_filter\";s:6:\"filter\";s:14:\"default_filter\";s:7:\"filters\";a:0:{}}','N'),
@@ -25015,7 +25554,15 @@ INSERT INTO `b_user_option` VALUES
 (590,1,'main.ui.filter','tbl_iblock_element_c51a522ce3374f7190d200e56de5a51f','a:6:{s:14:\"use_pin_preset\";b:1;s:15:\"deleted_presets\";a:0:{}s:15:\"default_presets\";a:0:{}s:7:\"default\";s:14:\"default_filter\";s:6:\"filter\";s:14:\"default_filter\";s:7:\"filters\";a:1:{s:14:\"default_filter\";a:0:{}}}','N'),
 (592,1,'main.interface.grid','tbl_iblock_element_c51a522ce3374f7190d200e56de5a51f','a:3:{s:5:\"views\";a:1:{s:7:\"default\";a:3:{s:7:\"columns\";s:0:\"\";s:13:\"columns_sizes\";a:3:{s:6:\"expand\";i:1;s:7:\"columns\";a:0:{}s:7:\"resized\";a:0:{}}s:15:\"sticked_columns\";a:0:{}}}s:7:\"filters\";a:0:{}s:12:\"current_view\";s:7:\"default\";}','N'),
 (593,1,'main.ui.filter','tbl_iblock_874370688f9377528ded0be06971c6db','a:6:{s:14:\"use_pin_preset\";b:1;s:15:\"deleted_presets\";a:0:{}s:15:\"default_presets\";a:0:{}s:7:\"default\";s:14:\"default_filter\";s:6:\"filter\";s:14:\"default_filter\";s:7:\"filters\";a:0:{}}','N'),
-(594,1,'main.interface.grid','tbl_iblock_874370688f9377528ded0be06971c6db','a:3:{s:5:\"views\";a:1:{s:7:\"default\";a:3:{s:7:\"columns\";s:0:\"\";s:13:\"columns_sizes\";a:3:{s:6:\"expand\";i:1;s:7:\"columns\";a:0:{}s:7:\"resized\";a:0:{}}s:15:\"sticked_columns\";a:0:{}}}s:7:\"filters\";a:0:{}s:12:\"current_view\";s:7:\"default\";}','N');
+(594,1,'main.interface.grid','tbl_iblock_874370688f9377528ded0be06971c6db','a:3:{s:5:\"views\";a:1:{s:7:\"default\";a:3:{s:7:\"columns\";s:0:\"\";s:13:\"columns_sizes\";a:3:{s:6:\"expand\";i:1;s:7:\"columns\";a:0:{}s:7:\"resized\";a:0:{}}s:15:\"sticked_columns\";a:0:{}}}s:7:\"filters\";a:0:{}s:12:\"current_view\";s:7:\"default\";}','N'),
+(601,1,'main.ui.filter','tbl_iblock_element_12562accd1477ec6cbbfe601ea408dbd','a:6:{s:14:\"use_pin_preset\";b:1;s:15:\"deleted_presets\";a:0:{}s:15:\"default_presets\";a:0:{}s:7:\"default\";s:14:\"default_filter\";s:6:\"filter\";s:14:\"default_filter\";s:7:\"filters\";a:1:{s:14:\"default_filter\";a:0:{}}}','N'),
+(603,1,'main.interface.grid','tbl_iblock_element_12562accd1477ec6cbbfe601ea408dbd','a:3:{s:5:\"views\";a:1:{s:7:\"default\";a:3:{s:7:\"columns\";s:0:\"\";s:13:\"columns_sizes\";a:3:{s:6:\"expand\";i:1;s:7:\"columns\";a:0:{}s:7:\"resized\";a:0:{}}s:15:\"sticked_columns\";a:0:{}}}s:7:\"filters\";a:0:{}s:12:\"current_view\";s:7:\"default\";}','N'),
+(606,1,'main.ui.filter','tbl_iblock_section_12562accd1477ec6cbbfe601ea408dbd','a:6:{s:14:\"use_pin_preset\";b:1;s:15:\"deleted_presets\";a:0:{}s:15:\"default_presets\";a:0:{}s:7:\"default\";s:14:\"default_filter\";s:6:\"filter\";s:14:\"default_filter\";s:7:\"filters\";a:1:{s:10:\"tmp_filter\";a:2:{s:6:\"fields\";a:1:{s:10:\"SECTION_ID\";s:1:\"0\";}s:11:\"filter_rows\";s:10:\"SECTION_ID\";}}}','N'),
+(609,1,'main.interface.grid','tbl_iblock_section_12562accd1477ec6cbbfe601ea408dbd','a:3:{s:5:\"views\";a:1:{s:7:\"default\";a:3:{s:7:\"columns\";s:0:\"\";s:13:\"columns_sizes\";a:3:{s:6:\"expand\";i:1;s:7:\"columns\";a:0:{}s:7:\"resized\";a:0:{}}s:15:\"sticked_columns\";a:0:{}}}s:7:\"filters\";a:0:{}s:12:\"current_view\";s:7:\"default\";}','N'),
+(623,1,'main.ui.filter','tbl_iblock_section_c51a522ce3374f7190d200e56de5a51f','a:6:{s:14:\"use_pin_preset\";b:1;s:15:\"deleted_presets\";a:0:{}s:15:\"default_presets\";a:0:{}s:7:\"default\";s:14:\"default_filter\";s:6:\"filter\";s:14:\"default_filter\";s:7:\"filters\";a:1:{s:10:\"tmp_filter\";a:2:{s:6:\"fields\";a:1:{s:10:\"SECTION_ID\";s:1:\"0\";}s:11:\"filter_rows\";s:10:\"SECTION_ID\";}}}','N'),
+(626,1,'main.interface.grid','tbl_iblock_section_c51a522ce3374f7190d200e56de5a51f','a:3:{s:5:\"views\";a:1:{s:7:\"default\";a:3:{s:7:\"columns\";s:0:\"\";s:13:\"columns_sizes\";a:3:{s:6:\"expand\";i:1;s:7:\"columns\";a:0:{}s:7:\"resized\";a:0:{}}s:15:\"sticked_columns\";a:0:{}}}s:7:\"filters\";a:0:{}s:12:\"current_view\";s:7:\"default\";}','N'),
+(660,1,'main.ui.filter','tbl_sale_discount','a:6:{s:14:\"use_pin_preset\";b:1;s:15:\"deleted_presets\";a:0:{}s:15:\"default_presets\";a:0:{}s:7:\"default\";s:14:\"default_filter\";s:6:\"filter\";s:14:\"default_filter\";s:7:\"filters\";a:0:{}}','N'),
+(661,1,'main.interface.grid','tbl_sale_discount','a:3:{s:5:\"views\";a:1:{s:7:\"default\";a:3:{s:7:\"columns\";s:0:\"\";s:13:\"columns_sizes\";a:3:{s:6:\"expand\";i:1;s:7:\"columns\";a:0:{}s:7:\"resized\";a:0:{}}s:15:\"sticked_columns\";a:0:{}}}s:7:\"filters\";a:0:{}s:12:\"current_view\";s:7:\"default\";}','N');
 /*!40000 ALTER TABLE `b_user_option` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -25043,9 +25590,7 @@ CREATE TABLE `b_user_password` (
 LOCK TABLES `b_user_password` WRITE;
 /*!40000 ALTER TABLE `b_user_password` DISABLE KEYS */;
 INSERT INTO `b_user_password` VALUES
-(1,1,'$6$woXzC5415pRRNRkx$DBisIzc50rn7qVoUa4Au.LWM777djQALujv6Yq1YgaNpg1haF8VXojs1EviVpzzE1uNAo0K7FXDaAHHpuiYur/','2026-10-29 12:01:06'),
-(3,3,'$6$AS2eHyoqYYNsKDRy$oYhiVDu9Whx0uQTv9X4MeBrjKgwT6mz7KIchUIjoUdGpCIlL9JttVMBth2GbdO7B3ss0mTgr.qpLVIfS8bKwu.','2026-11-15 12:29:51'),
-(4,4,'$6$KR90Ei5NmfAth5f0$S1Ue9SM8eQe73f3ek94IuDzt4iJl.zqv8JW5HL8brV81RrTaHGPWCQgg7/Z4JUlWoQdTuEyDXLUqsK4sIXRSx1','2026-11-15 12:32:32');
+(1,1,'$6$woXzC5415pRRNRkx$DBisIzc50rn7qVoUa4Au.LWM777djQALujv6Yq1YgaNpg1haF8VXojs1EviVpzzE1uNAo0K7FXDaAHHpuiYur/','2026-10-29 12:01:06');
 /*!40000 ALTER TABLE `b_user_password` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -25176,7 +25721,7 @@ CREATE TABLE `b_user_stored_auth` (
   `IP_ADDR` int(10) unsigned NOT NULL,
   PRIMARY KEY (`ID`),
   KEY `ux_user_hash` (`USER_ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=44 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=49 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -25187,42 +25732,16 @@ LOCK TABLES `b_user_stored_auth` WRITE;
 /*!40000 ALTER TABLE `b_user_stored_auth` DISABLE KEYS */;
 INSERT INTO `b_user_stored_auth` VALUES
 (4,1,'2026-10-30 13:06:45','2026-11-15 12:27:03','XlM8wMzTPnjZREinRFZ9kUSabEIkh4rA','N',0),
-(8,3,'2026-11-15 12:29:56','2026-11-15 12:29:56','dF1mWlAPhzdzyt43R2VbZjmYTmX0wKB8','N',0),
-(9,3,'2026-11-15 12:29:58','2026-11-15 12:29:58','CGlKSLiW6J2m6uyV6H8BG3ITIrDS4jZe','N',0),
-(10,3,'2026-11-15 12:31:06','2026-11-15 12:31:06','b6CvXI032icT5E6JLFwrZILv6cE2KYGV','N',0),
-(11,3,'2026-11-15 12:31:09','2026-11-15 12:31:09','oIK3uPCIa6UoDnxNx9wbMdJ0xPDvlMLQ','N',0),
-(12,3,'2026-11-15 12:31:10','2026-11-15 12:31:10','XAsHN6SBU2ILivZvlfR9izgk8jaxOu55','N',0),
-(13,3,'2026-11-15 12:31:10','2026-11-15 12:31:10','EBdPsG0kffV0703ymVmKCrtk0aMwm6dW','N',0),
-(14,3,'2026-11-15 12:31:11','2026-11-15 12:31:11','ipqeuKqkJ62sA6FqQrwH2ZpKibdaZbTf','N',0),
-(15,3,'2026-11-15 12:31:11','2026-11-15 12:31:11','997Mz9vUJnsqFfrEaot7qlPp6ml1xp9Y','N',0),
-(16,3,'2026-11-15 12:31:11','2026-11-15 12:31:11','lCwD35gEap6350qKYX0daa7iJnDvr7Wp','N',0),
-(17,3,'2026-11-15 12:31:13','2026-11-15 12:31:13','ATIbEIbJRKtyFo91XeHDBcBvoqA6TYjR','N',0),
-(18,3,'2026-11-15 12:31:13','2026-11-15 12:31:13','o14yUIEbqFa9Fz23R4eU1oiiBThCAWsq','N',0),
-(19,3,'2026-11-15 12:31:14','2026-11-15 12:31:14','vhb7qCXs3ya3Z0SoZnQus22qBhGjICyf','N',0),
-(20,3,'2026-11-15 12:32:13','2026-11-15 12:32:13','WZ3qxkg61TAN3DlJsvjIXhDmFNtq7n4S','N',0),
-(21,3,'2026-11-15 12:32:14','2026-11-15 12:32:14','P7SsBqwZMVXpXCTpwK6jURzWQy6VMvjj','N',0),
-(22,3,'2026-11-15 12:32:15','2026-11-15 12:32:15','U81u7QcS65JKnYrNTyP3vB1LCXL4kRTj','N',0),
-(23,3,'2026-11-15 12:32:17','2026-11-15 12:32:17','VmsLd4meBl0aabmYoQGRo3416zq3KZWX','N',0),
-(24,3,'2026-11-15 12:32:17','2026-11-15 12:32:17','MBz3JIJdClwCIHzcDo8n8usl0oBCmBC5','N',0),
-(25,3,'2026-11-15 12:32:41','2026-11-15 12:32:41','bmpv1EalBLRbbIKiMQm1pQdhnlGNM8QP','N',0),
-(26,3,'2026-11-15 12:32:43','2026-11-15 12:32:43','HXD0ysRHFj3Vvghx9XEbboFHK4Z4bD5n','N',0),
-(27,3,'2026-11-15 12:32:43','2026-11-15 12:32:43','ly1zd7sJ8uSk0TzC7rbB5qOE0Cp1vPxo','N',0),
-(28,3,'2026-11-15 12:32:45','2026-11-15 12:32:45','be0oWPkmOt16PuDFsGKLmhPkWHx3xwyL','N',0),
-(29,3,'2026-11-15 12:32:45','2026-11-15 12:32:45','1rXNqRFKVE9UxKaEXf9eavY9qKv19xiN','N',0),
-(30,4,'2026-11-15 12:33:00','2026-11-15 12:33:00','3HzUndbEWGg3oZoAjZWXn7dEErQT381K','N',0),
-(31,3,'2026-11-15 12:33:05','2026-11-15 12:33:05','2VVCF0eXGRjjns2opYYiTPRTSe3qHOXd','N',0),
-(32,3,'2026-11-15 12:33:06','2026-11-15 12:33:06','TrmLhLUd6EhYICjMdP5J7UKhIMg0d3lC','N',0),
-(33,4,'2026-11-15 12:34:23','2026-11-15 12:34:23','0OalLiXOhRv3qjJHVkJOjstxcsnnT22M','N',0),
-(34,3,'2026-11-15 12:34:33','2026-11-15 12:34:33','4EGxjVm2kMfqVKiHPbFWfEIjNxZc38CF','N',0),
 (35,1,'2026-11-15 12:35:54','2026-12-09 09:16:12','Lh0pTKBkwk6PB455oJKkNBsymFFX3orI','N',0),
-(36,3,'2026-11-16 10:08:54','2026-11-16 10:08:54','3aG5AgXUsKz2FNyI1Vmi6bZgmHN5ScIu','N',0),
-(37,3,'2026-11-16 10:14:22','2026-11-16 10:14:22','lZCDHgCgbT7XZowW6V50FACCzd2xoihU','N',0),
 (38,1,'2026-11-16 10:17:11','2026-11-16 10:17:11','BYnXYKLfCfB817E56TtD1uqaSbcbGvgK','N',0),
 (39,1,'2026-11-16 10:42:33','2026-11-16 10:42:33','mhlrocQYkYT8E7WNVz7tp5XBw6gwYQ7G','N',0),
 (40,1,'2026-11-16 10:45:28','2026-11-16 10:45:28','Ex0qdzPlRx5tmifCGpxnc0V3aNvQI6R5','N',0),
-(41,3,'2026-11-16 10:45:40','2026-11-16 10:45:40','4fBsURfc6G2aqzgacN7rl0kw18EJvTHb','N',0),
-(42,1,'2026-12-06 13:34:02','2026-12-10 15:12:35','ndaqFFwkbnxRM7gLL7SiaO7Od0uP2pAa','N',0),
-(43,1,'2026-12-10 12:11:19','2026-12-10 12:11:19','PnSXNw78WQxUKm00seaPGS2UAQqSER2h','N',0);
+(43,1,'2026-12-10 12:11:19','2026-12-11 11:00:36','PnSXNw78WQxUKm00seaPGS2UAQqSER2h','N',0),
+(44,1,'2026-12-11 13:28:27','2026-12-11 13:28:27','EPicK3zrMHZaPYf1bPYAFBF3rfWfYJb5','N',0),
+(45,1,'2026-12-11 13:29:51','2026-12-11 13:29:51','VL3FJjFfwpnQt2CmzfBG9pcY3YiVFcHF','N',0),
+(46,1,'2026-12-11 13:35:51','2026-12-11 13:35:51','va93zQpucwD7K4jXaT1IdQakjrydpF6q','N',0),
+(47,1,'2026-12-11 13:59:39','2026-12-11 13:59:39','T2Ew9TboNV94aNVI9Q55hXFHcFQSsptZ','N',0),
+(48,1,'2026-12-11 14:03:43','2026-12-11 14:03:43','IzAXNlnjSg18WVdw6lWLGnc5KL3feKNA','N',0);
 /*!40000 ALTER TABLE `b_user_stored_auth` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -25347,6 +25866,36 @@ LOCK TABLES `b_utm_product` WRITE;
 UNLOCK TABLES;
 
 --
+-- Table structure for table `b_utm_user`
+--
+
+DROP TABLE IF EXISTS `b_utm_user`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `b_utm_user` (
+  `ID` int(11) NOT NULL AUTO_INCREMENT,
+  `VALUE_ID` int(11) NOT NULL,
+  `FIELD_ID` int(11) NOT NULL,
+  `VALUE` text DEFAULT NULL,
+  `VALUE_INT` int(11) DEFAULT NULL,
+  `VALUE_DOUBLE` double DEFAULT NULL,
+  `VALUE_DATE` datetime DEFAULT NULL,
+  PRIMARY KEY (`ID`),
+  KEY `ix_utm_user_2` (`VALUE_ID`),
+  KEY `ix_utm_user_4` (`FIELD_ID`,`VALUE_ID`,`VALUE_INT`)
+) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `b_utm_user`
+--
+
+LOCK TABLES `b_utm_user` WRITE;
+/*!40000 ALTER TABLE `b_utm_user` DISABLE KEYS */;
+/*!40000 ALTER TABLE `b_utm_user` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `b_uts_blog_comment`
 --
 
@@ -25440,6 +25989,31 @@ CREATE TABLE `b_uts_product` (
 LOCK TABLES `b_uts_product` WRITE;
 /*!40000 ALTER TABLE `b_uts_product` DISABLE KEYS */;
 /*!40000 ALTER TABLE `b_uts_product` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `b_uts_user`
+--
+
+DROP TABLE IF EXISTS `b_uts_user`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `b_uts_user` (
+  `VALUE_ID` int(11) NOT NULL,
+  `UF_FAVORITES` text DEFAULT NULL,
+  PRIMARY KEY (`VALUE_ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `b_uts_user`
+--
+
+LOCK TABLES `b_uts_user` WRITE;
+/*!40000 ALTER TABLE `b_uts_user` DISABLE KEYS */;
+INSERT INTO `b_uts_user` VALUES
+(1,'a:0:{}');
+/*!40000 ALTER TABLE `b_uts_user` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -25832,4 +26406,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-10 17:37:50
+-- Dump completed on 2026-12-11 16:05:17

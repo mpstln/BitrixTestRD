@@ -57,8 +57,9 @@ $items = CIBlockElement::GetList(
 $products = [];
 
 while ($ob = $items->GetNext()) {
-    $priceData = CPrice::GetBasePrice($ob['ID']);
-    $priceNum = $priceData['PRICE'] ?? 0;
+    global $USER;
+    $arPrice = CCatalogProduct::GetOptimalPrice($ob['ID'], 1, $USER->GetUserGroupArray());
+    $priceNum = $arPrice['RESULT_PRICE']['DISCOUNT_PRICE'] ?? 0;
 
     $products[] = [
         'id' => $ob['ID'],

@@ -44,7 +44,7 @@ if (!empty($favIds)) {
     );
 
     while ($ob = $res->GetNext()) {
-        $priceData = CPrice::GetBasePrice($ob['ID']);
+        $arPrice = CCatalogProduct::GetOptimalPrice($ob['ID'], 1, $USER->GetUserGroupArray());
         $hex = trim($ob['PROPERTY_HEX_VALUE'] ?? '#FFFFFF');
         if ($hex !== '' && $hex[0] !== '#') {
             $hex = '#' . $hex;
@@ -55,7 +55,7 @@ if (!empty($favIds)) {
             'name'            => $ob['NAME'],
             'title'           => $ob['NAME'],
             'description'     => $ob['PREVIEW_TEXT'] ?? '',
-            'price'           => number_format($priceData['PRICE'] ?? 0, 0, '', ' '),
+            'price'           => number_format($arPrice['RESULT_PRICE']['DISCOUNT_PRICE'] ?? 0, 0, '', ' '),
             'color_indicator' => $hex,
             'image'           => $ob['PREVIEW_PICTURE'] ? CFile::GetPath($ob['PREVIEW_PICTURE']) : '/bitrix/templates/dev_test/assets/images/no-image.png',
         ];

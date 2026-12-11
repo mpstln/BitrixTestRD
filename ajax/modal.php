@@ -24,12 +24,13 @@ if (!empty($productId) && CModule::IncludeModule('iblock')) {
         $hex = trim($ob['PROPERTY_HEX_VALUE'] ?? '');
         if ($hex === '') {$hex = '#FFFFFF';} 
         elseif ($hex[0] !== '#') {$hex = '#' . $hex;}
-        $priceData = CPrice::GetBasePrice($ob['ID']);
-                $arProduct = [
+        global $USER;
+        $arPrice = CCatalogProduct::GetOptimalPrice($ob['ID'], 1, $USER->GetUserGroupArray());
+        $arProduct = [
             "name"        => $ob['NAME'],
             "article"     => $ob['PROPERTY_ART_VALUE'] ?? '',
             "description" => $ob['PREVIEW_TEXT'] ?? '',
-            "price"       => number_format($priceData['PRICE'] ?? 0, 0, '', ' '),
+            "price" => number_format($arPrice['RESULT_PRICE']['DISCOUNT_PRICE'] ?? 0, 0, '', ' '),
             "color"       => $ob['PROPERTY_COLOR_VALUE'] ?? '',
             "color_hex"   => $hex,
             "height"      => $ob['PROPERTY_HEIGHT_VALUE'] ?? '',

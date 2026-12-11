@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             "CONFIRM_PASSWORD"  => $confirmPassword,
             "LID"               => SITE_ID,
             "ACTIVE"            => "Y",
-            "GROUP_ID"          => array(2),
+            "GROUP_ID"          => array(2, 5),
         ];
 
         $userId = $USER->Add($userFields);

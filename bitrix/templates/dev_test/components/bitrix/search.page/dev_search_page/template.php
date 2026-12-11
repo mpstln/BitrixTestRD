@@ -39,7 +39,9 @@ while ($sec = $secRes->GetNext()) {
         $el = CIBlockElement::GetList([], ['IBLOCK_ID' => 7, 'ID' => $arItem['ITEM_ID'], 'ACTIVE' => 'Y'], false, false, ['ID', 'IBLOCK_SECTION_ID', 'NAME', 'PREVIEW_TEXT', 'PREVIEW_PICTURE', 'PROPERTY_HEX'])->GetNext();
         if (!$el) continue;
         $priceData = CPrice::GetBasePrice($el['ID']);
-        $price = number_format($priceData['PRICE'] ?? 0, 0, '', ' ');
+        global $USER;
+        $arPrice = CCatalogProduct::GetOptimalPrice($el['ID'], 1, $USER->GetUserGroupArray());
+        $price = number_format($arPrice['RESULT_PRICE']['DISCOUNT_PRICE'] ?? 0, 0, '', ' ');
         $img = $el['PREVIEW_PICTURE'] ? CFile::GetPath($el['PREVIEW_PICTURE']) : (SITE_TEMPLATE_PATH . '/assets/images/no-image.png');
         $hex = trim($el['PROPERTY_HEX_VALUE'] ?? '#FFFFFF');
         if ($hex !== '' && $hex[0] !== '#') $hex = '#' . $hex;

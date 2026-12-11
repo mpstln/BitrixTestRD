@@ -45,8 +45,9 @@ foreach($arCategoryData as $catKey => $catInfo) {
     );
 
     while($ob = $items->GetNext()) {
-        $priceData = CPrice::GetBasePrice($ob['ID']);
-        $priceNum = $priceData['PRICE'] ?? 0;
+        global $USER;
+        $arPrice = CCatalogProduct::GetOptimalPrice($ob['ID'], 1, $USER->GetUserGroupArray());
+        $priceNum = $arPrice['RESULT_PRICE']['DISCOUNT_PRICE'] ?? 0;
 
         // min/max цена категории
         if ($arCategoryData[$catKey]['min_price'] === null || $priceNum < $arCategoryData[$catKey]['min_price']) {
