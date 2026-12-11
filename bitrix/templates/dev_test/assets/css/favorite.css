@@ -254,3 +254,25 @@
         font-size: 0.813rem;
     }
 }
+
+.favorite-item__footer {
+    align-items: center;
+}
+
+.favorite-item__cart-btn {
+    padding: 8px 18px;
+    border: 2px solid var(--color-lime);
+    border-radius: 50px;
+    background-color: rgba(235, 227, 255, 0.19);
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-white);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.favorite-item__cart-btn:hover {
+    background-color: var(--color-lime);
+    color: var(--color-lavender);
+}

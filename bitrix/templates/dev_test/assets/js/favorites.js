@@ -1,3 +1,4 @@
+import { addToCart } from "./cart.js";
 // Массив для хранения избранных товаров
 export let favoriteItems = [];
 // Загрузка избранного с сервера
@@ -54,6 +55,7 @@ export function addToFavorites(product) {
                 ${priceWithoutCurrency}
                 <span class="currency favorite-item__currency">₽</span>
               </p>
+              <button type="button" class="favorite-item__cart-btn">В корзину</button>
             </div>
           </div>
         </div>
@@ -66,6 +68,13 @@ export function addToFavorites(product) {
         `.favorite-item[data-name="${product.name}"] .favorite-item__favorite-btn`
       );
       removeButton.addEventListener("click", () => removeFromFavorites(product.name));
+
+      const cartButton = favoritesList.querySelector(`.favorite-item[data-name="${product.name}"] .favorite-item__cart-btn`);
+      cartButton.addEventListener("click", () => {
+        addToCart(product);
+        removeFromFavorites(product.name);
+        document.querySelector('.header__link img[alt="Корзина"]')?.click();
+      });
     }
 
     // Проверяем состояние избранного (пустое или нет)
