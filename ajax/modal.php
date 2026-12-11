@@ -50,7 +50,7 @@ if (!empty($productId) && CModule::IncludeModule('iblock')) {
           <h3 class="product-modal__article">Арт. <?= $arProduct['article'] ?></h3>
           <div class="product-modal__color-name">
             <span class="product-modal__color-label">ЦВЕТ:</span>
-            <div class="product-modal__color-indicator"><span><?= $arProduct['color'] ?></span></div>
+            <div class="product-modal__color-indicator" style="background-color: <?= $arProduct['color_hex'] ?>;"><span><?= $arProduct['color'] ?></span></div>
           </div>
         </div>
         <div class="product-modal__header-right">

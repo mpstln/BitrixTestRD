@@ -1,5 +1,5 @@
 import { checkCartEmptyState } from "./cart.js";
-import { checkFavoritesEmptyState } from "./favorites.js";
+import { checkFavoritesEmptyState, loadFavorites } from "./favorites.js";
 
 export function initializeHeader() {
   // Получаем элементы модальных окон
@@ -78,7 +78,14 @@ export function initializeHeader() {
   if (cartButton) cartButton.addEventListener("click", () => openModal(cartModal));
 
   const favoritesButton = document.querySelector('.header__link img[alt="Избранное"]');
-  if (favoritesButton) favoritesButton.addEventListener("click", () => openModal(favoritesModal));
+  if (favoritesButton) {
+    favoritesButton.addEventListener("click", (e) => {
+      e.preventDefault();
+      loadFavorites((res) => {
+        openModal(res && res.auth ? favoritesModal : loginModal);
+      });
+    });
+  }
 
   const profileButton = document.querySelector('.header__link img[alt="Вход"]');
   if (profileButton) profileButton.addEventListener("click", () => openModal(loginModal));

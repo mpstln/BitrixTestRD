@@ -1,7 +1,8 @@
 import { addToCart } from "./cart.js";
-import { addToFavorites, removeFromFavorites, favoriteItems } from "./favorites.js";
+import { favoriteItems, loadFavorites } from "./favorites.js";
 
 export function initializeProducts() {
+  loadFavorites();
   const categoriesItems = document.querySelectorAll(".categories__item");
   const productsSection = document.getElementById("products-section");
   const loadMoreButton = document.getElementById("load-more");
@@ -335,29 +336,28 @@ export function initializeProducts() {
     // Обработчик кнопки добавления в избранное
     const favoriteButton = productModal.querySelector(".product-modal__favorite");
     if (favoriteButton) {
-      // Проверяем, добавлен ли продукт в избранное
-      const isFavorited = favoriteItems.some((item) => item.id === product.id);
-      if (isFavorited) {
-        favoriteButton.classList.add("favorited");
-      } else {
-        favoriteButton.classList.remove("favorited");
-      }
+      const isFavorited = favoriteItems.some((item) => String(item.id) === String(product.id));
+      favoriteButton.classList.toggle("favorited", isFavorited);
 
-      // Удаляем существующие обработчики, чтобы избежать дублирования
       favoriteButton.replaceWith(favoriteButton.cloneNode(true));
       const newFavoriteButton = productModal.querySelector(".product-modal__favorite");
 
-      // Добавляем или удаляем продукт из избранного
       newFavoriteButton.addEventListener("click", () => {
-        if (newFavoriteButton.classList.contains("favorited")) {
-          // Удаляем из избранного
-          removeFromFavorites(product.id);
-          newFavoriteButton.classList.remove("favorited");
-        } else {
-          // Добавляем в избранное
-          addToFavorites(product);
-          newFavoriteButton.classList.add("favorited");
-        }
+        $.post("/ajax/favorites.php", { action: "toggle", id: product.id }, (res) => {
+          if (res && res.auth) {
+            loadFavorites();
+            const added = res.ids.map(String).includes(String(product.id));
+            newFavoriteButton.classList.toggle("favorited", added);
+          } else {
+            closeProductModal();
+            document.querySelector(".modal-wrapper")?.classList.add("modal-wrapper--active");
+            const loginModal = document.getElementById("modal-login");
+            if (loginModal) {
+              loginModal.classList.remove("modal--hidden");
+              loginModal.classList.add("modal--show");
+            }
+          }
+        }, "json");
       });
     }
   }

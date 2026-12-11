@@ -1,5 +1,18 @@
 // Массив для хранения избранных товаров
 export let favoriteItems = [];
+// Загрузка избранного с сервера
+export function loadFavorites(callback) {
+  $.post("/ajax/favorites.php", { action: "list" }, (res) => {
+    if (res && res.auth) {
+      favoriteItems = [];
+      const list = document.querySelector("#modal-favorites .favorites__list");
+      if (list) list.innerHTML = "";
+      res.items.forEach((item) => addToFavorites(item));
+      checkFavoritesEmptyState();
+    }
+    if (callback) callback(res);
+  }, "json");
+}
 
 // Функция для добавления товара в избранное
 export function addToFavorites(product) {
@@ -32,7 +45,6 @@ export function addToFavorites(product) {
                   <div class="favorite-item__color-indicator" style="background-color: ${product.color_indicator};"></div>
                   <p class="favorite-item__name">${product.title}</p>
                 </div>
-                <p class="favorite-item__type">${product.description}</p>
               </div>
               <button class="favorite-item__favorite-btn"></button>
             </div>
@@ -64,6 +76,10 @@ export function addToFavorites(product) {
 // Функция для удаления товара из избранного
 export function removeFromFavorites(productName) {
   // Удаляем товар из массива избранных товаров
+  const target = favoriteItems.find((item) => item.name === productName);
+  if (target && target.id) {
+    $.post("/ajax/favorites.php", { action: "remove", id: target.id });
+  }
   favoriteItems = favoriteItems.filter((item) => item.name !== productName);
 
   // Удаляем товар из DOM
