@@ -1,0 +1,10 @@
+.git
+.gitignore
+repomix*
+*.bat
+*.sql
+bitrix/cache/*
+bitrix/managed_cache/*
+bitrix/stack_cache/*
+bitrix/backup/*
+test

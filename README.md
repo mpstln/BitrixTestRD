@@ -1,5 +1,29 @@
 # Тестовое задание --- WEB-разработчик (PHP, Битрикс)
 
+## Запуск проекта через Docker
+
+Docker-образ проекта опубликован в GitHub Container Registry:  
+**Пакет:** `ghcr.io/mpstln/elfen-lied-web:latest`  
+**Страница пакета:** `https://github.com/mpstln/BitrixTestRD/pkgs/container/elfen-lied-web`
+
+1. Убедитесь, что на компьютере установлен и запущен **Docker Desktop**.
+
+2. Скачайте образ контейнера:
+
+   ```bash
+   docker pull ghcr.io/mpstln/elfen-lied-web:latest
+   ```
+
+3. Запустите связку веб-сервера и базы данных из папки с `docker-compose.yml` и `.sql`-дампом:
+
+   ```bash
+   docker compose up -d
+   ```
+
+4. Откройте сайт:
+   - Публичная часть: `http://localhost:8080`
+   - Панель администратора: `http://localhost:8080/bitrix/`
+
 ## 1. Общие требования
 
 - [x] Использовать редакцию Bitrix «Малый бизнес».
