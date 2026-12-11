@@ -21,6 +21,9 @@ if (!empty($productId) && CModule::IncludeModule('iblock')) {
     ]);
 
     if ($ob = $res->GetNext()) {
+        $hex = trim($ob['PROPERTY_HEX_VALUE'] ?? '');
+        if ($hex === '') {$hex = '#FFFFFF';} 
+        elseif ($hex[0] !== '#') {$hex = '#' . $hex;}
         $priceData = CPrice::GetBasePrice($ob['ID']);
                 $arProduct = [
             "name"        => $ob['NAME'],
@@ -28,7 +31,7 @@ if (!empty($productId) && CModule::IncludeModule('iblock')) {
             "description" => $ob['PREVIEW_TEXT'] ?? '',
             "price"       => number_format($priceData['PRICE'] ?? 0, 0, '', ' '),
             "color"       => $ob['PROPERTY_COLOR_VALUE'] ?? '',
-            "color_hex"   => $ob['PROPERTY_HEX_VALUE'] ?? '#FFFFFF',
+            "color_hex"   => $hex,
             "height"      => $ob['PROPERTY_HEIGHT_VALUE'] ?? '',
             "image"       => $ob['PREVIEW_PICTURE'] ? CFile::GetPath($ob['PREVIEW_PICTURE']) : "/bitrix/templates/dev_test/assets/images/no-image.png"
         ];

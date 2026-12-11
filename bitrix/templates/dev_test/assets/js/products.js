@@ -187,13 +187,15 @@ export function initializeProducts() {
       console.error("Ошибка загрузки товаров:", error);
     }
   }
-  // Фильтр по цене
-  ["price-min", "price-max"].forEach(id => {
-    document.getElementById(id).addEventListener("change", () => {
-      currentPage = 1;
-      loadProducts();
+  
+  if (productsList) {
+    // Фильтр по цене
+    ["price-min", "price-max"].forEach(id => {
+      document.getElementById(id)?.addEventListener("change", () => {
+        currentPage = 1;
+        loadProducts();
+      });
     });
-  });
 
   // Фильтр по цвету
   document.querySelector(".filters__color-options").addEventListener("change", () => {
@@ -211,6 +213,7 @@ export function initializeProducts() {
   document.getElementById("load-more").addEventListener("click", () => {
     loadProducts();
   });
+}
 
   // Добавляем обработчики на кнопки покупки
   function addBuyButtonListeners(productCards) {
@@ -222,7 +225,7 @@ export function initializeProducts() {
           name: card.querySelector(".product-card__name").textContent,
           description: card.querySelector(".product-card__description").textContent,
           price: card.querySelector(".product-card__price").textContent.trim(),
-          color_indicator: card.querySelector(".product-color-indicator").style.backgroundColor,
+          color_indicator: card.querySelector(".product-color-indicator")?.style.backgroundColor || card.dataset.color || "",
           image: card.querySelector("img").src,
           quantity: 1
         };
@@ -280,6 +283,14 @@ export function initializeProducts() {
     const modalPriceAmount = productModal.querySelector(".product-modal__price");
     
     if (modalTitle) modalTitle.textContent = product.title;
+    const modalColorIndicator = productModal.querySelector(".product-modal__color-indicator");
+    if (modalColorIndicator && product.color_indicator) {
+      let colorHex = product.color_indicator.trim();
+      if (colorHex && !colorHex.startsWith("#") && !colorHex.startsWith("rgb")) {
+        colorHex = "#" + colorHex;
+      }
+      modalColorIndicator.style.backgroundColor = colorHex;
+    }
     if (modalDescription) modalDescription.textContent = product.description;
 
     const buyButton = productModal.querySelector(".product-modal__buy-button");
@@ -587,4 +598,55 @@ export function initializeProducts() {
       });
     });
   }
+
+  document.addEventListener("click", (e) => {
+    const searchModalItem = e.target.closest(".js-search-modal-item");
+    if (searchModalItem) {
+      const overlay = document.querySelector(".search-overlay");
+      if (overlay) {
+        overlay.classList.remove("active");
+        overlay.style.display = "none";
+      }
+
+      const product = {
+        id: searchModalItem.dataset.id,
+        name: searchModalItem.dataset.name,
+        image: searchModalItem.dataset.image,
+        description: searchModalItem.dataset.description,
+        price: searchModalItem.dataset.price,
+        color_indicator: searchModalItem.dataset.color
+      };
+
+      ensureModalLoaded(product.id, () => {
+        openProductModal({
+          ...product,
+          title: product.name,
+          backgroundColor: "#AE97E8",
+          titleColor: "#cbb6ff"
+        });
+      });
+      return;
+    }
+
+    const searchCard = e.target.closest(".search-page__card");
+    if (searchCard && !e.target.closest(".buy-button")) {
+      const product = {
+        id: searchCard.dataset.productId,
+        name: searchCard.dataset.name,
+        image: searchCard.dataset.image,
+        description: searchCard.dataset.description,
+        price: searchCard.dataset.price,
+        color_indicator: searchCard.dataset.color
+      };
+
+      ensureModalLoaded(product.id, () => {
+        openProductModal({
+          ...product,
+          title: product.name,
+          backgroundColor: "#AE97E8",
+          titleColor: "#cbb6ff"
+        });
+      });
+    }
+  });
 }

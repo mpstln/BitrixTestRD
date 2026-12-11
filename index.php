@@ -94,15 +94,6 @@ foreach($arCategoryData as $catKey => $catInfo) {
     window.BITRIX_CATEGORY_DATA = <?=json_encode($arCategoryData, JSON_UNESCAPED_UNICODE);?>;
 </script>
 
-  <!-- SEARCH OVERLAY -->
-  <div class="search-overlay">
-    <div class="search-bar">
-      <button class="search-bar__disabled-btn"></button>
-      <input type="text" placeholder="Поиск..." class="search-bar__input">
-      <button class="search-bar__close"></button>
-    </div>
-  </div>
-
   <!-- MAIN -->
   <main class="main-content">
     <!-- SLIDER -->

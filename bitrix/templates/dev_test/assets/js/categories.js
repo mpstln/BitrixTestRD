@@ -3,6 +3,7 @@ export function initializeCategories() {
   const categoriesContents = document.querySelectorAll(".categories__content");
   const categoriesButtons = document.querySelectorAll(".categories__button");
   const categoriesList = document.querySelector(".categories__list");
+  if (!categoriesList) return;
 
   let startX = 0;
   let scrollLeft = 0;

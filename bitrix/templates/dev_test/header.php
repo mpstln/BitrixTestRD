@@ -1,35 +1,35 @@
 <?
-  require_once($_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php');
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
-  global $USER; 
-  CModule::IncludeModule('iblock'); 
-  CModule::includeModule('catalog');
+global $USER; 
+CModule::IncludeModule('iblock'); 
+CModule::includeModule('catalog');
 
-  $arContacts = [
-    'CITY' => '',
-    'ADDRESS' => '',
-    'PHONE' => '',
-    'YEAR' => date('Y'),
-    'SOCIALS' => []
-  ];
+$arContacts = [
+  'CITY' => '',
+  'ADDRESS' => '',
+  'PHONE' => '',
+  'YEAR' => date('Y'),
+  'SOCIALS' => []
+];
 
-  $resContacts = CIBlockElement::GetList(
-    ['SORT' => 'ASC'],
-    ['IBLOCK_ID' => 10, 'ACTIVE' => 'Y'],
-    false,
-    ['nTopCount' => 1],
-    ['ID', 'IBLOCK_ID', 'PROPERTY_CITY', 'PROPERTY_ADDRESS', 'PROPERTY_PHONE', 'PROPERTY_EMAIL', 'PROPERTY_YEAR', 'PROPERTY_SOCIALS']
-  );
+$resContacts = CIBlockElement::GetList(
+  ['SORT' => 'ASC'],
+  ['IBLOCK_ID' => 10, 'ACTIVE' => 'Y'],
+  false,
+  ['nTopCount' => 1],
+  ['ID', 'IBLOCK_ID', 'PROPERTY_CITY', 'PROPERTY_ADDRESS', 'PROPERTY_PHONE', 'PROPERTY_EMAIL', 'PROPERTY_YEAR', 'PROPERTY_SOCIALS']
+);
 
-  if ($obContact = $resContacts->GetNextElement()) {
-    $props = $obContact->GetProperties();
-    $arContacts['CITY'] = $props['CITY']['VALUE'] ?? '';
-    $arContacts['ADDRESS'] = $props['ADDRESS']['VALUE'] ?? '';
-    $arContacts['PHONE'] = $props['PHONE']['VALUE'] ?? '';
-    $arContacts['EMAIL'] = $props['EMAIL']['VALUE'] ?? '';
-    $arContacts['YEAR'] = $props['YEAR']['VALUE'] ?: date('Y');
-    $arContacts['SOCIALS'] = is_array($props['SOCIALS']['VALUE']) ? $props['SOCIALS']['VALUE'] : array_filter([$props['SOCIALS']['VALUE'] ?? '']);
-  }
+if ($obContact = $resContacts->GetNextElement()) {
+  $props = $obContact->GetProperties();
+  $arContacts['CITY'] = $props['CITY']['VALUE'] ?? '';
+  $arContacts['ADDRESS'] = $props['ADDRESS']['VALUE'] ?? '';
+  $arContacts['PHONE'] = $props['PHONE']['VALUE'] ?? '';
+  $arContacts['EMAIL'] = $props['EMAIL']['VALUE'] ?? '';
+  $arContacts['YEAR'] = $props['YEAR']['VALUE'] ?: date('Y');
+  $arContacts['SOCIALS'] = is_array($props['SOCIALS']['VALUE']) ? $props['SOCIALS']['VALUE'] : array_filter([$props['SOCIALS']['VALUE'] ?? '']);
+}
 ?>
 
 <!DOCTYPE html>
@@ -275,6 +275,17 @@
           </div>
       </div>
     </div>
-  </header>
 
-	
+    <!-- Поиск -->
+    <div class="search-overlay">
+      <?$APPLICATION->IncludeComponent(
+        "bitrix:main.include", 
+        "dev_search", 
+        [
+          "AREA_FILE_SHOW" => "file",
+          "PATH" => SITE_TEMPLATE_PATH."/include/search.php"
+        ],
+        false
+      );?>
+    </div>
+  </header>

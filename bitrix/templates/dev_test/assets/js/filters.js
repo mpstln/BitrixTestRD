@@ -1,5 +1,6 @@
 export function initializeFilters() {
   const canvas = document.getElementById("price-slider"); // Получаем элемент canvas для отрисовки ползунков
+  if (!canvas) return;
   const ctx = canvas.getContext("2d"); // Получаем контекст для рисования на canvas
 
   // Диапазон цен

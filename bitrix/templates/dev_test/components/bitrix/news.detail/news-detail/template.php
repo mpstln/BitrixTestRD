@@ -12,9 +12,6 @@
 /** @var CBitrixComponent $component */
 $this->setFrameMode(true);
 ?>
-<?php if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();
-$this->setFrameMode(true);
-?>
 
 <div class="container_detail">
 	<a href="/#blog" class="detail__back">← Назад к блогу</a>
@@ -32,7 +29,7 @@ $this->setFrameMode(true);
 	</div>
 
 	<?php if (!empty($arResult['PREVIEW_PICTURE']['SRC'])): ?>
-		<img class="detail__image" src="<?= $arResult['PREVIEW_PICTURE']['SRC'] ?>" alt="<?= htmlspecialcharsbx($arResult['NAME']) ?>">
+		<img class="detail__image" src="<?= $arResult['PREVIEW_PICTURE']['SRC'] ?>" alt="<?= $arResult['NAME'] ?>">
 	<?php endif; ?>
 
 	<div class="detail__text">

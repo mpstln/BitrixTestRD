@@ -263,6 +263,8 @@ export function initializeHeader() {
   document.querySelector(".search-bar__close").addEventListener("click", function () {
     const overlay = document.querySelector(".search-overlay");
     overlay.classList.remove("active");
+    const titleResult = document.querySelector(".title-search-result");
+    if (titleResult) titleResult.style.display = "none";
     setTimeout(() => {
       overlay.style.display = "none"; // Прячем элемент после завершения анимации
     }, 500);

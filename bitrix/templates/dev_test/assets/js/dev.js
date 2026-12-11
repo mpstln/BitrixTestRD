@@ -116,3 +116,27 @@ $(document).on('click', '.js-copy-email', function(e) {
         console.error('Ошибка копирования: ', err);
     });
 });
+
+// Обновление поиска /search
+let pageSearchTimer = null;
+$(document).on('input', '.search-page__input', function() {
+    clearTimeout(pageSearchTimer);
+    const query = $(this).val().trim();
+
+    pageSearchTimer = setTimeout(function() {
+        const url = '/search/?q=' + encodeURIComponent(query);
+        window.history.replaceState(null, '', url);
+
+        fetch(url)
+            .then(res => res.text())
+            .then(html => {
+                const doc = new DOMParser().parseFromString(html, 'text/html');
+                const newTitle = doc.querySelector('.search-page__title');
+                const newGrid = doc.querySelector('.products-list, .search-page__empty');
+                const currentGrid = document.querySelector('.search-page .products-list, .search-page .search-page__empty');
+
+                if (newTitle) document.querySelector('.search-page__title').innerHTML = newTitle.innerHTML;
+                if (newGrid && currentGrid) currentGrid.replaceWith(newGrid);
+            });
+    }, 300);
+});
