@@ -12,6 +12,7 @@ $arContacts = [
   'YEAR' => date('Y'),
   'SOCIALS' => []
 ];
+$arUserData = $USER->IsAuthorized() ? (CUser::GetByID($USER->GetID())->Fetch() ?: []) : [];
 
 $resContacts = CIBlockElement::GetList(
   ['SORT' => 'ASC'],
@@ -124,19 +125,19 @@ if ($obContact = $resContacts->GetNextElement()) {
           <form id="checkout-form" class="cart-checkout-form" style="display: none;" novalidate>
             <div class="input-wrapper">
               <label class="modal__label" for="order-name">ИМЯ *</label>
-              <input class="modal__field" type="text" id="order-name" name="name" value="<?= htmlspecialcharsbx($USER->GetFirstName()) ?>" placeholder=" " />
+              <input class="modal__field" type="text" id="order-name" name="name" value="<?= $arUserData['NAME'] ?? '' ?>" placeholder=" " />
             </div>
             <div class="input-wrapper">
               <label class="modal__label" for="order-address">АДРЕС *</label>
-              <input class="modal__field" type="text" id="order-address" name="address" placeholder=" " />
+              <input class="modal__field" type="text" id="order-address" name="address" value="<?= $arUserData['PERSONAL_STREET'] ?? '' ?>" placeholder=" " />
             </div>
             <div class="input-wrapper">
               <label class="modal__label" for="order-phone">ТЕЛЕФОН *</label>
-              <input class="modal__field" type="tel" id="order-phone" name="phone" placeholder=" " />
+              <input class="modal__field" type="tel" id="order-phone" name="phone" value="<?= $arUserData['PERSONAL_PHONE'] ?? '' ?>" placeholder=" " />
             </div>
             <div class="input-wrapper last-input-wrapper">
               <label class="modal__label" for="order-email">E-MAIL *</label>
-              <input class="modal__field" type="email" id="order-email" name="email" value="<?= htmlspecialcharsbx($USER->GetEmail()) ?>" placeholder=" " />
+              <input class="modal__field" type="email" id="order-email" name="email" value="<?= $arUserData['EMAIL'] ?? '' ?>" placeholder=" " />
             </div>
           </form>
           <!-- end buy -->
@@ -274,15 +275,15 @@ if ($obContact = $resContacts->GetNextElement()) {
                 <h3 class="contacts-modal__form-title">Обратная связь</h3>
                 <div class="input-wrapper">
                   <label class="modal__label" for="fb-name">ВАШЕ ИМЯ</label>
-                  <input class="modal__field" type="text" id="fb-name" name="name" placeholder=" " />
+                  <input class="modal__field" type="text" id="fb-name" name="name" value="<?= $arUserData['NAME'] ?? '' ?>" placeholder=" " />
                 </div>
                 <div class="input-wrapper">
                   <label class="modal__label" for="fb-phone">ТЕЛЕФОН</label>
-                  <input class="modal__field" type="tel" id="fb-phone" name="phone" placeholder=" " />
+                  <input class="modal__field" type="tel" id="fb-phone" name="phone" value="<?= $arUserData['PERSONAL_PHONE'] ?? '' ?>" placeholder=" " />
                 </div>
                 <div class="input-wrapper">
                   <label class="modal__label" for="fb-email">E-MAIL</label>
-                  <input class="modal__field" type="email" id="fb-email" name="email" placeholder=" " />
+                  <input class="modal__field" type="email" id="fb-email" name="email" value="<?= $arUserData['EMAIL'] ?? '' ?>" placeholder=" " />
                 </div>
                 <div class="input-wrapper last-input-wrapper">
                   <label class="modal__label" for="fb-comment">СООБЩЕНИЕ</label>

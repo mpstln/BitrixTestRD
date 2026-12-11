@@ -195,19 +195,19 @@ INSERT INTO `b_agent` VALUES
 (46,'sale',100,'\\Bitrix\\Sale\\Internals\\Analytics\\Storage::cleanUpAgent();','Y','2026-12-11 09:15:00','2026-12-12 00:00:00',NULL,86400,'Y',NULL,'N',0),
 (48,'search',10,'CSearchSuggest::CleanUpAgent();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
 (49,'search',10,'CSearchStatistic::CleanUpAgent();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
-(51,'security',100,'CSecuritySession::CleanUpAgent();','Y','2026-12-11 17:02:44','2026-12-11 17:32:44',NULL,1800,'N',NULL,'N',0),
+(51,'security',100,'CSecuritySession::CleanUpAgent();','Y','2026-12-11 17:33:15','2026-12-11 18:03:15',NULL,1800,'N',NULL,'N',0),
 (52,'security',100,'CSecurityIPRule::CleanUpAgent();','Y','2026-12-11 17:01:37','2026-12-11 18:01:37',NULL,3600,'N',NULL,'N',0),
 (57,'seo',100,'Bitrix\\Seo\\Engine\\YandexDirect::updateAgent();','Y','2026-12-11 17:01:37','2026-12-11 18:01:37',NULL,3600,'N',NULL,'N',0),
 (58,'seo',100,'Bitrix\\Seo\\Adv\\LogTable::clean();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
 (59,'seo',100,'Bitrix\\Seo\\Adv\\Auto::checkQuantityAgent();','Y','2026-12-11 17:01:37','2026-12-11 18:01:37',NULL,3600,'N',NULL,'N',0),
 (62,'storeassist',100,'CStoreAssist::AgentCountDayOrders();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
 (64,'subscribe',100,'CSubscription::CleanUp();','Y','2026-12-11 09:15:00','2026-12-12 03:00:00',NULL,86400,'Y',NULL,'N',0),
-(68,'ui',100,'\\Bitrix\\UI\\FileUploader\\TempFileAgent::clearOldRecords();','Y','2026-12-11 17:02:44','2026-12-11 17:32:44',NULL,1800,'N',NULL,'N',0),
+(68,'ui',100,'\\Bitrix\\UI\\FileUploader\\TempFileAgent::clearOldRecords();','Y','2026-12-11 17:33:15','2026-12-11 18:03:15',NULL,1800,'N',NULL,'N',0),
 (70,'clouds',100,'CCloudStorage::ResizeImageCleanAgent();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
 (73,'rest',100,'\\Bitrix\\Rest\\Infrastructure\\Agent\\DeferredBatch\\Cleanup::execute();','Y','2026-12-11 10:06:47','2026-12-12 10:06:47',NULL,86400,'N',NULL,'N',0),
-(80,'pull',100,'CPullChannel::CheckOnlineChannel();','Y','2026-12-11 17:23:42','2026-12-11 17:27:42',NULL,240,'N',NULL,'N',0),
+(80,'pull',100,'CPullChannel::CheckOnlineChannel();','Y','2026-12-11 17:40:56','2026-12-11 17:44:56',NULL,240,'N',NULL,'N',0),
 (81,'pull',100,'CPullChannel::CheckExpireAgent();','Y','2026-12-11 13:00:37','2026-12-12 01:00:37',NULL,43200,'N',NULL,'N',0),
-(82,'pull',100,'CPullWatch::CheckExpireAgent();','Y','2026-12-11 17:09:44','2026-12-11 17:29:44',NULL,600,'N',NULL,'N',0),
+(82,'pull',100,'CPullWatch::CheckExpireAgent();','Y','2026-12-11 17:29:55','2026-12-11 17:49:55',NULL,600,'N',NULL,'N',0),
 (178,'sale',100,'\\Bitrix\\Sale\\Internals\\Analytics\\Agent::send();','Y',NULL,'2026-12-12 07:15:00',NULL,86400,'Y',NULL,'N',0);
 /*!40000 ALTER TABLE `b_agent` ENABLE KEYS */;
 UNLOCK TABLES;
@@ -889,7 +889,7 @@ CREATE TABLE `b_cache_clean_path` (
   `CLUSTER_GROUP` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`ID`),
   KEY `IX_CLEAN` (`CLUSTER_GROUP`,`CLEAN_FROM`)
-) ENGINE=InnoDB AUTO_INCREMENT=195 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=196 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -916,7 +916,8 @@ INSERT INTO `b_cache_clean_path` VALUES
 (191,'/bitrix/managed_cache/MYSQL/orm_b_sale_order_props_value.~193562','2026-12-11 17:20:55',0),
 (192,'/bitrix/managed_cache/MYSQL/orm_b_sale_order_props_value.~69649','2026-12-11 17:22:41',0),
 (193,'/bitrix/managed_cache/MYSQL/orm_b_sale_order_props_value.~969981','2026-12-11 17:24:33',0),
-(194,'/bitrix/managed_cache/MYSQL/orm_b_iblock_element.~383707','2026-12-11 17:25:19',0);
+(194,'/bitrix/managed_cache/MYSQL/orm_b_iblock_element.~383707','2026-12-11 17:25:19',0),
+(195,'/bitrix/managed_cache/MYSQL/orm_b_user_auth_action.~61607','2026-12-11 17:25:58',0);
 /*!40000 ALTER TABLE `b_cache_clean_path` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -2067,7 +2068,7 @@ INSERT INTO `b_catalog_product` VALUES
 (37,0,'D',0,'2026-11-02 11:59:38','S',NULL,'D',NULL,'N','N',NULL,'N','D','D',NULL,NULL,NULL,'N',0,'D',NULL,NULL,NULL,5,1,'Y','N'),
 (38,0,'D',0,'2026-11-02 11:59:50','S',NULL,'D',NULL,'N','N',NULL,'N','D','D',NULL,NULL,NULL,'N',0,'D',NULL,NULL,NULL,5,1,'Y','N'),
 (39,0,'D',0,'2026-11-02 20:08:53','S',NULL,'D',NULL,'N','N',NULL,'N','D','D',NULL,NULL,NULL,'N',0,'D',NULL,NULL,NULL,5,1,'Y','N'),
-(40,0,'D',0,'2026-12-11 15:24:37','S',NULL,'D',NULL,'N','N',NULL,'N','D','D',NULL,NULL,NULL,'N',0,'D',NULL,NULL,NULL,5,1,'Y','N'),
+(40,0,'D',0,'2026-12-11 15:42:15','S',NULL,'D',NULL,'N','N',NULL,'N','D','D',NULL,NULL,NULL,'N',0,'D',NULL,NULL,NULL,5,1,'Y','N'),
 (41,0,'D',0,'2026-12-11 15:24:36','S',NULL,'D',NULL,'N','N',NULL,'N','D','D',NULL,NULL,NULL,'N',0,'D',NULL,NULL,NULL,5,1,'Y','N'),
 (42,0,'D',0,'2026-12-11 15:24:37','S',NULL,'D',NULL,'N','N',NULL,'N','D','D',NULL,NULL,NULL,'N',0,'D',NULL,NULL,NULL,5,1,'Y','N'),
 (44,0,'D',0,'2026-12-11 15:24:36','S',NULL,'D',NULL,'N','N',NULL,'N','D','D',NULL,NULL,NULL,'N',0,'D',NULL,NULL,NULL,5,1,'Y','N'),
@@ -3227,12 +3228,12 @@ INSERT INTO `b_conv_context_counter_day` VALUES
 ('2026-12-10',1,'conversion_visit_day',3),
 ('2026-12-10',2,'conversion_visit_day',1),
 ('2026-12-11',1,'conversion_visit_day',2),
-('2026-12-11',1,'sale_cart_add',17),
-('2026-12-11',1,'sale_cart_add_day',17),
-('2026-12-11',1,'sale_cart_sum_add',445000),
-('2026-12-11',1,'sale_order_add',12),
-('2026-12-11',1,'sale_order_add_day',12),
-('2026-12-11',1,'sale_order_sum_add',340500);
+('2026-12-11',1,'sale_cart_add',18),
+('2026-12-11',1,'sale_cart_add_day',18),
+('2026-12-11',1,'sale_cart_sum_add',470000),
+('2026-12-11',1,'sale_order_add',13),
+('2026-12-11',1,'sale_order_add_day',13),
+('2026-12-11',1,'sale_order_sum_add',363000);
 /*!40000 ALTER TABLE `b_conv_context_counter_day` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -3262,6 +3263,7 @@ INSERT INTO `b_conv_context_entity_item` VALUES
 ('sale_order','10',1),
 ('sale_order','11',1),
 ('sale_order','12',1),
+('sale_order','13',1),
 ('sale_order','2',1),
 ('sale_order','3',1),
 ('sale_order','4',1),
@@ -3397,7 +3399,7 @@ CREATE TABLE `b_event` (
   PRIMARY KEY (`ID`),
   KEY `ix_success` (`SUCCESS_EXEC`),
   KEY `ix_b_event_date_exec` (`DATE_EXEC`)
-) ENGINE=InnoDB AUTO_INCREMENT=43 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=46 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3448,7 +3450,10 @@ INSERT INTO `b_event` VALUES
 (39,'SALE_NEW_ORDER',NULL,'s1','a:8:{s:8:\"ORDER_ID\";i:11;s:10:\"ORDER_DATE\";s:16:\"11.12.2026 15:20\";s:10:\"ORDER_USER\";s:5:\"admin\";s:5:\"PRICE\";s:14:\"25 000 руб.\";s:5:\"EMAIL\";s:20:\"vans281122@gmail.com\";s:3:\"BCC\";s:0:\"\";s:10:\"ORDER_LIST\";s:109:\"SANTA TRINITA — 1 шт. (25 000 руб.)\n\nАдрес: ул. Пушкина 19\nТелефон: +375297562579\";s:10:\"SALE_EMAIL\";s:20:\"vans281122@gmail.com\";}','2026-12-11 15:20:55','2026-12-11 15:21:05','Y','Y','ru'),
 (40,'SALE_NEW_ORDER',NULL,'s1','a:12:{s:8:\"ORDER_ID\";i:12;s:13:\"ORDER_REAL_ID\";i:12;s:27:\"ORDER_ACCOUNT_NUMBER_ENCODE\";s:2:\"12\";s:10:\"ORDER_DATE\";s:19:\"11.12.2026 15:22:41\";s:10:\"ORDER_USER\";s:8:\"Иван\";s:5:\"PRICE\";s:19:\"22&nbsp;500 &#8381;\";s:3:\"BCC\";s:15:\"order@localhost\";s:5:\"EMAIL\";s:14:\"vans14@list.ru\";s:10:\"ORDER_LIST\";s:49:\"SANTA TRINITA - 1 шт x 22&nbsp;500 &#8381;<br/>\";s:10:\"SALE_EMAIL\";s:15:\"order@localhost\";s:14:\"DELIVERY_PRICE\";d:0;s:16:\"ORDER_PUBLIC_URL\";s:0:\"\";}','2026-12-11 15:22:41','2026-12-11 15:22:46','Y','Y','ru'),
 (41,'SALE_STATUS_CHANGED_N',NULL,'s1','a:10:{s:8:\"ORDER_ID\";i:12;s:13:\"ORDER_REAL_ID\";i:12;s:27:\"ORDER_ACCOUNT_NUMBER_ENCODE\";s:2:\"12\";s:12:\"ORDER_STATUS\";s:45:\"Принят, ожидается оплата\";s:5:\"EMAIL\";s:14:\"vans14@list.ru\";s:17:\"ORDER_DESCRIPTION\";s:188:\"Заказ принят, но пока не обрабатывается (например, заказ только что создан или ожидается оплата заказа)\";s:4:\"TEXT\";s:0:\"\";s:10:\"SALE_EMAIL\";s:15:\"order@localhost\";s:16:\"ORDER_PUBLIC_URL\";s:0:\"\";s:10:\"ORDER_DATE\";s:19:\"11.12.2026 15:22:41\";}','2026-12-11 15:22:41','2026-12-11 15:22:49','Y','Y','ru'),
-(42,'SALE_NEW_ORDER',NULL,'s1','a:8:{s:8:\"ORDER_ID\";i:12;s:10:\"ORDER_DATE\";s:16:\"11.12.2026 15:22\";s:10:\"ORDER_USER\";s:8:\"Иван\";s:5:\"PRICE\";s:14:\"22 500 руб.\";s:5:\"EMAIL\";s:20:\"vans281122@gmail.com\";s:3:\"BCC\";s:0:\"\";s:10:\"ORDER_LIST\";s:109:\"SANTA TRINITA — 1 шт. (22 500 руб.)\n\nАдрес: ул. Пушкина 19\nТелефон: +375297562579\";s:10:\"SALE_EMAIL\";s:20:\"vans281122@gmail.com\";}','2026-12-11 15:22:41','2026-12-11 15:22:54','Y','Y','ru');
+(42,'SALE_NEW_ORDER',NULL,'s1','a:8:{s:8:\"ORDER_ID\";i:12;s:10:\"ORDER_DATE\";s:16:\"11.12.2026 15:22\";s:10:\"ORDER_USER\";s:8:\"Иван\";s:5:\"PRICE\";s:14:\"22 500 руб.\";s:5:\"EMAIL\";s:20:\"vans281122@gmail.com\";s:3:\"BCC\";s:0:\"\";s:10:\"ORDER_LIST\";s:109:\"SANTA TRINITA — 1 шт. (22 500 руб.)\n\nАдрес: ул. Пушкина 19\nТелефон: +375297562579\";s:10:\"SALE_EMAIL\";s:20:\"vans281122@gmail.com\";}','2026-12-11 15:22:41','2026-12-11 15:22:54','Y','Y','ru'),
+(43,'SALE_NEW_ORDER',NULL,'s1','a:12:{s:8:\"ORDER_ID\";i:13;s:13:\"ORDER_REAL_ID\";i:13;s:27:\"ORDER_ACCOUNT_NUMBER_ENCODE\";s:2:\"13\";s:10:\"ORDER_DATE\";s:19:\"11.12.2026 15:41:20\";s:10:\"ORDER_USER\";s:8:\"Иван\";s:5:\"PRICE\";s:19:\"22&nbsp;500 &#8381;\";s:3:\"BCC\";s:15:\"order@localhost\";s:5:\"EMAIL\";s:16:\"vans1414@mail.ru\";s:10:\"ORDER_LIST\";s:49:\"SANTA TRINITA - 1 шт x 22&nbsp;500 &#8381;<br/>\";s:10:\"SALE_EMAIL\";s:15:\"order@localhost\";s:14:\"DELIVERY_PRICE\";d:0;s:16:\"ORDER_PUBLIC_URL\";s:0:\"\";}','2026-12-11 15:41:20','2026-12-11 15:41:28','Y','Y','ru'),
+(44,'SALE_STATUS_CHANGED_N',NULL,'s1','a:10:{s:8:\"ORDER_ID\";i:13;s:13:\"ORDER_REAL_ID\";i:13;s:27:\"ORDER_ACCOUNT_NUMBER_ENCODE\";s:2:\"13\";s:12:\"ORDER_STATUS\";s:45:\"Принят, ожидается оплата\";s:5:\"EMAIL\";s:16:\"vans1414@mail.ru\";s:17:\"ORDER_DESCRIPTION\";s:188:\"Заказ принят, но пока не обрабатывается (например, заказ только что создан или ожидается оплата заказа)\";s:4:\"TEXT\";s:0:\"\";s:10:\"SALE_EMAIL\";s:15:\"order@localhost\";s:16:\"ORDER_PUBLIC_URL\";s:0:\"\";s:10:\"ORDER_DATE\";s:19:\"11.12.2026 15:41:20\";}','2026-12-11 15:41:20','2026-12-11 15:41:31','Y','Y','ru'),
+(45,'SALE_NEW_ORDER',NULL,'s1','a:8:{s:8:\"ORDER_ID\";i:13;s:10:\"ORDER_DATE\";s:16:\"11.12.2026 15:41\";s:10:\"ORDER_USER\";s:8:\"Иван\";s:5:\"PRICE\";s:14:\"22 500 руб.\";s:5:\"EMAIL\";s:20:\"vans281122@gmail.com\";s:3:\"BCC\";s:0:\"\";s:10:\"ORDER_LIST\";s:133:\"SANTA TRINITA — 1 шт. (22 500 руб.)\n\nАдрес: пр. Строителей, 17, кв. 9, 230009\nТелефон: +375297562579\";s:10:\"SALE_EMAIL\";s:20:\"vans281122@gmail.com\";}','2026-12-11 15:41:20','2026-12-11 15:41:35','Y','Y','ru');
 /*!40000 ALTER TABLE `b_event` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -12169,7 +12174,7 @@ CREATE TABLE `b_rating_user` (
   PRIMARY KEY (`ID`),
   KEY `RATING_ID` (`RATING_ID`,`ENTITY_ID`),
   KEY `IX_B_RAT_USER_2` (`ENTITY_ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -12179,7 +12184,8 @@ CREATE TABLE `b_rating_user` (
 LOCK TABLES `b_rating_user` WRITE;
 /*!40000 ALTER TABLE `b_rating_user` DISABLE KEYS */;
 INSERT INTO `b_rating_user` VALUES
-(1,2,1,3.0000,30.0000,13);
+(1,2,1,3.0000,30.0000,13),
+(5,2,6,3.0000,30.0000,13);
 /*!40000 ALTER TABLE `b_rating_user` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -15555,7 +15561,7 @@ CREATE TABLE `b_sale_basket` (
   KEY `IXS_SBAS_XML_ID` (`PRODUCT_XML_ID`,`CATALOG_XML_ID`),
   KEY `IXS_BASKET_DATE_INSERT` (`DATE_INSERT`),
   KEY `IXS_BASKET_SET_PARENT_ID` (`SET_PARENT_ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -15677,7 +15683,7 @@ CREATE TABLE `b_sale_basket_reservation` (
   `STORE_ID` int(10) unsigned DEFAULT NULL,
   PRIMARY KEY (`ID`),
   KEY `IX_SALE_BASKET_RESERVATION_BASKET_ID` (`BASKET_ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -15703,7 +15709,7 @@ CREATE TABLE `b_sale_basket_reservation_history` (
   `QUANTITY` float NOT NULL,
   PRIMARY KEY (`ID`),
   KEY `B_SALE_BASKET_RESERVATION_HISTORY_RESERVATION_ID` (`RESERVATION_ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -15811,7 +15817,7 @@ CREATE TABLE `b_sale_buyer_stat` (
   KEY `IXS_COUNT_FULL_PAID_ORDER` (`COUNT_FULL_PAID_ORDER`),
   KEY `IXS_COUNT_PART_PAID_ORDER` (`COUNT_PART_PAID_ORDER`),
   KEY `IXS_SUM_PAID` (`SUM_PAID`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -15822,7 +15828,8 @@ LOCK TABLES `b_sale_buyer_stat` WRITE;
 /*!40000 ALTER TABLE `b_sale_buyer_stat` DISABLE KEYS */;
 INSERT INTO `b_sale_buyer_stat` VALUES
 (1,1,'s1','RUB','2026-12-11 15:22:41',0,0,0.0000),
-(2,5,'s1','RUB','2026-12-11 15:20:54',0,0,0.0000);
+(2,5,'s1','RUB','2026-12-11 15:20:54',0,0,0.0000),
+(3,6,'s1','RUB','2026-12-11 15:41:20',0,0,0.0000);
 /*!40000 ALTER TABLE `b_sale_buyer_stat` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -16936,7 +16943,7 @@ CREATE TABLE `b_sale_fuser` (
   PRIMARY KEY (`ID`),
   KEY `IX_USER_ID` (`USER_ID`),
   KEY `IX_CODE` (`CODE`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -16946,7 +16953,7 @@ CREATE TABLE `b_sale_fuser` (
 LOCK TABLES `b_sale_fuser` WRITE;
 /*!40000 ALTER TABLE `b_sale_fuser` DISABLE KEYS */;
 INSERT INTO `b_sale_fuser` VALUES
-(1,'2026-10-29 12:01:06','2026-12-11 15:22:22',1,'d152113112f8ef75ec7a4bdf55e2fb6c');
+(1,'2026-10-29 12:01:06','2026-12-11 15:41:37',1,'d152113112f8ef75ec7a4bdf55e2fb6c');
 /*!40000 ALTER TABLE `b_sale_fuser` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -17615,7 +17622,7 @@ CREATE TABLE `b_sale_order` (
   KEY `IX_BSO_DATE_INSERT` (`DATE_INSERT`),
   KEY `IX_BSO_DATE_PAY_BEFORE` (`DATE_PAY_BEFORE`),
   FULLTEXT KEY `IX_B_SALE_ORDER_SEARCH` (`SEARCH_CONTENT`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -17722,7 +17729,7 @@ CREATE TABLE `b_sale_order_change` (
   PRIMARY KEY (`ID`),
   KEY `IXS_ORDER_ID_CHANGE` (`ORDER_ID`),
   KEY `IXS_TYPE_CHANGE` (`TYPE`)
-) ENGINE=InnoDB AUTO_INCREMENT=190 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=205 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -17853,7 +17860,7 @@ CREATE TABLE `b_sale_order_delivery` (
   KEY `IX_BSOD_ALLOW_DELIVERY` (`ALLOW_DELIVERY`),
   KEY `IX_BSOD_DATE_CANCELED` (`DATE_CANCELED`),
   KEY `IX_BSOD_CANCELED` (`CANCELED`)
-) ENGINE=InnoDB AUTO_INCREMENT=25 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -17975,7 +17982,7 @@ CREATE TABLE `b_sale_order_discount_data` (
   `ENTITY_DATA` mediumtext NOT NULL,
   PRIMARY KEY (`ID`),
   KEY `IX_SALE_DSC_DATA_CMX` (`ORDER_ID`,`ENTITY_TYPE`)
-) ENGINE=InnoDB AUTO_INCREMENT=40 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=43 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -18023,7 +18030,10 @@ INSERT INTO `b_sale_order_discount_data` VALUES
 (36,11,1,15,'15','a:1:{s:21:\"BASE_PRICE_ROUND_RULE\";a:0:{}}'),
 (37,12,16,12,'12','a:2:{s:7:\"OPTIONS\";a:3:{s:14:\"USE_BASE_PRICE\";s:1:\"N\";s:18:\"SALE_DISCOUNT_ONLY\";s:1:\"Y\";s:10:\"APPLY_MODE\";i:0;}s:8:\"DELIVERY\";a:3:{s:11:\"DELIVERY_ID\";i:1;s:21:\"CUSTOM_PRICE_DELIVERY\";s:1:\"N\";s:11:\"SHIPMENT_ID\";i:24;}}'),
 (38,12,32,12,'12','a:2:{s:4:\"MODE\";i:4;s:6:\"CONFIG\";a:0:{}}'),
-(39,12,1,16,'16','a:1:{s:21:\"BASE_PRICE_ROUND_RULE\";a:0:{}}');
+(39,12,1,16,'16','a:1:{s:21:\"BASE_PRICE_ROUND_RULE\";a:0:{}}'),
+(40,13,16,13,'13','a:2:{s:7:\"OPTIONS\";a:3:{s:14:\"USE_BASE_PRICE\";s:1:\"N\";s:18:\"SALE_DISCOUNT_ONLY\";s:1:\"Y\";s:10:\"APPLY_MODE\";i:0;}s:8:\"DELIVERY\";a:3:{s:11:\"DELIVERY_ID\";i:1;s:21:\"CUSTOM_PRICE_DELIVERY\";s:1:\"N\";s:11:\"SHIPMENT_ID\";i:26;}}'),
+(41,13,32,13,'13','a:2:{s:4:\"MODE\";i:4;s:6:\"CONFIG\";a:0:{}}'),
+(42,13,1,17,'17','a:1:{s:21:\"BASE_PRICE_ROUND_RULE\";a:0:{}}');
 /*!40000 ALTER TABLE `b_sale_order_discount_data` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -18045,7 +18055,7 @@ CREATE TABLE `b_sale_order_dlv_basket` (
   PRIMARY KEY (`ID`),
   KEY `IX_BSODB_ORDER_DELIVERY_ID` (`ORDER_DELIVERY_ID`),
   KEY `IX_S_O_DB_BASKET_ID` (`BASKET_ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -18260,7 +18270,7 @@ CREATE TABLE `b_sale_order_payment` (
   KEY `IX_BSOP_ORDER_ID` (`ORDER_ID`),
   KEY `IX_BSOP_DATE_PAID` (`DATE_PAID`),
   KEY `IX_BSOP_PAID` (`PAID`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -18511,7 +18521,7 @@ CREATE TABLE `b_sale_order_props_value` (
   PRIMARY KEY (`ID`),
   UNIQUE KEY `IX_SOPV_ENT_PROP_UNI` (`ENTITY_ID`,`ENTITY_TYPE`(200),`ORDER_PROPS_ID`),
   KEY `IX_SOPV_ORD_PROP_UNI` (`ORDER_ID`,`ORDER_PROPS_ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=49 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=53 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -18604,7 +18614,7 @@ CREATE TABLE `b_sale_order_rules` (
   `APPLY_BLOCK_COUNTER` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`ID`),
   KEY `IX_SALE_ORDER_RULES_ORD` (`ORDER_ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -18625,7 +18635,8 @@ INSERT INTO `b_sale_order_rules` VALUES
 (9,'sale',1,6,1,10,'10',0,'Y','a:1:{i:0;i:0;}',0),
 (10,'sale',1,7,1,11,'11',0,'Y','a:1:{i:0;i:0;}',0),
 (11,'sale',1,8,1,12,'12',0,'Y','a:1:{i:0;i:0;}',0),
-(12,'sale',1,12,1,16,'16',0,'Y','a:1:{i:0;i:0;}',0);
+(12,'sale',1,12,1,16,'16',0,'Y','a:1:{i:0;i:0;}',0),
+(13,'sale',1,13,1,17,'17',0,'Y','a:1:{i:0;i:0;}',0);
 /*!40000 ALTER TABLE `b_sale_order_rules` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -18646,7 +18657,7 @@ CREATE TABLE `b_sale_order_rules_descr` (
   PRIMARY KEY (`ID`),
   KEY `IX_SALE_ORDER_RULES_DS_ORD` (`ORDER_ID`),
   KEY `IX_SALE_ORDER_RULES_DS_RULE` (`RULE_ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -18667,7 +18678,8 @@ INSERT INTO `b_sale_order_rules_descr` VALUES
 (9,'sale',1,6,9,'a:1:{i:0;a:6:{s:4:\"TYPE\";i:2;s:5:\"VALUE\";d:10;s:10:\"VALUE_TYPE\";s:1:\"P\";s:12:\"VALUE_ACTION\";s:1:\"D\";s:12:\"RESULT_VALUE\";s:4:\"2500\";s:11:\"RESULT_UNIT\";s:3:\"RUB\";}}'),
 (10,'sale',1,7,10,'a:1:{i:0;a:6:{s:4:\"TYPE\";i:2;s:5:\"VALUE\";d:10;s:10:\"VALUE_TYPE\";s:1:\"P\";s:12:\"VALUE_ACTION\";s:1:\"D\";s:12:\"RESULT_VALUE\";s:4:\"2500\";s:11:\"RESULT_UNIT\";s:3:\"RUB\";}}'),
 (11,'sale',1,8,11,'a:1:{i:0;a:6:{s:4:\"TYPE\";i:2;s:5:\"VALUE\";d:10;s:10:\"VALUE_TYPE\";s:1:\"P\";s:12:\"VALUE_ACTION\";s:1:\"D\";s:12:\"RESULT_VALUE\";s:4:\"2500\";s:11:\"RESULT_UNIT\";s:3:\"RUB\";}}'),
-(12,'sale',1,12,12,'a:1:{i:0;a:6:{s:4:\"TYPE\";i:2;s:5:\"VALUE\";d:10;s:10:\"VALUE_TYPE\";s:1:\"P\";s:12:\"VALUE_ACTION\";s:1:\"D\";s:12:\"RESULT_VALUE\";s:4:\"2500\";s:11:\"RESULT_UNIT\";s:3:\"RUB\";}}');
+(12,'sale',1,12,12,'a:1:{i:0;a:6:{s:4:\"TYPE\";i:2;s:5:\"VALUE\";d:10;s:10:\"VALUE_TYPE\";s:1:\"P\";s:12:\"VALUE_ACTION\";s:1:\"D\";s:12:\"RESULT_VALUE\";s:4:\"2500\";s:11:\"RESULT_UNIT\";s:3:\"RUB\";}}'),
+(13,'sale',1,13,13,'a:1:{i:0;a:6:{s:4:\"TYPE\";i:2;s:5:\"VALUE\";d:10;s:10:\"VALUE_TYPE\";s:1:\"P\";s:12:\"VALUE_ACTION\";s:1:\"D\";s:12:\"RESULT_VALUE\";s:4:\"2500\";s:11:\"RESULT_UNIT\";s:3:\"RUB\";}}');
 /*!40000 ALTER TABLE `b_sale_order_rules_descr` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -25121,7 +25133,7 @@ CREATE TABLE `b_user` (
   KEY `ix_user_date_register` (`DATE_REGISTER`),
   KEY `ix_b_user_external_auth_id_active` (`EXTERNAL_AUTH_ID`,`ACTIVE`),
   KEY `ix_b_user_personal_birthdate` (`PERSONAL_BIRTHDATE`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -25131,8 +25143,9 @@ CREATE TABLE `b_user` (
 LOCK TABLES `b_user` WRITE;
 /*!40000 ALTER TABLE `b_user` DISABLE KEYS */;
 INSERT INTO `b_user` VALUES
-(1,'2026-12-11 13:03:05','RD_DEV_TEST','$6$woXzC5415pRRNRkx$DBisIzc50rn7qVoUa4Au.LWM777djQALujv6Yq1YgaNpg1haF8VXojs1EviVpzzE1uNAo0K7FXDaAHHpuiYur/','$6$FgBurmV8Too2K90t$TnUAx1UYPrS/6/zg5h.1fqCEaNQv2Y8GK/58J4wDHWbZXJXMeVgla.TvUxVUzglX/C1fmopVBbCjLWonH1kAo/','Y','Иван','Скоробогатов','vans281122@gmail.com','2026-12-11 17:22:22','2026-10-29 14:01:06',NULL,NULL,NULL,NULL,'',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2026-10-29 14:01:06',NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,NULL,'ru','N','N'),
-(5,'2026-12-11 14:11:29','anonymous_62LxhqIYk','$6$HTky2p4RB4OdZPje$TFaer/GzteWJ9eegSfYbWREAXyM6fCXHUujnP4DxIbfOP1bO5sr.Jma.ZxwFgbwTGSa.lCtdhl8OAr0wzPM/k.','$6$ExVsi6H6GaSndhZ4$NuMCBdutiCEke7xH2jZ5MTlO/r0uBTtcOfyIu4HNWSEkvGNFotq69T0wLv8nDXPxgClh6feTjhm09vuJ24DAO.','N','Анонимный пользователь','','anonymous_62LxhqIYk@example.com',NULL,'2026-12-11 16:57:00','s1','','','','',NULL,NULL,'','','','','','','','','','0','','','','','','','','','','','','','','0','',NULL,'','',NULL,'',NULL,'saleanonymous','2026-12-11 17:11:29','',NULL,NULL,NULL,'',NULL,NULL,'',NULL,'','N','N');
+(1,'2026-12-11 13:03:05','RD_DEV_TEST','$6$woXzC5415pRRNRkx$DBisIzc50rn7qVoUa4Au.LWM777djQALujv6Yq1YgaNpg1haF8VXojs1EviVpzzE1uNAo0K7FXDaAHHpuiYur/','$6$FgBurmV8Too2K90t$TnUAx1UYPrS/6/zg5h.1fqCEaNQv2Y8GK/58J4wDHWbZXJXMeVgla.TvUxVUzglX/C1fmopVBbCjLWonH1kAo/','Y','Иван','Скоробогатов','vans281122@gmail.com','2026-12-11 17:41:37','2026-10-29 14:01:06',NULL,NULL,NULL,NULL,'',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2026-10-29 14:01:06',NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,NULL,'ru','N','N'),
+(5,'2026-12-11 14:11:29','anonymous_62LxhqIYk','$6$HTky2p4RB4OdZPje$TFaer/GzteWJ9eegSfYbWREAXyM6fCXHUujnP4DxIbfOP1bO5sr.Jma.ZxwFgbwTGSa.lCtdhl8OAr0wzPM/k.','$6$ExVsi6H6GaSndhZ4$NuMCBdutiCEke7xH2jZ5MTlO/r0uBTtcOfyIu4HNWSEkvGNFotq69T0wLv8nDXPxgClh6feTjhm09vuJ24DAO.','N','Анонимный пользователь','','anonymous_62LxhqIYk@example.com',NULL,'2026-12-11 16:57:00','s1','','','','',NULL,NULL,'','','','','','','','','','0','','','','','','','','','','','','','','0','',NULL,'','',NULL,'',NULL,'saleanonymous','2026-12-11 17:11:29','',NULL,NULL,NULL,'',NULL,NULL,'',NULL,'','N','N'),
+(6,NULL,'vans1414@mail.ru','$6$Fh74pAmiz1jf0XoJ$D8DoBzHqzq.TozPn59mqN.yzoEWWXYln5zSsYXkG1piHq4zQDuMWIUhcqO9tOBAlWESQjkBEtC8jE/b53DoXd/','$6$EPAVP7b3M33zRIac$NG20eyK.FxNyHQRz8Z6QgBsp2V4hKuRabZlpM2wW2pB8bR7htuY4TfmiJlle94.iVGj1pUaFewO0smOwiEBA20','Y',NULL,NULL,'vans1414@mail.ru','2026-12-11 17:26:10','2026-12-11 17:25:58','s1',NULL,NULL,NULL,'',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2026-12-11 17:25:58',NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,NULL,'ru','N','N');
 /*!40000 ALTER TABLE `b_user` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -25153,7 +25166,7 @@ CREATE TABLE `b_user_access` (
   KEY `ix_ua_user_provider` (`USER_ID`,`PROVIDER_ID`),
   KEY `ix_ua_provider` (`PROVIDER_ID`),
   KEY `ix_b_user_access_access_code_user_id` (`ACCESS_CODE`,`USER_ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=35 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -25170,7 +25183,12 @@ INSERT INTO `b_user_access` VALUES
 (5,1,'group','G2'),
 (9,1,'user','U1'),
 (25,5,'user','U5'),
-(26,5,'group','G2');
+(26,5,'group','G2'),
+(27,6,'group','G3'),
+(28,6,'group','G4'),
+(29,6,'group','G5'),
+(30,6,'group','G2'),
+(34,6,'user','U6');
 /*!40000 ALTER TABLE `b_user_access` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -25215,7 +25233,7 @@ CREATE TABLE `b_user_auth_action` (
   PRIMARY KEY (`ID`),
   KEY `ix_auth_action_user` (`USER_ID`,`PRIORITY`),
   KEY `ix_auth_action_date` (`ACTION_DATE`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -25227,7 +25245,8 @@ LOCK TABLES `b_user_auth_action` WRITE;
 INSERT INTO `b_user_auth_action` VALUES
 (6,4,100,'logout','2026-12-11 13:46:50',NULL),
 (7,3,100,'logout','2026-12-11 13:46:50',NULL),
-(8,5,200,'update','2026-12-11 15:10:34',NULL);
+(8,5,200,'update','2026-12-11 15:10:34',NULL),
+(9,6,200,'update','2026-12-11 15:25:58',NULL);
 /*!40000 ALTER TABLE `b_user_auth_action` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -25581,7 +25600,10 @@ LOCK TABLES `b_user_group` WRITE;
 INSERT INTO `b_user_group` VALUES
 (1,1,NULL,NULL),
 (1,3,NULL,NULL),
-(1,4,NULL,NULL);
+(1,4,NULL,NULL),
+(6,3,NULL,NULL),
+(6,4,NULL,NULL),
+(6,5,NULL,NULL);
 /*!40000 ALTER TABLE `b_user_group` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -25648,7 +25670,8 @@ LOCK TABLES `b_user_index` WRITE;
 /*!40000 ALTER TABLE `b_user_index` DISABLE KEYS */;
 INSERT INTO `b_user_index` VALUES
 (1,'001 Иван Скоробогатов ','','001 Иван Скоробогатов inaf281122 tznvy pbz inaf281122@tznvy.pbz EQ_QRI_GRFG','Иван','Скоробогатов','','',''),
-(5,'005 Анонимный пользователь ','','005 Анонимный пользователь nabalzbhf_62YkudVLx rknzcyr pbz nabalzbhf_62YkudVLx@rknzcyr.pbz','Анонимный пользователь','','','','');
+(5,'005 Анонимный пользователь ','','005 Анонимный пользователь nabalzbhf_62YkudVLx rknzcyr pbz nabalzbhf_62YkudVLx@rknzcyr.pbz','Анонимный пользователь','','','',''),
+(6,'006','','006 inaf1414 znvy inaf1414@znvy.eh','','','','','');
 /*!40000 ALTER TABLE `b_user_index` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -25669,7 +25692,7 @@ CREATE TABLE `b_user_option` (
   PRIMARY KEY (`ID`),
   UNIQUE KEY `ux_user_category_name` (`USER_ID`,`CATEGORY`,`NAME`),
   KEY `ix_b_user_option_category_name` (`CATEGORY`,`NAME`)
-) ENGINE=InnoDB AUTO_INCREMENT=698 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=702 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -25775,7 +25798,7 @@ CREATE TABLE `b_user_password` (
   `DATE_CHANGE` datetime NOT NULL,
   PRIMARY KEY (`ID`),
   KEY `ix_user_password_user_date` (`USER_ID`,`DATE_CHANGE`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -25786,7 +25809,8 @@ LOCK TABLES `b_user_password` WRITE;
 /*!40000 ALTER TABLE `b_user_password` DISABLE KEYS */;
 INSERT INTO `b_user_password` VALUES
 (1,1,'$6$woXzC5415pRRNRkx$DBisIzc50rn7qVoUa4Au.LWM777djQALujv6Yq1YgaNpg1haF8VXojs1EviVpzzE1uNAo0K7FXDaAHHpuiYur/','2026-10-29 12:01:06'),
-(5,5,'$6$HTky2p4RB4OdZPje$TFaer/GzteWJ9eegSfYbWREAXyM6fCXHUujnP4DxIbfOP1bO5sr.Jma.ZxwFgbwTGSa.lCtdhl8OAr0wzPM/k.','2026-12-11 14:57:00');
+(5,5,'$6$HTky2p4RB4OdZPje$TFaer/GzteWJ9eegSfYbWREAXyM6fCXHUujnP4DxIbfOP1bO5sr.Jma.ZxwFgbwTGSa.lCtdhl8OAr0wzPM/k.','2026-12-11 14:57:00'),
+(6,6,'$6$Fh74pAmiz1jf0XoJ$D8DoBzHqzq.TozPn59mqN.yzoEWWXYln5zSsYXkG1piHq4zQDuMWIUhcqO9tOBAlWESQjkBEtC8jE/b53DoXd/','2026-12-11 15:25:58');
 /*!40000 ALTER TABLE `b_user_password` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -25917,7 +25941,7 @@ CREATE TABLE `b_user_stored_auth` (
   `IP_ADDR` int(10) unsigned NOT NULL,
   PRIMARY KEY (`ID`),
   KEY `ux_user_hash` (`USER_ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=50 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=51 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -25927,18 +25951,17 @@ CREATE TABLE `b_user_stored_auth` (
 LOCK TABLES `b_user_stored_auth` WRITE;
 /*!40000 ALTER TABLE `b_user_stored_auth` DISABLE KEYS */;
 INSERT INTO `b_user_stored_auth` VALUES
-(4,1,'2026-10-30 13:06:45','2026-11-15 12:27:03','XlM8wMzTPnjZREinRFZ9kUSabEIkh4rA','N',0),
 (35,1,'2026-11-15 12:35:54','2026-12-09 09:16:12','Lh0pTKBkwk6PB455oJKkNBsymFFX3orI','N',0),
-(38,1,'2026-11-16 10:17:11','2026-11-16 10:17:11','BYnXYKLfCfB817E56TtD1uqaSbcbGvgK','N',0),
 (39,1,'2026-11-16 10:42:33','2026-11-16 10:42:33','mhlrocQYkYT8E7WNVz7tp5XBw6gwYQ7G','N',0),
 (40,1,'2026-11-16 10:45:28','2026-11-16 10:45:28','Ex0qdzPlRx5tmifCGpxnc0V3aNvQI6R5','N',0),
-(43,1,'2026-12-10 12:11:19','2026-12-11 11:00:36','PnSXNw78WQxUKm00seaPGS2UAQqSER2h','N',0),
+(43,1,'2026-12-10 12:11:19','2026-12-11 15:33:14','PnSXNw78WQxUKm00seaPGS2UAQqSER2h','N',0),
 (44,1,'2026-12-11 13:28:27','2026-12-11 13:28:27','EPicK3zrMHZaPYf1bPYAFBF3rfWfYJb5','N',0),
 (45,1,'2026-12-11 13:29:51','2026-12-11 13:29:51','VL3FJjFfwpnQt2CmzfBG9pcY3YiVFcHF','N',0),
 (46,1,'2026-12-11 13:35:51','2026-12-11 13:35:51','va93zQpucwD7K4jXaT1IdQakjrydpF6q','N',0),
 (47,1,'2026-12-11 13:59:39','2026-12-11 13:59:39','T2Ew9TboNV94aNVI9Q55hXFHcFQSsptZ','N',0),
 (48,1,'2026-12-11 14:03:43','2026-12-11 14:03:43','IzAXNlnjSg18WVdw6lWLGnc5KL3feKNA','N',0),
-(49,1,'2026-12-11 15:22:22','2026-12-11 15:22:22','lofEFFWfagDWihY5UC5WAAfA5vXOX7i8','N',0);
+(49,1,'2026-12-11 15:22:22','2026-12-11 15:22:22','lofEFFWfagDWihY5UC5WAAfA5vXOX7i8','N',0),
+(50,6,'2026-12-11 15:26:10','2026-12-11 15:26:10','Iap7iMp0SZ5FihqI95l6Q9MtrFa8xX9N','N',0);
 /*!40000 ALTER TABLE `b_user_stored_auth` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -26604,4 +26627,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-11 17:25:32
+-- Dump completed on 2026-12-11 17:42:32
