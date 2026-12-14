@@ -15,6 +15,7 @@
 /** @var CBitrixComponent $component */
 $this->setFrameMode(true);
 
+// заранее собираем справочник разделов [ID => Название], чтобы не делать запрос к БД в цикле для каждого товара
 $arSections = [];
 $secRes = CIBlockSection::GetList([], ['IBLOCK_ID' => 7], false, ['ID', 'NAME']);
 while ($sec = $secRes->GetNext()) {
@@ -36,6 +37,7 @@ while ($sec = $secRes->GetNext()) {
   <?php if (!empty($arResult["SEARCH"])): ?>
     <div class="products-list">
       <?php foreach ($arResult["SEARCH"] as $arItem):
+        // для каждого найденного ITEM_ID получаем данные товара из инфоблока 7
         $el = CIBlockElement::GetList([], ['IBLOCK_ID' => 7, 'ID' => $arItem['ITEM_ID'], 'ACTIVE' => 'Y'], false, false, ['ID', 'IBLOCK_SECTION_ID', 'NAME', 'PREVIEW_TEXT', 'PREVIEW_PICTURE', 'PROPERTY_HEX'])->GetNext();
         if (!$el) continue;
         $priceData = CPrice::GetBasePrice($el['ID']);
@@ -77,6 +79,7 @@ while ($sec = $secRes->GetNext()) {
       <?php endforeach; ?>
     </div>
   <?php else: ?>
+    <!-- заглушка если ничего не найдено -->
     <div class="search-page__empty">
       <img src="<?= SITE_TEMPLATE_PATH ?>/assets/images/no-image.png" alt="Ничего не найдено" class="search-page__empty-img" />
       <p class="search-page__empty-text">По вашему запросу ничего не найдено</p>

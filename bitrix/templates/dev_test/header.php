@@ -5,6 +5,7 @@ global $USER;
 CModule::IncludeModule('iblock'); 
 CModule::includeModule('catalog');
 
+// собираем данные компании
 $arContacts = [
   'CITY' => '',
   'ADDRESS' => '',
@@ -12,6 +13,8 @@ $arContacts = [
   'YEAR' => date('Y'),
   'SOCIALS' => []
 ];
+
+// берем данные авторизованного пользователя чтоб подставить их в поля форм обратной связи и оформления заказа
 $arUserData = $USER->IsAuthorized() ? (CUser::GetByID($USER->GetID())->Fetch() ?: []) : [];
 
 $resContacts = CIBlockElement::GetList(
@@ -298,6 +301,7 @@ if ($obContact = $resContacts->GetNextElement()) {
     </div>
 
     <!-- Поиск -->
+     <!-- через включаемую область -->
     <div class="search-overlay">
       <?$APPLICATION->IncludeComponent(
         "bitrix:main.include", 

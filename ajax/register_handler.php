@@ -9,26 +9,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['reg-password'] ?? '';
     $confirmPassword = $_POST['confirm-password'] ?? '';
 
-    // Проверка Email
+    // валидация полей
+    // проверка Email
     if (empty($email)) {
         $errors['reg-email'] = 'Email не должен быть пустым';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors['reg-email'] = 'Некорректный формат email';
     }
 
-    // Проверка Пароля
+    // проверка Пароля
     if (empty($password)) {
         $errors['reg-password'] = 'Пароль не должен быть пустым';
     } elseif (mb_strlen($password) < 6) {
         $errors['reg-password'] = 'Пароль должен содержать не менее 6 символов';
     }
 
-    // Проверка совпадения паролей
+    // проверка совпадения паролей
     if ($password !== $confirmPassword) {
         $errors['confirm-password'] = 'Пароли не совпадают';
     }
 
-    // Проверка, существует ли уже пользователь с таким email в Битриксе
+    // проверка, не существует ли уже пользователь с таким email в Битриксе
     if (empty($errors)) {
         $filter = ['=EMAIL' => $email];
         $rsUsers = CUser::GetList(($by = "id"), ($order = "asc"), $filter);
@@ -37,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // Регистрация в битрикс
+    // создание пользователя через CUser::Add
     if (empty($errors)) {
         global $USER;
         
@@ -54,9 +55,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $userId = $USER->Add($userFields);
 
         if (intval($userId) > 0) {
-            $USER->Authorize($userId);
+            $USER->Authorize($userId); // автоматически входим под новым аккаунтом
             $response['success'] = true;
         } else {
+            // если сработали системные политики безопасности паролей Битрикса — выводим текст ошибки ядра
             $errors['reg-email'] = $USER->LAST_ERROR;
         }
     }

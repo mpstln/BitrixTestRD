@@ -1,3 +1,6 @@
+// интерактивный ползунок цен и перерисовка списка цветов
+
+// обновляем чекбоксы цветов под выбранную категорию из window.BITRIX_CATEGORY_DATA
 export function initializeFilters() {
   const canvas = document.getElementById("price-slider"); // Получаем элемент canvas для отрисовки ползунков
   if (!canvas) return;
@@ -171,6 +174,7 @@ export function initializeFilters() {
 
     updateCategoryColors(event.detail);
 
+     // актуальные min_price и max_price категории, рассчитанные в index.php
     const categoryMinPrice = Number(category.min_price);
     const categoryMaxPrice = Number(category.max_price);
 

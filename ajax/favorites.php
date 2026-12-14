@@ -4,6 +4,7 @@ require_once($_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_be
 global $USER;
 header('Content-Type: application/json; charset=UTF-8');
 
+// если пользователь гость — сразу возвращаем auth: false, чтобы фронтенд открыл окно входа
 if (!$USER->IsAuthorized()) {
     echo json_encode(['auth' => false], JSON_UNESCAPED_UNICODE);
     exit;
@@ -12,27 +13,34 @@ if (!$USER->IsAuthorized()) {
 CModule::IncludeModule('iblock');
 CModule::IncludeModule('catalog');
 
+// считываем текущий массив ID избранных товаров из профиля пользователя
 $userId = (int)$USER->GetID();
 $arUser = CUser::GetByID($userId)->Fetch();
 $favIds = is_array($arUser['UF_FAVORITES']) ? array_map('intval', $arUser['UF_FAVORITES']) : [];
 
+// 3 режима работы в зависимости от action
+// list - просто возвращает текущий список избранного
+// toggle - добавляет ID товара в массив UF_FAVORITES, если его там не было, или удаляет, если уже был (используется по клику на сердечко в модалке товара)
+// remove - принудительно удаляет ID товара из массива (используется в модальном окне самого избранного)
 $action = $_POST['action'] ?? 'list';
 $productId = (int)($_POST['id'] ?? 0);
 
+// обновляем массив ID в зависимости от действия
 if ($action === 'toggle' && $productId > 0) {
     if (in_array($productId, $favIds, true)) {
-        $favIds = array_values(array_diff($favIds, [$productId]));
+        $favIds = array_values(array_diff($favIds, [$productId])); // удаляем ID
     } else {
-        $favIds[] = $productId;
+        $favIds[] = $productId; // добавляем ID
     }
     $user = new CUser();
-    $user->Update($userId, ['UF_FAVORITES' => $favIds]);
+    $user->Update($userId, ['UF_FAVORITES' => $favIds]); // сохраняем в БД
 } elseif ($action === 'remove' && $productId > 0) {
     $favIds = array_values(array_diff($favIds, [$productId]));
     $user = new CUser();
     $user->Update($userId, ['UF_FAVORITES' => $favIds]);
 }
 
+// загружаем актуальные данные (название, фото, цвет, цену со скидками) для всех ID из $favIds
 $items = [];
 if (!empty($favIds)) {
     $res = CIBlockElement::GetList(

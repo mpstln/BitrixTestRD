@@ -4,7 +4,7 @@ require($_SERVER['DOCUMENT_ROOT'].'/bitrix/header.php');
 
 <?$APPLICATION->IncludeComponent(
 	"bitrix:news.detail", 
-	"news-detail", 
+	"news-detail", // кастомный шаблон в папке шаблона сайта
 	[
 		"ACTIVE_DATE_FORMAT" => "d.m.Y",
 		"ADD_ELEMENT_CHAIN" => "N",

@@ -30,10 +30,10 @@ $CONTAINER_ID = CUtil::JSEscape($arParams["~CONTAINER_ID"] ?: "title-search");
 <script>
   BX.ready(function() {
     new JCTitleSearch({
-      'AJAX_PAGE': '<?= CUtil::JSEscape(POST_FORM_ACTION_URI) ?>',
+      'AJAX_PAGE': '<?= CUtil::JSEscape(POST_FORM_ACTION_URI) ?>', // скрипт отправляет фоновый POST на текущую страницу
       'CONTAINER_ID': '<?= $CONTAINER_ID ?>',
       'INPUT_ID': '<?= $INPUT_ID ?>',
-      'MIN_QUERY_LEN': 2
+      'MIN_QUERY_LEN': 2 // запрос уходит на сервер, как только введено 2 и более символа
     });
   });
 </script>

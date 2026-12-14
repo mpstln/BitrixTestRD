@@ -10,6 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email'] ?? '');
     $comment = trim($_POST['comment'] ?? '');
 
+    // валидация обязательных полей и минимальной длины комментария
     if ($name === '') {
         $errors['name'] = 'Введите ваше имя';
     }
@@ -26,6 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (empty($errors) && CModule::IncludeModule('iblock')) {
+        // получаем актуальный Email получателя из ИБ Контакты
         $contactEmail = '';
         $resContact = CIBlockElement::GetList(
             ['SORT' => 'ASC'],
@@ -38,6 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $contactEmail = trim($arContact['PROPERTY_EMAIL_VALUE'] ?? '');
         }
 
+        // сохраняем обращение как элемент в ИБ Обратная связь
         $el = new CIBlockElement();
         $arFields = [
             'IBLOCK_ID'       => 11,
@@ -53,6 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($el->Add($arFields)) {
             $response['success'] = true;
 
+            // ставим почтовое событие FEEDBACK_FORM в очередь отправки Битрикса
             $arEventFields = [
                 'AUTHOR'       => $name,
                 'AUTHOR_EMAIL' => $email,

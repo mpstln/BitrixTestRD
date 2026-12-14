@@ -9,18 +9,22 @@ $arProduct = [];
 
 if (!empty($productId) && CModule::IncludeModule('iblock')) {
     $arFilter = ['IBLOCK_ID' => $iBlockId, 'ACTIVE' => 'Y'];
+
+    // гибкий поиск: если передано число — ищем по ID, если строка — по точному названию NAME
     if (is_numeric($productId)) {
         $arFilter['ID'] = $productId;
     } else {
         $arFilter['NAME'] = $productId;
     }
 
+    // выбираем элемент
     $res = CIBlockElement::GetList([], $arFilter, false, false, [
         'ID', 'NAME', 'PREVIEW_TEXT', 'PREVIEW_PICTURE', 
         'PROPERTY_ART', 'PROPERTY_COLOR', 'PROPERTY_HEX', 'PROPERTY_HEIGHT'
     ]);
 
     if ($ob = $res->GetNext()) {
+        // нормализуем HEX-код цвета (добавляем '#', если не указан)
         $hex = trim($ob['PROPERTY_HEX_VALUE'] ?? '');
         if ($hex === '') {$hex = '#FFFFFF';} 
         elseif ($hex[0] !== '#') {$hex = '#' . $hex;}

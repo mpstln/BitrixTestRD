@@ -14,12 +14,15 @@ if (!empty($arResult["CATEGORIES"]) && $arResult["CATEGORIES_ITEMS_EXISTS"]): ?>
       <?php foreach ($arCategory["ITEMS"] as $arItem): ?>
         <?php if (isset($arItem["ITEM_ID"])): ?>
           <?php
+          // догружаем свойства товара по найденному ITEM_ID
           $el = CIBlockElement::GetList([], ['IBLOCK_ID' => 7, 'ID' => $arItem["ITEM_ID"]], false, false, ['ID', 'NAME', 'PREVIEW_TEXT', 'PREVIEW_PICTURE', 'PROPERTY_ART', 'PROPERTY_HEX'])->GetNext();
           global $USER;
+          // получаем актуальную цену со скидками
           $arPrice = CCatalogProduct::GetOptimalPrice($el['ID'], 1, $USER->GetUserGroupArray());
           $priceStr = number_format($arPrice['RESULT_PRICE']['DISCOUNT_PRICE'] ?? 0, 0, '', ' ');
           $img = $el['PREVIEW_PICTURE'] ? CFile::GetPath($el['PREVIEW_PICTURE']) : '/bitrix/templates/dev_test/assets/images/no-image.png';
           ?>
+          <!-- каждая строка результата имеет класс js-search-modal-item и data-атрибуты для открытия модалки -->
           <div class="search-result-item js-search-modal-item"
                data-id="<?= $el['ID'] ?>"
                data-name="<?= htmlspecialcharsbx($el['NAME']) ?>"
@@ -34,6 +37,7 @@ if (!empty($arResult["CATEGORIES"]) && $arResult["CATEGORIES_ITEMS_EXISTS"]): ?>
             </div>
           </div>
         <?php elseif ($arItem["TYPE"] === "all"): ?>
+          <!-- ссылка на страницу /search/?q=... со всеми результатами -->
           <a href="<?= $arItem["URL"] ?>" class="search-result-all">Все результаты →</a>
         <?php endif; ?>
       <?php endforeach; ?>

@@ -1,33 +1,44 @@
 // Инициализируем массив товаров в корзине
 export let cartItems = [];
 
+// функция синхронизации с сервером
+// отправляет действие (list/add/update/remove), очищает список в DOM и перерисовывает его по ответу сервера
 function syncCart(data) {
   $.post("/ajax/cart.php", data, (res) => {
     if (!res) return;
     cartItems = [];
     const list = document.querySelector(".cart__list");
     if (list) list.innerHTML = "";
+    // отрисовываем каждую позицию, пришедшую с сервера
     res.items.forEach((item) => renderCartItem(item));
+    // подставляем рассчитанную на сервере общую сумму (с учетом скидок Битрикс)
     const totalEl = document.querySelector(".cart__total-amount");
     if (totalEl) totalEl.innerHTML = `${res.total} <span class="currency cart__total-currency">₽</span>`;
+    // показываем "Корзина пуста" или список с формой заказа
     checkCartEmptyState();
   }, "json");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  // при загрузке любой страницы подтягиваем актуальную корзину пользователя из БД
   syncCart({ action: "list" });
 
+  // обработка нажатия кнопки "Оформить" в модалке корзины
   document.querySelector(".cart__checkout-button")?.addEventListener("click", (e) => {
     e.preventDefault();
     const form = document.getElementById("checkout-form");
     if (!form) return;
+    // сбрасываем старые сообщения об ошибках
     form.querySelectorAll(".error-message").forEach((el) => el.remove());
     form.querySelectorAll(".input-error").forEach((el) => el.classList.remove("input-error"));
 
+    // отправляем данные формы (#checkout-form) с действием checkout
     $.post("/ajax/cart.php", $(form).serialize() + "&action=checkout", (res) => {
       if (res && res.success) {
+        // заказ успешно создан
         window.location.href = res.redirect;
       } else if (res && res.errors) {
+        // подсвечиваем поля с ошибками валидации
         for (const field in res.errors) {
           const input = form.querySelector(`[name="${field}"]`);
           if (input) {
@@ -40,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// Функция добавления товара в корзину
+// Функция добавления товара в корзину вызывается из products.js (каталог, модалка, слайдер) и favorites.js
 export function addToCart(product) {
   syncCart({ action: "add", id: product.id || 0, name: product.name });
 }

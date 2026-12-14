@@ -2,6 +2,8 @@ import { addToCart } from "./cart.js";
 // Массив для хранения избранных товаров
 export let favoriteItems = [];
 // Загрузка избранного с сервера
+// Вызывается при загрузке страницы
+// при клике на сердечко в шапке loadFavorites((res) => openModal(res && res.auth ? favoritesModal : loginModal)), если не авторизован открываем страницу авторизации
 export function loadFavorites(callback) {
   $.post("/ajax/favorites.php", { action: "list" }, (res) => {
     if (res && res.auth) {

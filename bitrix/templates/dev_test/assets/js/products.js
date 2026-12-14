@@ -26,17 +26,18 @@ export function initializeProducts() {
   //   })
   //   .catch((error) => console.error("Ошибка при загрузке данных:", error));
 
-  // Навешиваем обработчики событий для категорий
+  // при клике на карточку категории ...
   categoriesItems.forEach((item) => {
     item.addEventListener("click", () => {
       const clickedCategory = item.getAttribute("data-category");
 
       if (window.innerWidth <= 520) {
-        // Если ширина экрана <= 520px, показываем модальное окно
+        // Если ширина экрана <= 520px, показываем модальное окно (мобильный режим)
         openMobileModal(clickedCategory);
       } else {
-        // Обычное поведение для больших экранов
+        // Обычное поведение для больших экранов (десктопный режим)
         if (clickedCategory === currentCategory) {
+          // повторный клик сворачивает каталог
           productsSection.classList.remove("active");
           productsSection.classList.add("hiding");
 
@@ -46,18 +47,23 @@ export function initializeProducts() {
           }, 500);
           currentCategory = null;
         } else {
+          // клик по новой категории
           currentCategory = clickedCategory;
+
+          // передаем filters.js о смене категории, чтобы перерисовать ползунок цен и чекбоксы цветов
           document.dispatchEvent(
             new CustomEvent("categoryChanged", {
               detail: currentCategory,
             })
           );
-          currentPage = 1;
+          currentPage = 1; // Сбрасываем пагинацию на 1-ю страницу
 
+          // Раскрываем блок каталога и запрашиваем первую порцию товаров
           productsSection.style.visibility = "visible";
           productsSection.classList.add("active");
           loadProducts();
 
+          // обновляем счетчик позиций из массива, сформированного в index.php и записанного в глобальные переменные
           const countElement = document.querySelector(".products-section__items-count");
           if (countElement && window.BITRIX_CATEGORY_DATA) {
             const count = window.BITRIX_CATEGORY_DATA[currentCategory]["count"] || 0;
@@ -70,13 +76,15 @@ export function initializeProducts() {
     });
   });
   
-  // Функция загрузки модального окна через AJAX
+  // функция загрузки модального окна через AJAX
   function ensureModalLoaded(productId, callback) {
+    // callback — функция openProductModal(product)
     if (typeof productId === "function") {
       callback = productId;
       productId = "";
     }
 
+    // формируем URL с GET-параметром id (может быть числом ID или строкой NAME)
     let url = "/ajax/modal.php";
     if (productId) {
       url += "?id=" + encodeURIComponent(productId);
@@ -86,14 +94,18 @@ export function initializeProducts() {
       url: url,
       method: "GET",
       success: function (data) {
+         // удаляем предыдущую модалку из DOM, чтобы не копить дубликаты
         $(".product-modal, #productMobileModal").remove();
+        // вставляем свежий HTML, пришедший от PHP
         $("body").append(data);
         
+        // навешиваем обработчик на кнопку "Закрыть"
         const modalCloseButton = document.querySelector(".product-modal__close");
         if (modalCloseButton) {
           modalCloseButton.addEventListener("click", closeProductModal);
         }
 
+        // закрытие мобильной модалки
         const closeModalBtn = document.getElementById("productMobileCloseModal");
         if (closeModalBtn) {
           closeModalBtn.addEventListener("click", () => {
@@ -102,6 +114,7 @@ export function initializeProducts() {
           });
         }
 
+        // запускаем callback — функцию openProductModal(product)
         if (typeof callback === "function") callback();
       },
       error: function (xhr, status, error) {
@@ -111,25 +124,33 @@ export function initializeProducts() {
   }
 
   // Функция для загрузки продуктов на страницу
-   async function loadProducts() {
+  // вызывается когда пользователь выбирает категорию, меняет цену, отмечает цвет или нажимает "Загрузить ещё"
+  // загружает товары асинхронно с помощью ajax и файла catalog.php
+  async function loadProducts() {
     if (!currentCategory) return;
 
+    // если запрашиваем 1-ю страницу (новая категория или новый фильтр), очищаем старую сетку товаров.
+    // если currentPage > 1 (нажали "Загрузить ещё"), старые товары оставляем на месте!
     if (currentPage === 1) productsList.innerHTML = "";
 
     try {
+      // берем значения фильтров. Регулярка /\D/g удаляет всё, кроме цифр ("от 10 000" -> "10000")
       const minPrice = document.getElementById("price-min").value.replace(/\D/g, "");
       const maxPrice = document.getElementById("price-max").value.replace(/\D/g, "");
       const colors = [...document.querySelectorAll(".filters__checkbox:checked")].map(checkbox => checkbox.value);
 
+      // упаковываем данные в формат формы
       const params = new URLSearchParams({
-          category: currentCategory,
-          page: currentPage,
-          min_price: minPrice,
-          max_price: maxPrice
+          category: currentCategory, // например, "torshery-i-lampy"
+          page: currentPage, // например, 1
+          min_price: minPrice, // например, "10000"
+          max_price: maxPrice  // например, "50000"
       });
 
+      // добавляем цвета как массив colors[]=Белый итд чтобы PHP увидел их в $_POST['colors']
       colors.forEach(color => params.append("colors[]", color));
 
+      // отправляем асинхронный POST-запрос на сервер и ждем ответа (await)
       const response = await fetch("/ajax/catalog.php", {
           method: "POST",
           headers: {
@@ -140,11 +161,14 @@ export function initializeProducts() {
 
       if (!response.ok) throw new Error(await response.text());
 
+      // текст ответа (HTML-код новых карточек)
       const html = await response.text();
+      // превращаем строку HTML в реальные DOM-узлы через временный контейнер
       const temp = document.createElement("div");
       temp.innerHTML = html;
 
       const productCards = Array.from(temp.querySelectorAll(".product-card"));
+      // вставляем карточки в сетку каталога (#products-list) без перезагрузки страницы
       productsList.append(...temp.childNodes);
 
       // Показываем карточки с анимацией
@@ -179,9 +203,12 @@ export function initializeProducts() {
         });
       });
 
+      // навешиваем события клика на карточки (для открытия модалки) и на кнопки "Купить"
       addBuyButtonListeners(productCards);
 
+      // готовим счетчик к следующему нажатию "Загрузить ещё"
       currentPage++;
+      // читаем заголовок, который прислал PHP: если страниц больше нет — прячем кнопку
       loadMoreButton.style.display = response.headers.get("X-Has-More") === "true" ? "block" : "none";
 
     } catch (error) {

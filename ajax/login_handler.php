@@ -26,8 +26,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (empty($errors)) {
         global $USER;
 
+         // 3-й параметр "Y" — запомнить пользователя в куках, 4-й "Y" — обновить глобальный объект
         $authResult = $USER->Login($email, $password, "Y", "Y");
 
+        // успешный Login() возвращает строго boolean true; при ошибке — массив с текстом ошибки
          if ($authResult === true) {
             $response['success'] = true;
         } else {

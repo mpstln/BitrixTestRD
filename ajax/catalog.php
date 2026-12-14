@@ -1,5 +1,5 @@
 <?php
-
+// легкое ядро Битрикс (без шапки)
 require($_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php');
 
 use Bitrix\Main\Loader;
@@ -27,9 +27,8 @@ if (!is_array($colors)) {
 }
 
 $iBlockId = 7;
-$productsPerPage = 5;
 
-// Получаем категорию
+// получаем нужную категорию
 $sectionFilter = ctype_digit($category) ? ['ID' => (int)$category] : ['CODE' => $category];
 
 $section = CIBlockSection::GetList(
@@ -44,7 +43,7 @@ if (!$section) {
     exit('Категория не найдена');
 }
 
-// Получаем товары выбранной категории
+// получаем товары выбранной категории
 $items = CIBlockElement::GetList(
     ['NAME' => 'ASC'],
     ['IBLOCK_ID' => $iBlockId, 'IBLOCK_SECTION_ID' => $section['ID'], 'ACTIVE' => 'Y'],
@@ -73,15 +72,15 @@ while ($ob = $items->GetNext()) {
     ];
 }
 
-// Фильтр по цене
+// фильтр по цене
 $products = array_filter($products, fn($product) => $product['price_value'] >= $minPrice && (!$maxPrice || $product['price_value'] <= $maxPrice));
 
-// Фильтр по цвету
+// фильтр по цвету
 if (!empty($colors)) {
     $products = array_filter($products, fn($product) => in_array($product['color'], $colors, true));
 }
 
-// Сортировка
+// сортировка
 usort($products, function ($a, $b) use ($sort) {
     return match ($sort) {
         'name_desc' => strnatcasecmp($b['name'], $a['name']),
@@ -91,15 +90,20 @@ usort($products, function ($a, $b) use ($sort) {
     };
 });
 
-// Пагинация
-$totalCount = count($products);
-$totalPages = (int)ceil($totalCount / $productsPerPage);
+// пагинация
+$productsPerPage = 5; // сколько товаров показывать за один раз
+$totalCount = count($products); // сколько всего товаров подошло под фильтры
+$totalPages = (int)ceil($totalCount / $productsPerPage); // сколько всего страниц получится
+
+// вырезаем нужный кусок массива для текущей страницы:
+// для page=1: индекс с 0, длина 5 (товары 0..4)
+// для page=2: индекс с 5, длина 5 (товары 5..9)
 $products = array_slice(array_values($products), ($page - 1) * $productsPerPage, $productsPerPage);
 
 header('Content-Type: text/html; charset=UTF-8');
+// в служебном заголовке ответа сообщаем JS, есть ли еще страницы дальше
 header('X-Has-More: ' . ($page < $totalPages ? 'true' : 'false'));
-
-// Формируем HTML карточек
+// формируем HTML карточек только для запрашиваемой страницы
 foreach ($products as $product) {
     ?>
     <div class="product-card" style="cursor: pointer;"

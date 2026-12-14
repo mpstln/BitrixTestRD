@@ -1,8 +1,10 @@
 <?
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
-$iBlockId = 9;
+$iBlockId = 9; // ID ИБ Блог
 $Ar_news = [];
+
+// берем все статьи блога
 $items = CIBlockElement::GetList(
     array('SORT' => 'ASC', 'ID' => 'DESC'),
     array('IBLOCK_ID' => $iBlockId, 'ACTIVE' => 'Y'),
